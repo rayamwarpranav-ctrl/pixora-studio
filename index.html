@@ -1024,7 +1024,8 @@
 
       function sanitizeText(str, maxLen) {
         return String(str || '')
-          .replace(/[ -<>]/g, '')
+          .replace(/[<>]/g, '')
+          
           .trim()
           .slice(0, maxLen);
       }
