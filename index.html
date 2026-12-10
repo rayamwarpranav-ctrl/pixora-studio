@@ -23,7 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/three@0.128.0/build/three.min.js';s.onload=function(){if(window.initHero3D)initHero3D();};document.head.appendChild(s);"></script>
+    
   <script>
     tailwind.config = {
       theme: {
@@ -1117,12 +1118,24 @@
         });
       }
 
-      function initHero3D() {
-        const canvas = document.getElementById('hero-3d-canvas');
-        if (!canvas || typeof THREE === 'undefined') return;
+      window.initHero3D = function initHero3D() {
+  const canvas = document.getElementById('hero-3d-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
 
-        const container = canvas.parentElement;
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const container = canvas.parentElement;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch (err) {
+    console.error('WebGL init failed:', err);
+    return;
+  }
+        
+        
+        
+
+        
+        
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(container.clientWidth, container.clientHeight);
 
