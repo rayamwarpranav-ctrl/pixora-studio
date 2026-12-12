@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Bellvue — Parisian Patisserie &amp; Espresso Bar | Civil Lines, Nagpur</title>
+  <meta name="description" content="Café Bellvue is a Parisian patisserie and specialty espresso bar located at 22, Temple Road, Civil Lines, Nagpur. Concept hospitality website by PIXORA STUDIO." />
+
+  <!-- Editorial Serif & Clean Grotesque Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF5EB',
+            burgundy: '#5C1422'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js & GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --ivory: #FAF5EB;
+      --burgundy: #5C1422;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--burgundy);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hairline Editorial Dividers in Deep Crimson Burgundy */
+    .rule-b { border-bottom: 1px solid rgba(92, 20, 34, 0.16); }
+    .rule-t { border-top: 1px solid rgba(92, 20, 34, 0.16); }
+    .rule-all { border: 1px solid rgba(92, 20, 34, 0.18); }
+
+    /* Masked Hero Line Reveal */
+    .line-mask {
+      overflow: hidden;
+      display: block;
+      padding-bottom: 0.08em;
+    }
+    .line-inner {
+      display: block;
+      transform: translateY(110%);
+    }
+
+    /* Borderless 3D Glass Canvas */
+    #glass-3d-stage {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #glass-3d-stage:active {
+      cursor: grabbing;
+    }
+    #glass-3d-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* Grounded Floor Shadow under Floating 3D Glass */
+    .glass-floor-shadow {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 30px;
+      background: radial-gradient(ellipse at center, rgba(92, 20, 34, 0.24) 0%, rgba(92, 20, 34, 0.07) 52%, transparent 76%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Scroll Velocity Kinetic Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    /* Magnetic Button Transition */
+    .magnetic-btn {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-ivory">
+
+  <!-- Top Portfolio Credit Strip -->
+  <div class="bg-burgundy text-ivory text-[11px] tracking-[0.14em] uppercase py-2.5 px-4 text-center">
+    Concept Project — Hospitality &amp; Web Experience by
+    <a href="https://pixora-studios.vercel.app/" target="_blank" rel="noopener" class="underline decoration-ivory/60 decoration-2 underline-offset-4 font-semibold hover:opacity-80 transition-opacity">
+      PIXORA STUDIO
+    </a>
+  </div>
+
+  <!-- Minimalist Editorial Header -->
+  <header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md rule-b">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-baseline gap-3">
+        <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-burgundy">Café Bellvue</span>
+        <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.22em] text-burgundy/75 font-semibold">
+          Civil Lines • Nagpur
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-xs font-semibold uppercase tracking-[0.16em] text-burgundy/80">
+        <a href="#atelier" class="hover:text-burgundy transition-colors">The Atelier</a>
+        <a href="#menu" class="hover:text-burgundy transition-colors">La Carte</a>
+        <a href="#gallery" class="hover:text-burgundy transition-colors">Gallery</a>
+        <a href="#visit" class="hover:text-burgundy transition-colors">Location &amp; Hours</a>
+      </nav>
+
+      <a href="#reserve" class="magnetic-btn px-5 py-2.5 rounded-full bg-burgundy text-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-burgundy/85">
+        Reserve a Table
+      </a>
+    </div>
+  </header>
+
+  <!-- Editorial Hero with Borderless Rotational 3D Iced Coffee Glass -->
+  <section class="pt-8 pb-16 sm:pt-12 sm:pb-24 px-5 sm:px-10 rule-b relative overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <!-- Top Metadata Row -->
+      <div class="hero-meta flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 rule-b text-xs uppercase tracking-[0.18em] text-burgundy/75 font-medium">
+        <span>Parisian Patisserie &amp; Specialty Espresso Bar</span>
+        <span>22, Temple Road, Civil Lines — Open Tue–Sun</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        <!-- Left Typography Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <h1 class="font-serif text-[3.1rem] sm:text-[4.6rem] xl:text-[5.15rem] font-semibold leading-[1.03] tracking-[-0.02em] text-burgundy">
+            <span class="line-mask"><span class="line-inner">Slow-baked</span></span>
+            <span class="line-mask"><span class="line-inner"><em class="italic font-normal text-burgundy/85">French craft</em> &amp;</span></span>
+            <span class="line-mask"><span class="line-inner">single-origin espresso.</span></span>
+          </h1>
+
+          <p class="hero-fade text-base sm:text-lg text-burgundy/80 max-w-xl leading-relaxed">
+            Tucked beneath the rain trees of Temple Road in Civil Lines, Café Bellvue pairs 72-hour fermented butter viennoiserie with small-batch Chikmagalur roasts.
+          </p>
+
+          <!-- Compact Interactive Blend Switcher -->
+          <div class="hero-fade pt-1">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy/65">Signature Cold Glass:</span>
+              <span id="active-blend-price" class="text-xs font-bold text-burgundy">Crème Brûlée Latte — ₹240</span>
+            </div>
+            <div class="inline-flex flex-wrap gap-2" id="blend-switcher">
+              <button type="button" data-blend="latte" class="blend-btn active px-4 py-2 rounded-full bg-burgundy text-ivory text-xs font-semibold transition-all">
+                Crème Latte
+              </button>
+              <button type="button" data-blend="tonic" class="blend-btn px-4 py-2 rounded-full rule-all text-burgundy text-xs font-semibold hover:bg-burgundy/10 transition-all">
+                Nagpur Tonic
+              </button>
+              <button type="button" data-blend="cortado" class="blend-btn px-4 py-2 rounded-full rule-all text-burgundy text-xs font-semibold hover:bg-burgundy/10 transition-all">
+                Pistachio Cortado
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-fade flex flex-wrap items-center gap-4 pt-1">
+            <a href="#reserve" class="magnetic-btn px-7 py-4 rounded-full bg-burgundy text-ivory text-xs font-bold uppercase tracking-[0.16em] hover:bg-burgundy/85">
+              Book a Courtyard Table
+            </a>
+            <a href="#menu" class="magnetic-btn px-7 py-4 rounded-full rule-all text-burgundy text-xs font-bold uppercase tracking-[0.16em] hover:bg-burgundy hover:text-ivory">
+              Explore La Carte
+            </a>
+          </div>
+
+          <!-- Editorial Fact Strip -->
+          <div class="hero-fade grid grid-cols-3 gap-6 pt-7 mt-3 rule-t">
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl font-bold text-burgundy">8:00 AM</p>
+              <p class="text-xs text-burgundy/75 mt-1">First warm croissants out of the deck oven</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl font-bold text-burgundy">72 Hrs</p>
+              <p class="text-xs text-burgundy/75 mt-1">Cold fermentation for sourdough &amp; pastry</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl font-bold text-burgundy">No. 22</p>
+              <p class="text-xs text-burgundy/75 mt-1">Temple Road, Civil Lines, Nagpur</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Borderless Interactive 3D Fluted Iced Coffee Glass -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+          <div id="glass-3d-stage" aria-label="Interactive 3D rotational iced coffee glass">
+            <div class="glass-floor-shadow"></div>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-burgundy/55 font-semibold -mt-2 select-none">
+            Move cursor or drag to rotate 360°
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Velocity Kinetic Editorial Marquee -->
+  <div class="py-4 bg-burgundy text-ivory overflow-hidden select-none rule-b">
+    <div class="marquee-track flex items-center gap-10 text-xs font-semibold uppercase tracking-[0.24em]">
+      <span>72-Hour Cultured Butter Croissants</span>
+      <span>•</span>
+      <span>Single-Estate Chikmagalur Espresso</span>
+      <span>•</span>
+      <span>22 Temple Road, Civil Lines, Nagpur</span>
+      <span>•</span>
+      <span>Artisanal French Viennoiserie</span>
+      <span>•</span>
+      <span>72-Hour Cultured Butter Croissants</span>
+      <span>•</span>
+      <span>Single-Estate Chikmagalur Espresso</span>
+      <span>•</span>
+      <span>22 Temple Road, Civil Lines, Nagpur</span>
+      <span>•</span>
+      <span>Artisanal French Viennoiserie</span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <!-- Scroll-Scrubbed 3D Craft Showcase (3 Elevating Planes) -->
+  <section id="craft-3d-section" class="py-16 sm:py-24 px-5 sm:px-10 rule-b overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-up">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy/70">01 — Sensory Craft</span>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-burgundy mt-1">Three Pillars of Bellvue</h2>
+        </div>
+        <p class="text-sm text-burgundy/80 max-w-md">
+          Scroll through our morning ritual—from precision espresso extraction to warm, honeycombed lamination.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7" id="craft-planes">
+        <!-- Plane 1 -->
+        <div class="craft-plane rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
+          <div class="aspect-[4/4.3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" alt="Freshly pulled double espresso crema" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy/70">I • Extraction</span>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mt-1">9-Bar Precision</h3>
+            <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">Dialed in every morning at 7:30 AM for syrupy dark-cocoa crema and balanced sweetness.</p>
+          </div>
+        </div>
+
+        <!-- Plane 2 -->
+        <div class="craft-plane rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
+          <div class="aspect-[4/4.3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Silky micro-foam latte art" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy/70">II • Micro-Foam</span>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mt-1">Velvet Texture</h3>
+            <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">Farm-fresh milk steamed to 60°C or house-pressed roasted almond and oat blends.</p>
+          </div>
+        </div>
+
+        <!-- Plane 3 -->
+        <div class="craft-plane rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
+          <div class="aspect-[4/4.3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Golden baked butter croissants" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy/70">III • Viennoiserie</span>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mt-1">27-Layer Pastry</h3>
+            <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">Cold-fermented for three days and baked golden in small trays throughout the morning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Story & Duet -->
+  <section id="atelier" class="py-16 sm:py-24 px-5 sm:px-10 rule-b">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal-up">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy/70">02 — L’Atelier Bellvue</span>
+        <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.03] text-burgundy">
+          A Parisian corner café, built for unhurried Nagpur mornings.
+        </h2>
+        <p class="text-burgundy/80 text-base leading-relaxed">
+          Our kitchen begins before sunrise—laminating cultured butter into stone-milled flour for crisp, honeycombed croissants while our baristas dial in washed Arabica lots from Chikmagalur estates.
+        </p>
+        <div class="pt-3 space-y-3 text-sm text-burgundy/85">
+          <div class="flex items-start gap-3">
+            <span class="font-serif font-bold text-burgundy text-lg">I.</span>
+            <p><strong>In-House Viennoiserie:</strong> Baked in small batches every two hours so every pastry arrives warm.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="font-serif font-bold text-burgundy text-lg">II.</span>
+            <p><strong>Shaded Courtyard &amp; Reading Room:</strong> Quiet acoustic seating with natural daylight and high-speed fiber Wi-Fi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Real Photography -->
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <div class="sm:col-span-7">
+          <div class="rounded-[1.75rem] overflow-hidden shadow-lg rule-all aspect-[4/4.8]">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85"
+              alt="Specialty coffee service at Café Bellvue"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+        </div>
+        <div class="sm:col-span-5 space-y-6">
+          <div class="rounded-[1.75rem] overflow-hidden shadow-lg rule-all aspect-[4/4.2]">
+            <img
+              src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=900&q=85"
+              alt="Golden baked butter croissants fresh from the oven"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="p-6 rounded-2xl bg-burgundy text-ivory">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-ivory/75 font-bold">Daily Bakehouse Note</p>
+            <p class="font-serif text-xl italic mt-1 leading-snug">
+              “Good coffee needs no rush—only clean water, honest beans, and warm company.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu ("La Carte") — Tightened Spacing Below -->
+  <section id="menu" class="pt-16 pb-10 sm:pt-20 sm:pb-12 px-5 sm:px-10">
+    <div class="max-w-7xl mx-auto reveal-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7 mb-9 rule-b">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy/70">03 — La Carte</span>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-burgundy mt-1">Daily Menu &amp; Patisserie</h2>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2" id="menu-tabs">
+          <button type="button" data-filter="all" class="menu-tab active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] bg-burgundy text-ivory transition-colors">
+            All Offerings
+          </button>
+          <button type="button" data-filter="espresso" class="menu-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] rule-all text-burgundy hover:bg-burgundy/10 transition-colors">
+            Espresso &amp; Cold Bar
+          </button>
+          <button type="button" data-filter="patisserie" class="menu-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] rule-all text-burgundy hover:bg-burgundy/10 transition-colors">
+            French Patisserie
+          </button>
+          <button type="button" data-filter="tartines" class="menu-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] rule-all text-burgundy hover:bg-burgundy/10 transition-colors">
+            All-Day Tartines
+          </button>
+        </div>
+      </div>
+
+      <!-- Editorial Menu Grid with Real Dish Photography -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="menu-grid">
+        <!-- Menu Item 1 -->
+        <article data-category="espresso" class="menu-item group rounded-3xl overflow-hidden rule-all bg-ivory hover:shadow-xl transition-all flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80" alt="Crème Brûlée Iced Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">Crème Brûlée Iced Latte</h3>
+                <span class="font-serif text-2xl font-bold text-burgundy">₹240</span>
+              </div>
+              <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">Double ristretto poured over Madagascar vanilla bean cream, chilled milk, and caramelized sugar crust.</p>
+            </div>
+            <span class="inline-block mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy/60">Espresso Bar • Signature</span>
+          </div>
+        </article>
+
+        <!-- Menu Item 2 -->
+        <article data-category="espresso"
