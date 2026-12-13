@@ -6,12 +6,10 @@
   <title>Café Bellvue — Parisian Patisserie &amp; Espresso Bar | Civil Lines, Nagpur</title>
   <meta name="description" content="Café Bellvue is a Parisian patisserie and specialty espresso bar located at 22, Temple Road, Civil Lines, Nagpur. Concept hospitality website by PIXORA STUDIO." />
 
-  <!-- Editorial Serif & Clean Grotesque Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -30,10 +28,7 @@
     };
   </script>
 
-  <!-- Three.js & GSAP + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <style>
     :root {
@@ -48,68 +43,49 @@
       overflow-x: hidden;
     }
 
-    /* Hairline Editorial Dividers in Deep Crimson Burgundy */
     .rule-b { border-bottom: 1px solid rgba(92, 20, 34, 0.16); }
     .rule-t { border-top: 1px solid rgba(92, 20, 34, 0.16); }
     .rule-all { border: 1px solid rgba(92, 20, 34, 0.18); }
 
-    /* Masked Hero Line Reveal */
-    .line-mask {
-      overflow: hidden;
-      display: block;
-      padding-bottom: 0.08em;
-    }
-    .line-inner {
-      display: block;
-      transform: translateY(110%);
-    }
-
-    /* Borderless 3D Glass Canvas */
     #glass-3d-stage {
       position: relative;
       width: 100%;
-      height: 520px;
+      height: 500px;
       cursor: grab;
       touch-action: pan-y;
     }
-    #glass-3d-stage:active {
-      cursor: grabbing;
-    }
+    #glass-3d-stage:active { cursor: grabbing; }
     #glass-3d-stage canvas {
       display: block;
       width: 100% !important;
       height: 100% !important;
     }
 
-    /* Grounded Floor Shadow under Floating 3D Glass */
     .glass-floor-shadow {
       position: absolute;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       width: 210px;
-      height: 30px;
+      height: 28px;
       background: radial-gradient(ellipse at center, rgba(92, 20, 34, 0.24) 0%, rgba(92, 20, 34, 0.07) 52%, transparent 76%);
       border-radius: 50%;
       pointer-events: none;
     }
 
-    /* Scroll Velocity Kinetic Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
     .marquee-track {
       display: flex;
       width: max-content;
-      will-change: transform;
-    }
-
-    /* Magnetic Button Transition */
-    .magnetic-btn {
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      animation: marqueeScroll 28s linear infinite;
     }
   </style>
 </head>
 <body class="antialiased selection:bg-burgundy selection:text-ivory">
 
-  <!-- Top Portfolio Credit Strip -->
   <div class="bg-burgundy text-ivory text-[11px] tracking-[0.14em] uppercase py-2.5 px-4 text-center">
     Concept Project — Hospitality &amp; Web Experience by
     <a href="https://pixora-studios.vercel.app/" target="_blank" rel="noopener" class="underline decoration-ivory/60 decoration-2 underline-offset-4 font-semibold hover:opacity-80 transition-opacity">
@@ -117,7 +93,6 @@
     </a>
   </div>
 
-  <!-- Minimalist Editorial Header -->
   <header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md rule-b">
     <div class="max-w-7xl mx-auto px-5 sm:px-10 h-20 flex items-center justify-between">
       <a href="#" class="flex items-baseline gap-3">
@@ -134,42 +109,38 @@
         <a href="#visit" class="hover:text-burgundy transition-colors">Location &amp; Hours</a>
       </nav>
 
-      <a href="#reserve" class="magnetic-btn px-5 py-2.5 rounded-full bg-burgundy text-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-burgundy/85">
+      <a href="#reserve" class="px-5 py-2.5 rounded-full bg-burgundy text-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-burgundy/85 transition-colors">
         Reserve a Table
       </a>
     </div>
   </header>
 
-  <!-- Editorial Hero with Borderless Rotational 3D Iced Coffee Glass -->
   <section class="pt-8 pb-16 sm:pt-12 sm:pb-24 px-5 sm:px-10 rule-b relative overflow-hidden">
     <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Top Metadata Row -->
-      <div class="hero-meta flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 rule-b text-xs uppercase tracking-[0.18em] text-burgundy/75 font-medium">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 rule-b text-xs uppercase tracking-[0.18em] text-burgundy/75 font-medium">
         <span>Parisian Patisserie &amp; Specialty Espresso Bar</span>
         <span>22, Temple Road, Civil Lines — Open Tue–Sun</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-        <!-- Left Typography Column -->
         <div class="lg:col-span-6 space-y-6">
-          <h1 class="font-serif text-[3.1rem] sm:text-[4.6rem] xl:text-[5.15rem] font-semibold leading-[1.03] tracking-[-0.02em] text-burgundy">
-            <span class="line-mask"><span class="line-inner">Slow-baked</span></span>
-            <span class="line-mask"><span class="line-inner"><em class="italic font-normal text-burgundy/85">French craft</em> &amp;</span></span>
-            <span class="line-mask"><span class="line-inner">single-origin espresso.</span></span>
+          <h1 class="font-serif text-[3.1rem] sm:text-[4.6rem] xl:text-[5.15rem] font-semibold leading-[1.05] tracking-[-0.02em] text-burgundy">
+            Slow-baked<br />
+            <em class="italic font-normal text-burgundy/85">French craft</em> &amp;<br />
+            single-origin espresso.
           </h1>
 
-          <p class="hero-fade text-base sm:text-lg text-burgundy/80 max-w-xl leading-relaxed">
+          <p class="text-base sm:text-lg text-burgundy/80 max-w-xl leading-relaxed">
             Tucked beneath the rain trees of Temple Road in Civil Lines, Café Bellvue pairs 72-hour fermented butter viennoiserie with small-batch Chikmagalur roasts.
           </p>
 
-          <!-- Compact Interactive Blend Switcher -->
-          <div class="hero-fade pt-1">
+          <div class="pt-1">
             <div class="flex items-center gap-3 mb-2.5">
               <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy/65">Signature Cold Glass:</span>
               <span id="active-blend-price" class="text-xs font-bold text-burgundy">Crème Brûlée Latte — ₹240</span>
             </div>
             <div class="inline-flex flex-wrap gap-2" id="blend-switcher">
-              <button type="button" data-blend="latte" class="blend-btn active px-4 py-2 rounded-full bg-burgundy text-ivory text-xs font-semibold transition-all">
+              <button type="button" data-blend="latte" class="blend-btn px-4 py-2 rounded-full bg-burgundy text-ivory text-xs font-semibold transition-all">
                 Crème Latte
               </button>
               <button type="button" data-blend="tonic" class="blend-btn px-4 py-2 rounded-full rule-all text-burgundy text-xs font-semibold hover:bg-burgundy/10 transition-all">
@@ -181,17 +152,16 @@
             </div>
           </div>
 
-          <div class="hero-fade flex flex-wrap items-center gap-4 pt-1">
-            <a href="#reserve" class="magnetic-btn px-7 py-4 rounded-full bg-burgundy text-ivory text-xs font-bold uppercase tracking-[0.16em] hover:bg-burgundy/85">
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#reserve" class="px-7 py-4 rounded-full bg-burgundy text-ivory text-xs font-bold uppercase tracking-[0.16em] hover:bg-burgundy/85 transition-colors">
               Book a Courtyard Table
             </a>
-            <a href="#menu" class="magnetic-btn px-7 py-4 rounded-full rule-all text-burgundy text-xs font-bold uppercase tracking-[0.16em] hover:bg-burgundy hover:text-ivory">
+            <a href="#menu" class="px-7 py-4 rounded-full rule-all text-burgundy text-xs font-bold uppercase tracking-[0.16em] hover:bg-burgundy hover:text-ivory transition-colors">
               Explore La Carte
             </a>
           </div>
 
-          <!-- Editorial Fact Strip -->
-          <div class="hero-fade grid grid-cols-3 gap-6 pt-7 mt-3 rule-t">
+          <div class="grid grid-cols-3 gap-6 pt-7 mt-3 rule-t">
             <div>
               <p class="font-serif text-3xl sm:text-4xl font-bold text-burgundy">8:00 AM</p>
               <p class="text-xs text-burgundy/75 mt-1">First warm croissants out of the deck oven</p>
@@ -207,7 +177,6 @@
           </div>
         </div>
 
-        <!-- Right Borderless Interactive 3D Fluted Iced Coffee Glass -->
         <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
           <div id="glass-3d-stage" aria-label="Interactive 3D rotational iced coffee glass">
             <div class="glass-floor-shadow"></div>
@@ -220,7 +189,6 @@
     </div>
   </section>
 
-  <!-- Scroll-Velocity Kinetic Editorial Marquee -->
   <div class="py-4 bg-burgundy text-ivory overflow-hidden select-none rule-b">
     <div class="marquee-track flex items-center gap-10 text-xs font-semibold uppercase tracking-[0.24em]">
       <span>72-Hour Cultured Butter Croissants</span>
@@ -242,22 +210,20 @@
     </div>
   </div>
 
-  <!-- Scroll-Scrubbed 3D Craft Showcase (3 Elevating Planes) -->
-  <section id="craft-3d-section" class="py-16 sm:py-24 px-5 sm:px-10 rule-b overflow-hidden">
+  <section id="craft-3d-section" class="py-16 sm:py-24 px-5 sm:px-10 rule-b">
     <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy/70">01 — Sensory Craft</span>
           <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-burgundy mt-1">Three Pillars of Bellvue</h2>
         </div>
         <p class="text-sm text-burgundy/80 max-w-md">
-          Scroll through our morning ritual—from precision espresso extraction to warm, honeycombed lamination.
+          Experience our morning ritual—from precision espresso extraction to warm, honeycombed lamination.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7" id="craft-planes">
-        <!-- Plane 1 -->
-        <div class="craft-plane rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
           <div class="aspect-[4/4.3] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" alt="Freshly pulled double espresso crema" class="w-full h-full object-cover" />
           </div>
@@ -268,8 +234,7 @@
           </div>
         </div>
 
-        <!-- Plane 2 -->
-        <div class="craft-plane rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
+        <div class="rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
           <div class="aspect-[4/4.3] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Silky micro-foam latte art" class="w-full h-full object-cover" />
           </div>
@@ -280,8 +245,7 @@
           </div>
         </div>
 
-        <!-- Plane 3 -->
-        <div class="craft-plane rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
+        <div class="rounded-3xl overflow-hidden rule-all bg-ivory shadow-lg">
           <div class="aspect-[4/4.3] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Golden baked butter croissants" class="w-full h-full object-cover" />
           </div>
@@ -295,9 +259,8 @@
     </div>
   </section>
 
-  <!-- Editorial Story & Duet -->
   <section id="atelier" class="py-16 sm:py-24 px-5 sm:px-10 rule-b">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal-up">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-5 space-y-5">
         <span class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy/70">02 — L’Atelier Bellvue</span>
         <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.03] text-burgundy">
@@ -318,24 +281,15 @@
         </div>
       </div>
 
-      <!-- Layered Real Photography -->
       <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
         <div class="sm:col-span-7">
           <div class="rounded-[1.75rem] overflow-hidden shadow-lg rule-all aspect-[4/4.8]">
-            <img
-              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85"
-              alt="Specialty coffee service at Café Bellvue"
-              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-            />
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="Specialty coffee service at Café Bellvue" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
           </div>
         </div>
         <div class="sm:col-span-5 space-y-6">
           <div class="rounded-[1.75rem] overflow-hidden shadow-lg rule-all aspect-[4/4.2]">
-            <img
-              src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=900&q=85"
-              alt="Golden baked butter croissants fresh from the oven"
-              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-            />
+            <img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=900&q=85" alt="Golden baked butter croissants fresh from the oven" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
           </div>
           <div class="p-6 rounded-2xl bg-burgundy text-ivory">
             <p class="text-[10px] uppercase tracking-[0.2em] text-ivory/75 font-bold">Daily Bakehouse Note</p>
@@ -348,18 +302,16 @@
     </div>
   </section>
 
-  <!-- Interactive Menu ("La Carte") — Tightened Spacing Below -->
   <section id="menu" class="pt-16 pb-10 sm:pt-20 sm:pb-12 px-5 sm:px-10">
-    <div class="max-w-7xl mx-auto reveal-up">
+    <div class="max-w-7xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7 mb-9 rule-b">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy/70">03 — La Carte</span>
           <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-burgundy mt-1">Daily Menu &amp; Patisserie</h2>
         </div>
 
-        <!-- Category Tabs -->
         <div class="flex flex-wrap gap-2" id="menu-tabs">
-          <button type="button" data-filter="all" class="menu-tab active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] bg-burgundy text-ivory transition-colors">
+          <button type="button" data-filter="all" class="menu-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] bg-burgundy text-ivory transition-colors">
             All Offerings
           </button>
           <button type="button" data-filter="espresso" class="menu-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] rule-all text-burgundy hover:bg-burgundy/10 transition-colors">
@@ -374,9 +326,7 @@
         </div>
       </div>
 
-      <!-- Editorial Menu Grid with Real Dish Photography -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="menu-grid">
-        <!-- Menu Item 1 -->
         <article data-category="espresso" class="menu-item group rounded-3xl overflow-hidden rule-all bg-ivory hover:shadow-xl transition-all flex flex-col">
           <div class="aspect-[16/10] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80" alt="Crème Brûlée Iced Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -393,5 +343,518 @@
           </div>
         </article>
 
-        <!-- Menu Item 2 -->
-        <article data-category="espresso"
+        <article data-category="espresso" class="menu-item group rounded-3xl overflow-hidden rule-all bg-ivory hover:shadow-xl transition-all flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80" alt="Nagpur Mandarin Espresso Tonic" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">Nagpur Mandarin Espresso Tonic</h3>
+                <span class="font-serif text-2xl font-bold text-burgundy">₹250</span>
+              </div>
+              <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">18-hour steeped Chikmagalur cold brew layered over botanical tonic and fresh Nagpur orange peel.</p>
+            </div>
+            <span class="inline-block mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy/60">Cold Bar • House Special</span>
+          </div>
+        </article>
+
+        <article data-category="patisserie" class="menu-item group rounded-3xl overflow-hidden rule-all bg-ivory hover:shadow-xl transition-all flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=900&q=80" alt="Flaky French butter croissant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">Croissant au Beurre</h3>
+                <span class="font-serif text-2xl font-bold text-burgundy">₹180</span>
+              </div>
+                            <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">27-layer golden honeycomb pastry folded with cultured butter and baked crisp every morning.</p>
+            </div>
+            <span class="inline-block mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy/60">Viennoiserie • Baked 8 AM</span>
+          </div>
+        </article>
+                <article data-category="patisserie" class="menu-item group rounded-3xl overflow-hidden rule-all bg-ivory hover:shadow-xl transition-all flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=900&q=80" alt="Artisan chocolate pastry" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">Pain au Chocolat Noir</h3>
+                <span class="font-serif text-2xl font-bold text-burgundy">₹210</span>
+              </div>
+              <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">Delicate laminated dough wrapped around twin batons of 70% dark single-origin couverture chocolate.</p>
+            </div>
+            <span class="inline-block mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy/60">Patisserie • Classic</span>
+          </div>
+        </article>
+
+        <article data-category="tartines" class="menu-item group rounded-3xl overflow-hidden rule-all bg-ivory hover:shadow-xl transition-all flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80" alt="Avocado and whipped feta tartine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">Avocado &amp; Whipped Feta Tartine</h3>
+                <span class="font-serif text-2xl font-bold text-burgundy">₹310</span>
+              </div>
+              <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">House-baked country sourdough, smashed Hass avocado, lemon-whipped feta, and roasted hazelnut dukkah.</p>
+            </div>
+            <span class="inline-block mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy/60">All-Day Kitchen</span>
+          </div>
+        </article>
+
+        <article data-category="tartines" class="menu-item group rounded-3xl overflow-hidden rule-all bg-ivory hover:shadow-xl transition-all flex flex-col">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=900&q=80" alt="Brioche French toast with berries and honey" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">Brioche Perdue &amp; Wild Honey</h3>
+                <span class="font-serif text-2xl font-bold text-burgundy">₹330</span>
+              </div>
+              <p class="text-xs text-burgundy/75 mt-2 leading-relaxed">Vanilla-custard soaked house brioche caramelized in brown butter with mascarpone and seasonal berries.</p>
+            </div>
+            <span class="inline-block mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy/60">All-Day Kitchen</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="pt-8 pb-16 sm:pt-10 sm:pb-24 px-5 sm:px-10 rule-b">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pt-8 rule-t">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy/70">04 — L’Ambiance</span>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-burgundy mt-1">Inside 22, Temple Road</h2>
+        </div>
+        <p class="text-sm text-burgundy/75 max-w-sm">
+          Sunlit bistro tables, quiet reading alcoves, and an open espresso bar overlooking Civil Lines.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-6 rounded-3xl overflow-hidden rule-all aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85" alt="Warm sunlit café seating at Café Bellvue" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+        <div class="md:col-span-3 rounded-3xl overflow-hidden rule-all aspect-[4/3] md:aspect-auto">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Barista pouring specialty filter coffee" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+        <div class="md:col-span-3 rounded-3xl overflow-hidden rule-all aspect-[4/3] md:aspect-auto">
+          <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=85" alt="European style outdoor cafe terrace" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve" class="py-16 sm:py-24 px-5 sm:px-10 bg-burgundy text-ivory">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-7 bg-ivory text-burgundy p-8 sm:p-12 rounded-[2rem]">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-burgundy/70">Table Reservations</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-burgundy mt-1">Reserve Your Corner</h2>
+        <p class="text-sm text-burgundy/75 mt-2 mb-8">
+          Complete your details below to send an instant table request to our Civil Lines host desk on WhatsApp.
+        </p>
+
+        <form id="booking-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-[0.14em] text-burgundy/75 mb-2">Guest Name</label>
+              <input type="text" id="guest-name" required placeholder="Your full name" class="w-full px-4 py-3.5 rounded-xl bg-transparent rule-all text-sm text-burgundy focus:outline-none focus:border-burgundy" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-[0.14em] text-burgundy/75 mb-2">Party Size &amp; Area</label>
+              <select id="guest-count" class="w-full px-4 py-3.5 rounded-xl bg-ivory rule-all text-sm text-burgundy focus:outline-none focus:border-burgundy">
+                <option value="2 Guests — Courtyard Table">2 Guests — Courtyard Table</option>
+                <option value="4 Guests — Window Booth">4 Guests — Window Booth</option>
+                <option value="6+ Guests — Long Table">6+ Guests — Long Table</option>
+                <option value="1 Guest — Espresso Bar">1 Guest — Espresso Bar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-[0.14em] text-burgundy/75 mb-2">Preferred Date</label>
+              <input type="date" id="guest-date" required class="w-full px-4 py-3.5 rounded-xl bg-transparent rule-all text-sm text-burgundy focus:outline-none focus:border-burgundy" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-[0.14em] text-burgundy/75 mb-2">Preferred Seating</label>
+              <select id="guest-time" class="w-full px-4 py-3.5 rounded-xl bg-ivory rule-all text-sm text-burgundy focus:outline-none focus:border-burgundy">
+                <option value="9:30 AM (Morning Viennoiserie)">9:30 AM — Morning Viennoiserie</option>
+                <option value="1:00 PM (All-Day Tartines)">1:00 PM — All-Day Tartines</option>
+                <option value="5:30 PM (Evening Espresso)">5:30 PM — Evening Espresso</option>
+                <option value="8:30 PM (Dessert & Coffee)">8:30 PM — Dessert &amp; Coffee</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-full bg-burgundy text-ivory text-xs font-bold uppercase tracking-[0.18em] hover:bg-burgundy/85 transition-colors">
+            Send Reservation via WhatsApp →
+          </button>
+        </form>
+      </div>
+
+      <div id="visit" class="lg:col-span-5 flex flex-col justify-between space-y-8">
+        <div class="space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-ivory/75">Visit Café Bellvue</span>
+            <h3 class="font-serif text-4xl font-semibold text-ivory mt-1">Civil Lines, Nagpur</h3>
+          </div>
+
+          <div class="space-y-5 text-sm text-ivory/90">
+            <div class="pb-4 border-b border-ivory/20">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-ivory/65">Address</p>
+              <p class="mt-1 text-base">22, Temple Road, Civil Lines, Nagpur, Maharashtra 440001</p>
+            </div>
+
+            <div class="pb-4 border-b border-ivory/20">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-ivory/65">Opening Hours</p>
+              <p class="mt-1">Tuesday – Friday: 8:30 AM – 10:30 PM</p>
+              <p>Saturday – Sunday: 8:00 AM – 11:30 PM</p>
+              <p class="text-ivory/65 mt-0.5">Monday: Closed</p>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-ivory/65">Direct Concierge</p>
+              <p class="mt-1">+91 91902 1261430 • bonjour@cafebellvue.in</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden border border-ivory/20 h-52">
+          <iframe
+            title="Café Bellvue Civil Lines Nagpur Map"
+            src="https://www.google.com/maps?q=Temple+Road,+Civil+Lines,+Nagpur,+Maharashtra&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 bg-ivory text-burgundy/80 px-5 sm:px-10 rule-t">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-serif text-xl font-bold text-burgundy">Café Bellvue</span>
+        <span class="mx-2 opacity-30">•</span>
+        <span>22, Temple Road, Civil Lines, Nagpur</span>
+      </div>
+
+      <div>
+        Concept Project — Hospitality &amp; Web Experience by
+        <a href="https://pixora-studios.vercel.app/" target="_blank" rel="noopener" class="text-burgundy font-bold underline underline-offset-4 hover:opacity-75">
+          PIXORA STUDIO
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function init3DIcedCoffeeGlass() {
+      const stage = document.getElementById('glass-3d-stage');
+      if (!stage || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, stage.clientWidth / stage.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.35, 8.2);
+      camera.lookAt(0, 0.15, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      stage.appendChild(renderer.domElement);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xFAF5EB);
+
+      const softbox1 = new THREE.Mesh(
+        new THREE.PlaneGeometry(10, 14),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+      );
+      softbox1.position.set(6, 5, 6);
+      softbox1.lookAt(0, 0, 0);
+      envScene.add(softbox1);
+
+      const softbox2 = new THREE.Mesh(
+        new THREE.PlaneGeometry(8, 12),
+        new THREE.MeshBasicMaterial({ color: 0xFAF5EB, side: THREE.DoubleSide })
+      );
+      softbox2.position.set(-7, 4, 4);
+      softbox2.lookAt(0, 0, 0);
+      envScene.add(softbox2);
+
+      const warmBounce = new THREE.Mesh(
+        new THREE.PlaneGeometry(12, 8),
+        new THREE.MeshBasicMaterial({ color: 0x5C1422, side: THREE.DoubleSide })
+      );
+      warmBounce.position.set(0, -6, 3);
+      warmBounce.lookAt(0, 0, 0);
+      envScene.add(warmBounce);
+
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+
+      scene.add(new THREE.AmbientLight(0xFAF5EB, 0.72));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+      keyLight.position.set(5, 8, 6);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xFAF5EB, 0.9);
+      rimLight.position.set(-6, 5, -5);
+      scene.add(rimLight);
+
+      function createBeverageTextures(topHex, midHex, botHex) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 0, 512);
+        grad.addColorStop(0.0, topHex);
+        grad.addColorStop(0.32, midHex);
+        grad.addColorStop(0.75, botHex);
+        grad.addColorStop(1.0, botHex);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        for (let i = 0; i < 45; i++) {
+          const x = Math.random() * 512;
+          const y = 70 + Math.random() * 340;
+          const rx = 25 + Math.random() * 65;
+          const ry = 11 + Math.random() * 32;
+          const swirlGrad = ctx.createRadialGradient(x, y, 2, x, y, rx);
+          swirlGrad.addColorStop(0, i % 2 === 0 ? 'rgba(250, 245, 235, 0.34)' : 'rgba(92, 20, 34, 0.28)');
+          swirlGrad.addColorStop(1, 'rgba(250, 245, 235, 0)');
+          ctx.fillStyle = swirlGrad;
+          ctx.beginPath();
+          ctx.ellipse(x, y, rx, ry, (Math.random() - 0.5) * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const foamGrad = ctx.createLinearGradient(0, 0, 0, 65);
+        foamGrad.addColorStop(0, '#FAF5EB');
+        foamGrad.addColorStop(0.7, 'rgba(250, 245, 235, 0.92)');
+        foamGrad.addColorStop(1, 'rgba(250, 245, 235, 0)');
+        ctx.fillStyle = foamGrad;
+        ctx.fillRect(0, 0, 512, 65);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      const glassAssembly = new THREE.Group();
+      scene.add(glassAssembly);
+
+      const crystalGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.36,
+        roughness: 0.08,
+        metalness: 0.05,
+        reflectivity: 1.0,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+        side: THREE.DoubleSide
+      });
+
+      const basePuck = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.78, 0.34, 48), crystalGlassMat);
+      basePuck.position.y = -1.25;
+      glassAssembly.add(basePuck);
+
+      const flutedGeo = new THREE.CylinderGeometry(1.06, 0.84, 2.55, 84, 12, true);
+      const posAttr = flutedGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const vx = posAttr.getX(i);
+        const vy = posAttr.getY(i);
+        const vz = posAttr.getZ(i);
+        const angle = Math.atan2(vz, vx);
+        const radius = Math.hypot(vx, vz);
+        const heightMask = Math.sin(((vy + 1.275) / 2.55) * Math.PI);
+        const fluteWave = Math.cos(angle * 28) * 0.022 * heightMask;
+        const newR = radius + fluteWave;
+        posAttr.setX(i, Math.cos(angle) * newR);
+        posAttr.setZ(i, Math.sin(angle) * newR);
+      }
+      flutedGeo.computeVertexNormals();
+
+      const outerGlass = new THREE.Mesh(flutedGeo, crystalGlassMat);
+      outerGlass.position.y = 0.16;
+      glassAssembly.add(outerGlass);
+
+      const rimMesh = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.028, 16, 64), crystalGlassMat);
+      rimMesh.rotation.x = Math.PI / 2;
+      rimMesh.position.y = 1.43;
+      glassAssembly.add(rimMesh);
+
+      const liquidMat = new THREE.MeshPhysicalMaterial({
+        map: createBeverageTextures('#5C1422', '#8B2638', '#FAF5EB'),
+        roughness: 0.18,
+        metalness: 0.02,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.12
+      });
+      const liquidMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.99, 0.79, 2.22, 48), liquidMat);
+      liquidMesh.position.y = 0.05;
+      glassAssembly.add(liquidMesh);
+
+      const foamTopMat = new THREE.MeshStandardMaterial({ color: 0xFAF5EB, roughness: 0.55 });
+      const foamTop = new THREE.Mesh(new THREE.CircleGeometry(0.99, 48), foamTopMat);
+      foamTop.rotation.x = -Math.PI / 2;
+      foamTop.position.y = 1.165;
+      glassAssembly.add(foamTop);
+
+      const iceMat = new THREE.MeshPhysicalMaterial({
+        color: 0xFAF5EB,
+        transparent: true,
+        opacity: 0.65,
+        roughness: 0.12,
+        clearcoat: 1.0
+      });
+      [
+        { pos: [-0.34, 1.14, 0.22], rot: [0.35, 0.5, 0.2], scale: [0.42, 0.36, 0.42] },
+        { pos: [0.32, 1.17, -0.18], rot: [-0.25, 0.8, -0.3], scale: [0.4, 0.35, 0.38] },
+        { pos: [0.05, 1.12, 0.38], rot: [0.2, -0.4, 0.4], scale: [0.36, 0.32, 0.36] }
+      ].forEach(s => {
+        const cube = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), iceMat);
+        cube.position.set(...s.pos);
+        cube.rotation.set(...s.rot);
+        cube.scale.set(...s.scale);
+        glassAssembly.add(cube);
+      });
+
+      const strawMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.068, 0.068, 3.35, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0x5C1422, metalness: 0.35, roughness: 0.2, clearcoat: 0.8 })
+      );
+      strawMesh.position.set(0.28, 0.55, -0.08);
+      strawMesh.rotation.z = -0.22;
+      strawMesh.rotation.x = 0.08;
+      glassAssembly.add(strawMesh);
+
+      const garnishGroup = new THREE.Group();
+      const peelMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.46, 0.46, 0.07, 24, 1, false, 0, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0x5C1422, roughness: 0.45 })
+      );
+      const pulpMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.41, 0.41, 0.074, 24, 1, false, 0, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0xFAF5EB, roughness: 0.3 })
+      );
+      garnishGroup.add(peelMesh, pulpMesh);
+      garnishGroup.position.set(-0.98, 1.42, 0.15);
+      garnishGroup.rotation.set(0.4, 0.3, 0.65);
+      garnishGroup.visible = false;
+      glassAssembly.add(garnishGroup);
+
+      let isDragging = false;
+      let prevPointerX = 0;
+      let targetRotY = 0.4;
+      let currentRotY = 0.4;
+      let targetRotX = 0.04;
+      let currentRotX = 0.04;
+      let pointerOffsetX = 0;
+
+      stage.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevPointerX = e.clientX;
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (isDragging) {
+          targetRotY += (e.clientX - prevPointerX) * 0.013;
+          prevPointerX = e.clientX;
+        } else {
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = (e.clientY / window.innerHeight) * 2 - 1;
+          pointerOffsetX = nx * 0.55;
+          targetRotX = 0.04 + ny * 0.12;
+              }
+      }, { passive: true });
+
+      const blendConfigs = {
+        latte: { label: 'Crème Brûlée Latte — ₹240', colors: ['#5C1422', '#8B2638', '#FAF5EB'], garnish: false },
+        tonic: { label: 'Nagpur Mandarin Tonic — ₹250', colors: ['#5C1422', '#7A1C2E', '#D8C7B8'], garnish: true },
+        cortado: { label: 'Pistachio Cortado — ₹220', colors: ['#470E19', '#6E1829', '#FAF5EB'], garnish: false }
+      };
+
+      document.querySelectorAll('.blend-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.blend-btn').forEach(b => {
+            b.classList.remove('bg-burgundy', 'text-ivory');
+            b.classList.add('rule-all', 'text-burgundy');
+          });
+          btn.classList.remove('rule-all', 'text-burgundy');
+          btn.classList.add('bg-burgundy', 'text-ivory');
+
+          const cfg = blendConfigs[btn.getAttribute('data-blend')];
+          if (cfg) {
+            document.getElementById('active-blend-price').textContent = cfg.label;
+            liquidMat.map = createBeverageTextures(...cfg.colors);
+            liquidMat.needsUpdate = true;
+            garnishGroup.visible = cfg.garnish;
+            targetRotY += Math.PI * 2;
+          }
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (!stage.clientWidth) return;
+        camera.aspect = stage.clientWidth / stage.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(stage.clientWidth, stage.clientHeight);
+      });
+
+      let time = 0;
+      function renderLoop() {
+        requestAnimationFrame(renderLoop);
+        time += 0.016;
+        if (!isDragging) targetRotY += 0.004;
+        currentRotY += (targetRotY + pointerOffsetX - currentRotY) * 0.075;
+        currentRotX += (targetRotX - currentRotX) * 0.075;
+        glassAssembly.rotation.y = currentRotY;
+        glassAssembly.rotation.x = currentRotX;
+        glassAssembly.position.y = Math.sin(time * 1.4) * 0.055;
+        renderer.render(scene, camera);
+      }
+      renderLoop();
+    })();
+
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => {
+          t.classList.remove('bg-burgundy', 'text-ivory');
+          t.classList.add('rule-all', 'text-burgundy');
+        });
+        tab.classList.remove('rule-all', 'text-burgundy');
+        tab.classList.add('bg-burgundy', 'text-ivory');
+
+        const filter = tab.getAttribute('data-filter');
+        document.querySelectorAll('.menu-item').forEach(card => {
+          card.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const guests = document.getElementById('guest-count').value;
+      const date = document.getElementById('guest-date').value;
+      const time = document.getElementById('guest-time').value;
+      const text = `Bonjour Café Bellvue! I'd like to reserve a table:\n• Name: ${name}\n• Party Size: ${guests}\n• Date: ${date}\n• Time: ${time}`;
+      window.open(`https://wa.me/91919021261430?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
