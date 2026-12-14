@@ -341,7 +341,259 @@
 </head>
 <body class="bg-obsidian text-gray-100 bg-grid-architectural selection:bg-crimson selection:text-white">
   <div id="scroll-progress" aria-hidden="true"></div>
+<!-- PIXORA STUDIO 3D Architectural Split-Shutter Preloader -->
+<div id="px3d-loader" aria-hidden="true">
+  <div class="px3d-shutter px3d-top">
+    <div class="px3d-grid"></div>
+    <div class="px3d-seam-glow"></div>
+  </div>
+  <div class="px3d-shutter px3d-bottom">
+    <div class="px3d-grid"></div>
+    <div class="px3d-seam-glow"></div>
+  </div>
 
+  <div class="px3d-stage">
+    <div class="px3d-monolith">
+      <div class="px3d-emblem-wrap">
+        <img src="/icon.png" alt="" class="px3d-icon" />
+        <span class="px3d-sheen"></span>
+      </div>
+      <div class="px3d-wordmark">
+        <div class="px3d-title">PIXORA</div>
+        <div class="px3d-sub">STUDIO</div>
+      </div>
+    </div>
+
+    <div class="px3d-progress-wrap">
+      <div class="px3d-track">
+        <div class="px3d-bar" id="px3d-bar"></div>
+      </div>
+      <div class="px3d-meta">
+        <span>INITIALIZING STUDIO</span>
+        <span id="px3d-pct">00%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #px3d-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    perspective: 1100px;
+    overflow: hidden;
+    pointer-events: all;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  #px3d-loader .px3d-shutter {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #0D0D0F;
+    overflow: hidden;
+    will-change: transform;
+    transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  #px3d-loader .px3d-top {
+    top: 0;
+    transform-origin: top center;
+  }
+  #px3d-loader .px3d-bottom {
+    bottom: 0;
+    transform-origin: bottom center;
+  }
+  #px3d-loader .px3d-grid {
+    position: absolute;
+    inset: -40%;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    transform: rotateX(58deg) translateY(-10%);
+    opacity: 0.7;
+  }
+  #px3d-loader .px3d-seam-glow {
+    position: absolute;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #FF2E4C, transparent);
+    box-shadow: 0 0 14px rgba(255, 46, 76, 0.85);
+    transform: translateX(-50%);
+    transition: width 0.6s ease;
+  }
+  #px3d-loader .px3d-top .px3d-seam-glow { bottom: 0; }
+  #px3d-loader .px3d-bottom .px3d-seam-glow { top: 0; }
+
+  #px3d-loader.px3d-ready .px3d-seam-glow {
+    width: 78%;
+  }
+  #px3d-loader.px3d-open {
+    pointer-events: none;
+  }
+  #px3d-loader.px3d-open .px3d-top {
+    transform: translateY(-102%) rotateX(18deg);
+  }
+  #px3d-loader.px3d-open .px3d-bottom {
+    transform: translateY(102%) rotateX(-18deg);
+  }
+
+  #px3d-loader .px3d-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.55s ease;
+  }
+  #px3d-loader.px3d-open .px3d-stage {
+    opacity: 0;
+    transform: translateZ(180px) scale(1.12);
+  }
+
+  #px3d-loader .px3d-monolith {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 22px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transform: rotateY(-24deg) rotateX(12deg) translateZ(-60px) scale(0.92);
+    animation: px3dMonolithIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes px3dMonolithIn {
+    to {
+      opacity: 1;
+      transform: rotateY(0deg) rotateX(0deg) translateZ(0px) scale(1);
+    }
+  }
+
+  #px3d-loader .px3d-emblem-wrap {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 46, 76, 0.45);
+    box-shadow: 0 0 20px rgba(255, 46, 76, 0.22);
+    flex-shrink: 0;
+  }
+  #px3d-loader .px3d-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #px3d-loader .px3d-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+    transform: translateX(-140%);
+    animation: px3dSheen 1.1s 0.25s ease forwards;
+  }
+  @keyframes px3dSheen {
+    to { transform: translateX(140%); }
+  }
+
+  #px3d-loader .px3d-wordmark {
+    line-height: 1.15;
+  }
+  #px3d-loader .px3d-title {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+  }
+  #px3d-loader .px3d-sub {
+    color: #A1A1AA;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.46em;
+    margin-top: 3px;
+  }
+
+  #px3d-loader .px3d-progress-wrap {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #px3d-loader .px3d-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  #px3d-loader .px3d-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #FF2E4C, #FF6B81);
+    box-shadow: 0 0 10px #FF2E4C;
+  }
+  #px3d-loader .px3d-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: #A1A1AA;
+    font-variant-numeric: tabular-nums;
+  }
+  #px3d-loader #px3d-pct {
+    color: #FF2E4C;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #px3d-loader { display: none !important; }
+  }
+</style>
+
+<script>
+  (function () {
+    var loader = document.getElementById('px3d-loader');
+    var bar = document.getElementById('px3d-bar');
+    var pct = document.getElementById('px3d-pct');
+    if (!loader || !bar || !pct) return;
+
+    var duration = 1350;
+    var start = null;
+    loader.classList.add('px3d-ready');
+
+    function step(ts) {
+      if (!start) start = ts;
+      var elapsed = ts - start;
+      var p = Math.min(elapsed / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = Math.round(eased * 100);
+      bar.style.width = val + '%';
+      pct.textContent = (val < 10 ? '0' : '') + val + '%';
+
+      if (p < 1) {
+        requestAnimationFrame(step);
+      } else {
+        setTimeout(function () {
+          loader.classList.add('px3d-open');
+          setTimeout(function () {
+            if (loader.parentNode) loader.parentNode.removeChild(loader);
+          }, 900);
+        }, 120);
+      }
+    }
+    requestAnimationFrame(step);
+  })();
+</script>
+  
   <header class="sticky top-0 z-50 bg-[#0B0B0E]/95 border-b border-white/[0.08]">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
       <a href="#home" class="flex items-center gap-3 group focus:outline-none">
