@@ -35,7 +35,23 @@
       --ivory: #FAF5EB;
       --burgundy: #5C1422;
     }
-
+/* Smooth Mobile Touch & Rendering Optimization */
+html {
+  scroll-behavior: auto !important;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
+img {
+  content-visibility: auto;
+}
+    
     body {
       background-color: var(--ivory);
       color: var(--burgundy);
@@ -856,5 +872,20 @@
       window.open(`https://wa.me/91919021261430?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
   </script>
+  <script>
+  window.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('img').forEach(function (img, idx) {
+      if (idx > 1) {
+        img.setAttribute('loading', 'lazy');
+        img.setAttribute('decoding', 'async');
+      }
+    });
+
+    if (window.Lenis && window.matchMedia('(pointer: coarse)').matches) {
+      document.documentElement.classList.remove('lenis', 'lenis-smooth');
+    }
+  });
+  </script>
+  
 </body>
 </html>
