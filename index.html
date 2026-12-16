@@ -78,26 +78,7 @@
       --accent: #F42554;
       --border-subtle: rgba(255, 255, 255, 0.08);
     }
-/* Mobile Touch & GPU Smoothness */
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: auto;
-}
-body {
-  overscroll-behavior-y: none;
-  -webkit-tap-highlight-color: transparent;
-}
-a, button, .studio-card {
-  touch-action: manipulation;
-}
-@media (max-width: 768px) {
-  .hero-section, #hero {
-    min-height: 100dvh;
-  }
-  canvas {
-    will-change: transform;
-  }
-}
+
     
     * {
       box-sizing: border-box;
@@ -1707,27 +1688,9 @@ a, button, .studio-card {
           card.style.transform = '';
         });
       });
-    }
-  });
-</script>
-  <!-- PIXORA STUDIO Mobile GPU & Touch Optimizer -->
-<script>
-  (function () {
-    var isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
-
-    if (isMobile && window.THREE && THREE.WebGLRenderer) {
-      var origSetPixelRatio = THREE.WebGLRenderer.prototype.setPixelRatio;
-      THREE.WebGLRenderer.prototype.setPixelRatio = function (ratio) {
-        return origSetPixelRatio.call(this, Math.min(ratio || 1, 1.5));
-      };
-    }
-
-    window.addEventListener('DOMContentLoaded', function () {
-      if (isMobile) {
-        document.documentElement.style.scrollBehavior = 'smooth';
-      }
+    
+  
     });
-  })();
 </script>
   
 </body>
