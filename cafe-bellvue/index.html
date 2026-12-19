@@ -843,7 +843,8 @@ body {
         requestAnimationFrame(renderLoop);
         time += 0.016;
         if (!isDragging) targetRotY += 0.004;
-        currentRotY += (targetRotY + pointerOffsetX - currentRotY) * 0.08;
+        currentRotX += (targetRotX - currentRotX) * 0.075;
+        
 currentRotX += (targetRotX + pointerOffsetY - currentRotX) * 0.08;
         
         
