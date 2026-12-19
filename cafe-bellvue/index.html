@@ -813,7 +813,7 @@ body {
     }, { passive: true });
       
       const blendConfigs = {
-        let pointerOffsetY = 0;
+      
       
         latte: { label: 'Crème Brûlée Latte — ₹240', colors: ['#5C1422', '#8B2638', '#FAF5EB'], garnish: false },
         tonic: { label: 'Nagpur Mandarin Tonic — ₹250', colors: ['#5C1422', '#7A1C2E', '#D8C7B8'], garnish: true },
@@ -852,9 +852,10 @@ body {
         requestAnimationFrame(renderLoop);
         time += 0.016;
         if (!isDragging) targetRotY += 0.004;
-        currentRotX += (targetRotX - currentRotX) * 0.075;
-        
+        currentRotY += (targetRotY + pointerOffsetX - currentRotY) * 0.08;
 currentRotX += (targetRotX + pointerOffsetY - currentRotX) * 0.08;
+        
+        
         
         
         glassAssembly.rotation.y = currentRotY;
