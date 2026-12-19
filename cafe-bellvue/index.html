@@ -778,31 +778,40 @@ body {
       garnishGroup.visible = false;
       glassAssembly.add(garnishGroup);
 
-      let isDragging = false;
-      let prevPointerX = 0;
-      let targetRotY = 0.4;
-      let currentRotY = 0.4;
-      let targetRotX = 0.04;
-      let currentRotX = 0.04;
-      let pointerOffsetX = 0;
+          let isDragging = false;
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+    let targetRotY = 0.4;
+    let currentRotY = 0.4;
+    let targetRotX = 0.08;
+    let currentRotX = 0.08;
+    let pointerOffsetX = 0;
+    let pointerOffsetY = 0;
 
-      stage.addEventListener('pointerdown', (e) => {
-        isDragging = true;
+    stage.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      prevPointerX = e.clientX;
+      prevPointerY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (isDragging) {
+        targetRotY += (e.clientX - prevPointerX) * 0.015;
+        targetRotX = Math.max(-0.85, Math.min(0.85, targetRotX + (e.clientY - prevPointerY) * 0.01));
         prevPointerX = e.clientX;
-      });
-      window.addEventListener('pointerup', () => { isDragging = false; });
-      window.addEventListener('pointermove', (e) => {
-        if (isDragging) {
-          targetRotY += (e.clientX - prevPointerX) * 0.013;
-          prevPointerX = e.clientX;
-        } else {
-          const nx = (e.clientX / window.innerWidth) * 2 - 1;
-          const ny = (e.clientY / window.innerHeight) * 2 - 1;
-          pointerOffsetX = nx * 0.55;
-          targetRotX = 0.04 + ny * 0.12;
-              }
-      }, { passive: true });
-
+        prevPointerY = e.clientY;
+      } else {
+        const nx = (e.clientX / window.innerWidth) * 2 - 1;
+        const ny = (e.clientY / window.innerHeight) * 2 - 1;
+        pointerOffsetX = nx * 1.15;
+        pointerOffsetY = ny * 0.45;
+      }
+    }, { passive: true });
+      
       const blendConfigs = {
         let pointerOffsetY = 0;
       
