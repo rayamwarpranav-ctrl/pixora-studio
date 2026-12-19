@@ -846,7 +846,10 @@ body {
         glassAssembly.rotation.y = currentRotY;
         glassAssembly.rotation.x = currentRotX;
         glassAssembly.position.y = Math.sin(time * 1.4) * 0.055;
-        renderer.render(scene, camera);
+        if (window.scrollY < window.innerHeight * 1.2) {
+  renderer.render(scene, camera);
+        }
+        
       }
       renderLoop();
     })();
