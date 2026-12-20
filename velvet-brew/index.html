@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Brew — Specialty Coffee &amp; Editorial Cafe</title>
+  <meta name="description" content="Velvet Brew is a specialty coffee house in Nagpur crafted for slow mornings, single-origin pour-overs, and quiet evenings. Designed by Pixora Studio." />
+  <meta property="og:title" content="Velvet Brew — Specialty Coffee &amp; Editorial Cafe" />
+  <meta property="og:description" content="Single-origin Indian Arabica, architectural interiors, and direct WhatsApp table reservations." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230A1120'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' fill='%23D4B886' font-family='Georgia,serif' font-size='26' letter-spacing='1'%3EVB%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Velvet Brew",
+    "description": "Specialty coffee house and editorial cafe in Civil Lines, Nagpur.",
+    "servesCuisine": "Specialty Coffee, Artisanal Bakery, Cafe",
+    "priceRange": "₹₹",
+    "telephone": "+919876543210",
+    "openingHours": "Mo-Su 08:00-23:30",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Civil Lines",
+      "addressLocality": "Nagpur",
+      "addressRegion": "MH",
+      "postalCode": "440001",
+      "addressCountry": "IN"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "1240"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --midnight: #0A1120;
+      --deep-blue: #101A2E;
+      --champagne: #D4B886;
+      --champagne-soft: rgba(212, 184, 134, 0.25);
+      --ivory: #F5F1E8;
+      --cream: #EFE9DC;
+      --ink: #141B29;
+      --ink-muted: #5A606B;
+      --hairline-dark: rgba(245, 241, 232, 0.14);
+      --hairline-light: rgba(20, 27, 41, 0.14);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; background: var(--midnight); }
+    body {
+      font-family: var(--sans);
+      background: var(--midnight);
+      color: var(--ivory);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    /* Preloader */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--midnight);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-mark {
+      font-family: var(--serif); font-size: 2rem; letter-spacing: 0.25em;
+      color: var(--champagne); text-transform: uppercase;
+    }
+
+    /* Custom Desktop Cursor */
+    .cursor-ring {
+      position: fixed; top: 0; left: 0; width: 32px; height: 32px;
+      border: 1px solid rgba(212, 184, 134, 0.65); border-radius: 50%;
+      pointer-events: none; z-index: 9500; transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease;
+      display: none;
+    }
+    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .cursor-ring { display: block; }
+    }
+    .cursor-ring.active { width: 52px; height: 52px; border-color: var(--champagne); }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--champagne); font-weight: 500;
+    }
+    .eyebrow-dark { color: #8A6E3D; }
+    .display-xl {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(3.6rem, 10vw, 8.8rem);
+      line-height: 0.92; letter-spacing: -0.035em;
+    }
+    .display-lg {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2.5rem, 6vw, 5.2rem);
+      line-height: 1.0; letter-spacing: -0.03em;
+    }
+    .serif-italic { font-style: italic; font-weight: 300; }
+
+    /* Tactile Buttons & Hairlines */
+    .btn-champagne {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      min-height: 44px; padding: 0.75rem 1.7rem;
+      background: var(--champagne); color: var(--midnight);
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600;
+      transition: transform 0.18s ease, background 0.22s ease;
+    }
+    .btn-champagne:hover { background: #e2c99c; }
+    .btn-champagne:active { transform: scale(0.97); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      min-height: 44px; padding: 0.75rem 1.6rem;
+      border: 1px solid var(--champagne-soft); color: var(--ivory);
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+      transition: transform 0.18s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+    .btn-outline:hover { border-color: var(--champagne); color: var(--champagne); }
+    .btn-outline:active { transform: scale(0.97); }
+
+    .btn-outline-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      min-height: 44px; padding: 0.75rem 1.6rem;
+      border: 1px solid rgba(20, 27, 41, 0.25); color: var(--ink);
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+      transition: transform 0.18s ease, border-color 0.22s ease;
+    }
+    .btn-outline-dark:hover { border-color: var(--ink); }
+    .btn-outline-dark:active { transform: scale(0.97); }
+
+    .nav-link { position: relative; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.4rem 0; opacity: 0.82; transition: opacity 0.2s ease, color 0.2s ease; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+      background: var(--champagne); transform: scaleX(0); transform-origin: right;
+      transition: transform 0.28s ease;
+    }
+    .nav-link:hover, .nav-link.active { opacity: 1; color: var(--champagne); }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
+
+    /* Layout Helpers */
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3.5rem); }
+    .section-dark { background: var(--midnight); color: var(--ivory); padding: clamp(4.5rem, 9vw, 8.5rem) 0; contain: layout style paint; }
+    .section-deep { background: var(--deep-blue); color: var(--ivory); padding: clamp(4.5rem, 9vw, 8.5rem) 0; contain: layout style paint; }
+    .section-cream { background: var(--ivory); color: var(--ink); padding: clamp(4.5rem, 9vw, 8.5rem) 0; contain: layout style paint; }
+    .hr-dark { border: 0; border-top: 1px solid var(--hairline-dark); }
+    .hr-light { border: 0; border-top: 1px solid var(--hairline-light); }
+
+    /* Unified Editorial Color Grade */
+    .editorial-img {
+      filter: contrast(1.04) saturate(0.88) brightness(0.95);
+      background: linear-gradient(135deg, #1b2436, #0d1422);
+      object-fit: cover; width: 100%; height: 100%;
+    }
+        /* Header */
+    header.site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
+      background: rgba(10, 17, 32, 0.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--serif); font-size: 1.25rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .brand-circle {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--champagne-soft);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--champagne);
+    }
+    nav.desktop-nav { display: flex; align-items: center; gap: 2rem; }
+    .mobile-toggle { display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 1px solid var(--hairline-dark); }
+
+    /* Mobile Drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 1200; background: var(--midnight);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .drawer.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .drawer a { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; }
+    .drawer-close { position: absolute; top: 1.25rem; right: 1.25rem; min-width: 44px; min-height: 44px; font-size: 1.5rem; }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100svh; display: flex; align-items: flex-end;
+      padding: 7rem 0 clamp(3rem, 7vw, 5.5rem); overflow: hidden; contain: layout style paint;
+    }
+    #silkCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(10,17,32,0.4) 0%, rgba(10,17,32,0.68) 65%, rgba(10,17,32,0.96) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; width: 100%; }
+    .hero-top-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory);
+      padding-bottom: 0.25rem; border-bottom: 1px solid var(--champagne-soft);
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; }
+    .status-dot.closed { background: #F87171; }
+    .hero-bottom {
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2rem; align-items: end;
+      margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--hairline-dark);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-end; }
+
+    /* Social Proof Strip */
+    .proof-strip {
+      background: var(--deep-blue); border-top: 1px solid var(--hairline-dark); border-bottom: 1px solid var(--hairline-dark);
+      padding: 1.1rem 0;
+    }
+    .proof-grid {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245, 241, 232, 0.78);
+    }
+
+    /* Grids */
+    .story-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .craft-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hairline-dark); margin-top: 3.5rem; }
+    .craft-col { padding: 2rem 1.5rem 0 0; border-right: 1px solid var(--hairline-dark); }
+    .craft-col:not(:first-child) { padding-left: 1.5rem; }
+    .craft-col:last-child { border-right: 0; padding-right: 0; }
+
+    /* Menu */
+    .menu-controls {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem;
+      margin: 2.5rem 0 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--hairline-light);
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .filter-btn {
+      min-height: 40px; padding: 0.45rem 1.1rem; font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; border-bottom: 1px solid transparent; color: var(--ink-muted);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .menu-search {
+      width: 100%; max-width: 280px; padding: 0.65rem 0;
+      border: 0; border-bottom: 1px solid rgba(20, 27, 41, 0.28);
+      background: transparent; font-family: inherit; font-size: 0.92rem; color: var(--ink); outline: none;
+    }
+    .menu-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem;
+      padding: 1.5rem 0; border-bottom: 1px solid var(--hairline-light);
+      text-align: left; width: 100%; transition: opacity 0.2s ease;
+    }
+    .menu-item:hover { opacity: 0.76; }
+    .menu-item-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; color: var(--ink); }
+    .menu-item-desc { font-size: 0.88rem; color: var(--ink-muted); margin-top: 0.25rem; }
+    .menu-badge {
+      display: inline-block; margin-top: 0.45rem; font-size: 0.64rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #8A6E3D; font-weight: 600;
+    }
+    .menu-price { font-family: var(--serif); font-size: 1.35rem; white-space: nowrap; color: var(--ink); }
+
+    /* Asymmetrical Editorial Gallery */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; margin-top: 3rem;
+    }
+    .g-card { position: relative; overflow: hidden; cursor: pointer; opacity: 1; }
+    .g-card img { transition: transform 0.65s ease; }
+    .g-card:hover img { transform: scale(1.04); }
+    .g-cap {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 1.1rem;
+      background: linear-gradient(transparent, rgba(10, 17, 32, 0.82));
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .g-1 { grid-column: span 7; aspect-ratio: 16/10; }
+    .g-2 { grid-column: span 5; aspect-ratio: 4/5; }
+    .g-3 { grid-column: span 4; aspect-ratio: 4/5; }
+    .g-4 { grid-column: span 8; aspect-ratio: 16/9; }
+    .g-5 { grid-column: span 6; aspect-ratio: 4/3; }
+    .g-6 { grid-column: span 6; aspect-ratio: 4/3; }
+
+    /* Reviews & Visit */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; }
+    .review-col { border-top: 1px solid var(--hairline-light); padding-top: 1.5rem; }
+    .review-quote { font-family: var(--serif); font-size: 1.4rem; line-height: 1.35; margin-bottom: 1rem; color: var(--ink); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .map-card {
+      border: 1px solid var(--hairline-dark); padding: 2rem; background: rgba(245, 241, 232, 0.02);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 280px;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: #070C17; border-top: 1px solid var(--hairline-dark);
+      padding: 4.5rem 0 2.5rem; color: rgba(245, 241, 232, 0.72);
+    }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid var(--hairline-dark); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.75rem; font-size: 0.78rem; }
+
+    /* Floating Controls & Modals */
+    .wa-fab {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 880;
+      width: 54px; height: 54px; border-radius: 50%; background: var(--champagne); color: var(--midnight);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      transition: transform 0.2s ease;
+    }
+    .wa-fab:hover { transform: scale(1.06); }
+    .top-btn {
+      position: fixed; right: 1.25rem; bottom: 5.25rem; z-index: 870;
+      width: 44px; height: 44px; border-radius: 50%; background: var(--deep-blue);
+      border: 1px solid var(--champagne-soft); color: var(--champagne);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .top-btn.show { opacity: 1; pointer-events: auto; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1500; background: rgba(7, 12, 23, 0.88); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .modal-panel {
+      width: 100%; max-width: 480px; background: var(--deep-blue); border: 1px solid var(--champagne-soft);
+      padding: 2rem; position: relative; color: var(--ivory);
+    }
+    .modal-close { position: absolute; top: 0.75rem; right: 0.75rem; min-width: 44px; min-height: 44px; font-size: 1.35rem; color: var(--champagne); }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.35rem; }
+    .field input, .field select {
+      width: 100%; padding: 0.7rem 0.85rem; background: var(--midnight);
+      border: 1px solid var(--hairline-dark); color: var(--ivory); font-family: inherit; font-size: 0.92rem;
+    }
+
+    .lightbox-img { max-height: 76vh; max-width: 90vw; object-fit: contain; border: 1px solid var(--hairline-dark); }
+    .lb-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      min-width: 48px; min-height: 48px; font-size: 1.8rem; color: var(--champagne);
+      background: rgba(10, 17, 32, 0.7); border: 1px solid var(--champagne-soft);
+    }
+    .lb-prev { left: 1rem; }
+    .lb-next { right: 1rem; }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      nav.desktop-nav { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .hero-bottom, .story-grid, .menu-list, .visit-grid, .reviews-grid, .craft-strip { grid-template-columns: 1fr; }
+      .craft-col, .craft-col:not(:first-child) { padding: 1.5rem 0; border-right: 0; border-bottom: 1px solid var(--hairline-dark); }
+      .hero-actions { justify-content: flex-start; }
+      .g-1, .g-2, .g-3, .g-4, .g-5, .g-6 { grid-column: span 12; aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="preloader" aria-hidden="true"><div class="preloader-mark">Velvet Brew</div></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#top" class="brand" aria-label="Velvet Brew Home">
+      <span class="brand-circle">VB</span>
+      <span>Velvet Brew</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <a href="#story" class="nav-link">Our Story</a>
+      <a href="#signatures" class="nav-link">Signatures</a>
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#visit" class="nav-link">Visit</a>
+      <button type="button" class="btn-champagne" data-open-modal="reserveModal">Reserve a Table</button>
+    </nav>
+    <button type="button" class="mobile-toggle" id="openDrawer" aria-label="Open menu">☰</button>
+  </header>
+
+  <div class="drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <button type="button" class="drawer-close" id="closeDrawer" aria-label="Close menu">✕</button>
+    <a href="#story" class="drawer-link">Our Story</a>
+    <a href="#signatures" class="drawer-link">Signatures</a>
+    <a href="#menu" class="drawer-link">Menu</a>
+    <a href="#gallery" class="drawer-link">Gallery</a>
+    <a href="#visit" class="drawer-link">Visit</a>
+    <button type="button" class="btn-champagne" data-open-modal="reserveModal">Reserve a Table</button>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="silkCanvas" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-top-meta">
+          <span class="eyebrow">Civil Lines · Nagpur</span>
+          <span class="status-pill"><span class="status-dot" id="heroStatusDot"></span><span id="heroStatusText">Checking hours…</span></span>
+        </div>
+        <h1 class="display-xl">Quietly <span class="serif-italic">crafted</span><br />coffee &amp; pastry.</h1>
+        <div class="hero-bottom">
+          <p style="max-width: 520px; color: rgba(245,241,232,0.78); font-size: 0.98rem;">
+            Single-origin Indian Arabica roasted in small batches, paired with calm architectural spaces designed for unhurried mornings and late conversations.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn-outline">Explore Menu</a>
+            <button type="button" class="btn-champagne" data-open-modal="reserveModal">Reserve a Table</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="proof-strip">
+      <div class="container proof-grid">
+        <span>4.9★ on Google · 1,240+ Reviews</span>
+        <span>Single-Origin Chikmagalur &amp; Coorg Lots</span>
+        <span>Open Daily · 8:00 AM – 11:30 PM IST</span>
+      </div>
+    </div>
+
+    <section id="story" class="section-dark">
+      <div class="container">
+        <div class="story-grid">
+          <div>
+            <span class="eyebrow">01 — Our Philosophy</span>
+            <h2 class="display-lg" style="margin-top: 1rem;">Slow extraction, <span class="serif-italic">honest</span> craft.</h2>
+          </div>
+          <div>
+            <p style="font-size: 1.05rem; color: rgba(245,241,232,0.82); margin-bottom: 1.25rem;">
+              Velvet Brew began with a simple idea: Nagpur deserved a coffee room that felt like an editorial salon rather than a noisy rush. Every pour-over is weighed to the gram, every espresso dialled fresh at dawn, and every seat spaced for real conversation.
+            </p>
+            <p style="font-size: 0.95rem; color: rgba(245,241,232,0.65);">
+              We source washed and honey-processed lots directly from heritage estates in Chikmagalur and Coorg, roasting light enough to keep cocoa, toasted almond, and citrus clarity intact.
+            </p>
+          </div>
+        </div>
+
+        <div id="signatures" class="craft-strip">
+          <div class="craft-col">
+            <span class="eyebrow">01 · Origin</span>
+            <h3 style="font-family: var(--serif); font-size: 1.8rem; font-weight: 400; margin: 0.6rem 0;">85+ Specialty Arabica</h3>
+            <p style="font-size: 0.9rem; color: rgba(245,241,232,0.7);">Traceable estate lots roasted weekly in small batches for balanced sweetness.</p>
+          </div>
+          <div class="craft-col">
+            <span class="eyebrow">02 · Method</span>
+            <h3 style="font-family: var(--serif); font-size: 1.8rem; font-weight: 400; margin: 0.6rem 0;">Precision Bar</h3>
+            <p style="font-size: 0.9rem; color: rgba(245,241,232,0.7);">V60 pour-overs, cold brews steeped 18 hours, and velvety micro-foamed milk.</p>
+          </div>
+          <div class="craft-col">
+            <span class="eyebrow">03 · Bakehouse</span>
+            <h3 style="font-family: var(--serif); font-size: 1.8rem; font-weight: 400; margin: 0.6rem 0;">Morning Viennoiserie</h3>
+            <p style="font-size: 0.9rem; color: rgba(245,241,232,0.7);">Small-tray laminated croissants and dark chocolate tarts baked fresh daily.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+        <section id="menu" class="section-cream">
+      <div class="container">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1.5rem;">
+          <div>
+            <span class="eyebrow eyebrow-dark">02 — Curated Menu</span>
+            <h2 class="display-lg" style="margin-top: 0.75rem;">Daily <span class="serif-italic">selections.</span></h2>
+          </div>
+          <button type="button" class="btn-outline-dark" data-open-modal="qrModal">Table Menu QR</button>
+        </div>
+
+        <div class="menu-controls">
+          <div class="filter-row" role="tablist" aria-label="Menu Categories">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="coffee">Coffee</button>
+            <button type="button" class="filter-btn" data-filter="cold">Cold Brews</button>
+            <button type="button" class="filter-btn" data-filter="bakery">Bakery</button>
+          </div>
+          <input type="search" id="menuSearch" class="menu-search" placeholder="Search drinks, notes, or pastries…" aria-label="Search menu items" />
+        </div>
+
+        <div id="menuList" class="menu-list"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-deep">
+      <div class="container">
+        <span class="eyebrow">03 — Editorial Gallery</span>
+        <h2 class="display-lg" style="margin-top: 0.75rem;">Inside the <span class="serif-italic">room.</span></h2>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <figure class="g-card g-1" data-idx="0">
+            <img class="editorial-img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" alt="Morning pour-over service" />
+            <figcaption class="g-cap">Morning Pour-Over Service</figcaption>
+          </figure>
+          <figure class="g-card g-2" data-idx="1">
+            <img class="editorial-img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Signature flat white" />
+            <figcaption class="g-cap">House Espresso &amp; Milk</figcaption>
+          </figure>
+          <figure class="g-card g-3" data-idx="2">
+            <img class="editorial-img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Freshly baked croissants" />
+            <figcaption class="g-cap">Dawn Bakehouse Trays</figcaption>
+          </figure>
+          <figure class="g-card g-4" data-idx="3">
+            <img class="editorial-img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80" alt="Velvet Brew interior" />
+            <figcaption class="g-cap">Civil Lines Interior</figcaption>
+          </figure>
+          <figure class="g-card g-5" data-idx="4">
+            <img class="editorial-img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1000&q=80" alt="Cold brew infusion" />
+            <figcaption class="g-cap">18-Hour Cold Brew</figcaption>
+          </figure>
+          <figure class="g-card g-6" data-idx="5">
+            <img class="editorial-img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80" alt="Evening espresso bar" />
+            <figcaption class="g-cap">Evening Espresso Bar</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-cream">
+      <div class="container">
+        <span class="eyebrow eyebrow-dark">04 — Guest Notes</span>
+        <h2 class="display-lg" style="margin-top: 0.75rem;">Words from the <span class="serif-italic">table.</span></h2>
+        <div class="reviews-grid">
+          <div class="review-col">
+            <p class="review-quote">“Finally a place in Nagpur that gets pour-over clarity and calm lighting right.”</p>
+            <span class="eyebrow eyebrow-dark">Rohan D. · Google Review</span>
+          </div>
+          <div class="review-col">
+            <p class="review-quote">“Their 18-hour orange zest cold brew and warm butter croissant are unmatched.”</p>
+            <span class="eyebrow eyebrow-dark">Ananya K. · Google Review</span>
+          </div>
+          <div class="review-col">
+            <p class="review-quote">“Quiet enough to read for two hours, sharp enough to host client meetings.”</p>
+            <span class="eyebrow eyebrow-dark">Siddharth M. · Google Review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="section-dark">
+      <div class="container visit-grid">
+        <div>
+          <span class="eyebrow">05 — Visit Us</span>
+          <h2 class="display-lg" style="margin-top: 0.75rem;">Civil Lines, <span class="serif-italic">Nagpur.</span></h2>
+          <p style="color: rgba(245,241,232,0.76); margin: 1.5rem 0; max-width: 440px;">
+            Open every day from 8:00 AM to 11:30 PM IST. Walk in for a quick espresso or reserve a quiet corner table via WhatsApp.
+          </p>
+          <p class="status-pill" style="margin-bottom: 2rem;"><span class="status-dot" id="visitStatusDot"></span><span id="visitStatusText">Checking hours…</span></p>
+          <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+            <button type="button" class="btn-champagne" data-open-modal="reserveModal">Reserve a Table</button>
+            <a href="https://maps.google.com/?q=Civil+Lines+Nagpur" target="_blank" rel="noopener" class="btn-outline">Open Google Maps</a>
+          </div>
+        </div>
+        <div class="map-card">
+          <div>
+            <span class="eyebrow">Location Card</span>
+            <h3 style="font-family: var(--serif); font-size: 2rem; font-weight: 400; margin-top: 0.5rem;">Velvet Brew Coffee House</h3>
+            <p style="font-size: 0.92rem; color: rgba(245,241,232,0.7); margin-top: 0.5rem;">Near High Court Road, Civil Lines, Nagpur, Maharashtra 440001</p>
+          </div>
+          <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline-dark); display:flex; justify-content:space-between; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--champagne);">
+            <span>21.1538° N, 79.0762° E</span>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="proof-strip">
+      <div class="container proof-grid">
+        <span>Roasted Daily</span>
+        <span>Specialty Grade 85+ Arabica</span>
+        <span>Plastic-Free Cups</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="display-lg" style="color: var(--ivory);">Velvet <span class="serif-italic">Brew</span></div>
+          <p style="font-size: 0.85rem; margin-top: 0.5rem;">Civil Lines · Nagpur · Daily 8:00 AM – 11:30 PM IST</p>
+        </div>
+        <div style="display:flex; gap:1.5rem; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase;">
+          <a href="#story" class="nav-link">Story</a>
+          <a href="#menu" class="nav-link">Menu</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#visit" class="nav-link">Visit</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Velvet Brew. All rights reserved.</span>
+        <span>Crafted by <strong style="color: var(--champagne); font-weight: 500;">Pixora Studio</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="top-btn" id="backToTop" aria-label="Back to top">↑</button>
+  <a href="https://wa.me/919876543210?text=Hi%20Velvet%20Brew%2C%20I%27d%20like%20to%20inquire%20about%20a%20table." target="_blank" rel="noopener" class="wa-fab" aria-label="Chat on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.6.18.3.78 1.28 1.67 2.07 1.15 1.02 2.11 1.34 2.41 1.49.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.75.82 2.05.97.3.15.5.22.57.35.08.13.08.73-.17 1.43z"/></svg>
+  </a>
+
+  <!-- Reserve Modal -->
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-label="Reserve a Table">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modals aria-label="Close modal">✕</button>
+      <span class="eyebrow">WhatsApp Reservation</span>
+      <h3 style="font-family: var(--serif); font-size: 2rem; font-weight: 400; margin: 0.4rem 0 1.25rem;">Reserve a table</h3>
+      <form id="reserveForm">
+        <div class="field"><label for="resName">Name</label><input id="resName" required placeholder="Your name" /></div>
+        <div class="field"><label for="resGuests">Guests</label><select id="resGuests"><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8+ Guests</option></select></div>
+        <div class="field"><label for="resDate">Date</label><input id="resDate" type="date" required /></div>
+        <div class="field"><label for="resTime">Time</label><input id="resTime" type="time" value="18:30" required /></div>
+        <button type="submit" class="btn-champagne" style="width:100%; margin-top:0.5rem;">Confirm via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-label="Menu item details">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modals aria-label="Close modal">✕</button>
+      <span class="eyebrow" id="itemModalBadge">Specialty</span>
+      <h3 id="itemModalTitle" style="font-family: var(--serif); font-size: 2.1rem; font-weight: 400; margin: 0.35rem 0;"></h3>
+      <p id="itemModalPrice" style="font-family: var(--serif); font-size: 1.4rem; color: var(--champagne); margin-bottom: 1rem;"></p>
+      <p id="itemModalDesc" style="font-size: 0.94rem; color: rgba(245,241,232,0.8); margin-bottom: 1.5rem;"></p>
+      <a id="itemModalWa" href="#" target="_blank" rel="noopener" class="btn-champagne" style="width:100%;">Ask / Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- QR Menu Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-label="Table Menu QR Code">
+    <div class="modal-panel" style="text-align:center;">
+      <button type="button" class="modal-close" data-close-modals aria-label="Close modal">✕</button>
+      <span class="eyebrow">Table Shortcut</span>
+      <h3 style="font-family: var(--serif); font-size: 1.9rem; font-weight: 400; margin: 0.4rem 0 1rem;">Scan for digital menu</h3>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://pixora-studio-3wry.vercel.app/velvet-brew%23menu" alt="Table Menu QR Code" style="margin: 0 auto 1rem; border: 8px solid #fff; width: 200px; height: 200px;" />
+      <p style="font-size: 0.84rem; color: rgba(245,241,232,0.7);">Print directly for tabletop stands—opens straight to the live menu.</p>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Gallery preview">
+    <button type="button" class="modal-close" data-close-modals aria-label="Close lightbox" style="top:1.25rem; right:1.25rem;">✕</button>
+    <button type="button" class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+    <img id="lbImage" class="lightbox-img" src="" alt="Gallery preview" />
+    <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="Next image">›</button>
+  </div>
+    <script>
+    (function () {
+      'use strict';
+
+      // Fail-safe preloader (700ms)
+      const preloader = document.getElementById('preloader');
+      const hidePreloader = () => { if (preloader) preloader.classList.add('hidden'); };
+      window.addEventListener('load', () => setTimeout(hidePreloader, 350));
+      setTimeout(hidePreloader, 700);
+
+      // Live IST Open/Closed Status (08:00 - 23:30 IST)
+      function updateISTStatus() {
+        const now = new Date();
+        const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+        const mins = ist.getHours() * 60 + ist.getMinutes();
+        const isOpen = mins >= 8 * 60 && mins < 23 * 60 + 30;
+        const label = isOpen ? 'Open Now · Closes 11:30 PM' : 'Closed · Opens 8:00 AM';
+        ['heroStatusText', 'visitStatusText'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = label;
+        });
+        ['heroStatusDot', 'visitStatusDot'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('closed', !isOpen);
+        });
+      }
+      updateISTStatus();
+      setInterval(updateISTStatus, 60000);
+
+      // Menu Data
+      const MENU = [
+        { id: 1, name: 'Chikmagalur Pour-Over', cat: 'coffee', price: '₹240', badge: 'Chef’s Pick · Vegan', desc: 'Hand-poured V60 with toasted almond, cocoa nib, and crisp mandarin finish.' },
+        { id: 2, name: 'Velvet Flat White', cat: 'coffee', price: '₹220', badge: 'Veg · House Classic', desc: 'Double ristretto under silky micro-foamed whole milk.' },
+        { id: 3, name: 'Single-Origin Cortado', cat: 'coffee', price: '₹210', badge: 'Veg', desc: 'Equal parts espresso and lightly steamed milk for bold balance.' },
+        { id: 4, name: 'Orange Zest Cold Brew', cat: 'cold', price: '₹260', badge: 'Dairy-Free · Vegan', desc: '18-hour cold steep finished with fresh Nagpur orange peel.' },
+        { id: 5, name: 'Iced Salted Caramel Latte', cat: 'cold', price: '₹275', badge: 'Veg · Bestseller', desc: 'House espresso over ice with smoked sea-salt caramel.' },
+        { id: 6, name: 'Espresso Tonic', cat: 'cold', price: '₹250', badge: 'Dairy-Free · Vegan', desc: 'Bright chilled tonic layered with double-shot estate espresso.' },
+        { id: 7, name: 'Butter Croissant', cat: 'bakery', price: '₹190', badge: 'Veg · Baked Fresh', desc: '27-layer laminated French butter pastry baked at dawn.' },
+        { id: 8, name: 'Dark Chocolate Tart', cat: 'bakery', price: '₹260', badge: 'Chef’s Pick · Veg', desc: '70% couverture ganache in crisp cocoa shortcrust.' }
+      ];
+
+      let currentFilter = 'all';
+      const menuList = document.getElementById('menuList');
+      const menuSearch = document.getElementById('menuSearch');
+
+      function renderMenu() {
+        const q = (menuSearch ? menuSearch.value : '').trim().toLowerCase();
+        const items = MENU.filter(item =>
+          (currentFilter === 'all' || item.cat === currentFilter) &&
+          (!q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.badge.toLowerCase().includes(q))
+        );
+        if (!menuList) return;
+        menuList.innerHTML = items.length ? items.map(item => `
+          <button type="button" class="menu-item" data-item-id="${item.id}">
+            <div>
+              <div class="menu-item-title">${item.name}</div>
+              <div class="menu-item-desc">${item.desc}</div>
+              <span class="menu-badge">${item.badge}</span>
+            </div>
+            <div class="menu-price">${item.price}</div>
+          </button>
+        `).join('') : `<p style="padding:2rem 0; color:var(--ink-muted);">No menu items matched "${q}".</p>`;
+      }
+      renderMenu();
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          renderMenu();
+        });
+      });
+      if (menuSearch) menuSearch.addEventListener('input', renderMenu);
+
+      // Centralized Modal & Drawer Scroll-Lock Safety
+      const drawer = document.getElementById('mobileDrawer');
+      function closeAllOverlays() {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        if (drawer) drawer.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function openModal(id) {
+        closeAllOverlays();
+        const el = document.getElementById(id);
+        if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+      });
+      document.querySelectorAll('[data-close-modals]').forEach(btn => {
+        btn.addEventListener('click', closeAllOverlays);
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(m => {
+        m.addEventListener('click', (e) => { if (e.target === m) closeAllOverlays(); });
+      });
+
+      const openDrawerBtn = document.getElementById('openDrawer');
+      const closeDrawerBtn = document.getElementById('closeDrawer');
+      if (openDrawerBtn && drawer) openDrawerBtn.addEventListener('click', () => { drawer.classList.add('open'); document.body.style.overflow = 'hidden'; });
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeAllOverlays);
+      document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', closeAllOverlays));
+
+      // Menu Quick View
+      if (menuList) {
+        menuList.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-item-id]');
+          if (!btn) return;
+          const item = MENU.find(i => i.id === Number(btn.dataset.itemId));
+          if (!item) return;
+          document.getElementById('itemModalTitle').textContent = item.name;
+          document.getElementById('itemModalPrice').textContent = item.price;
+          document.getElementById('itemModalBadge').textContent = item.badge;
+          document.getElementById('itemModalDesc').textContent = item.desc;
+          document.getElementById('itemModalWa').href = `https://wa.me/919876543210?text=${encodeURIComponent('Hi Velvet Brew, I would like to ask about ' + item.name + ' (' + item.price + ').')}`;
+          openModal('itemModal');
+        });
+      }
+
+      // Reserve Form -> WhatsApp
+      const reserveForm = document.getElementById('reserveForm');
+      if (reserveForm) {
+        reserveForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('resName').value;
+          const guests = document.getElementById('resGuests').value;
+          const date = document.getElementById('resDate').value;
+          const time = document.getElementById('resTime').value;
+          const msg = `Hi Velvet Brew, I'd like to reserve a table.\nName: ${name}\nGuests: ${guests}\nDate: ${date}\nTime: ${time}`;
+          window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+          closeAllOverlays();
+        });
+      }
+
+      // Gallery Lightbox
+      const galleryImgs = Array.from(document.querySelectorAll('#galleryGrid .g-card img')).map(img => img.src);
+      let lbIndex = 0;
+      const lbImage = document.getElementById('lbImage');
+      function showLb(idx) {
+        lbIndex = (idx + galleryImgs.length) % galleryImgs.length;
+        if (lbImage) lbImage.src = galleryImgs[lbIndex];
+      }
+      document.querySelectorAll('#galleryGrid .g-card').forEach(card => {
+        card.addEventListener('click', () => {
+          showLb(Number(card.dataset.idx));
+          openModal('lightboxModal');
+        });
+      });
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+      if (lbPrev) lbPrev.addEventListener('click', (e) => { e.stopPropagation(); showLb(lbIndex - 1); });
+      if (lbNext) lbNext.addEventListener('click', (e) => { e.stopPropagation(); showLb(lbIndex + 1); });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllOverlays();
+        if (document.getElementById('lightboxModal').classList.contains('open')) {
+          if (e.key === 'ArrowLeft') showLb(lbIndex - 1);
+          if (e.key === 'ArrowRight') showLb(lbIndex + 1);
+        }
+      });
+
+      // Back to Top & Scroll Spy
+      const topBtn = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (topBtn) topBtn.classList.toggle('show', window.scrollY > 520);
+      }, { passive: true });
+      if (topBtn) topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Custom Desktop Cursor
+      const ring = document.getElementById('cursorRing');
+      if (ring && window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        let rx = -100, ry = -100, tx = -100, ty = -100;
+        window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+        document.querySelectorAll('a, button, .g-card').forEach(el => {
+          el.addEventListener('mouseenter', () => ring.classList.add('active'));
+          el.addEventListener('mouseleave', () => ring.classList.remove('active'));
+        });
+        (function loopCursor() {
+          rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
+          ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+          requestAnimationFrame(loopCursor);
+        })();
+      }
+
+      // Optimized Liquid-Silk Hero Canvas (Auto-pause offscreen & tab hidden)
+      const canvas = document.getElementById('silkCanvas');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (canvas && !prefersReduced) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, t = 0, running = true, visible = true, resizeTimer;
+
+        function sizeCanvas() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          w = canvas.width = Math.max(1, Math.floor(rect.width * Math.min(window.devicePixelRatio || 1, 1.5)));
+          h = canvas.height = Math.max(1, Math.floor(rect.height * Math.min(window.devicePixelRatio || 1, 1.5)));
+        }
+        sizeCanvas();
+        window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(sizeCanvas, 150); }, { passive: true });
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(canvas.parentElement);
+        }
+        document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+
+        function drawSilk() {
+          if (running && visible) {
+            t += 0.0045;
+            ctx.fillStyle = '#0A1120';
+            ctx.fillRect(0, 0, w, h);
+
+            for (let i = 0; i < 4; i++) {
+              const grad = ctx.createRadialGradient(
+                w * (0.3 + 0.45 * Math.sin(t * 0.9 + i * 1.4)),
+                h * (0.35 + 0.35 * Math.cos(t * 0.7 + i * 1.7)),
+                w * 0.04,
+                w * 0.5, h * 0.5, w * 0.7
+              );
+              grad.addColorStop(0, i % 2 === 0 ? 'rgba(212, 184, 134, 0.14)' : 'rgba(24, 42, 74, 0.35)');
+              grad.addColorStop(1, 'rgba(10, 17, 32, 0)');
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, w, h);
+            }
+          }
+          requestAnimationFrame(drawSilk);
+        }
+        requestAnimationFrame(drawSilk);
+      }
+    })();
+  </script>
+</body>
+</html>
