@@ -874,14 +874,15 @@
               }
 
               ctx.save();
-              ctx.strokeStyle = i % 2 === 0
-                ? 'rgba(212, 184, 134, 0.92)'
-                : 'rgba(138, 178, 240, 0.72)';
-              ctx.lineWidth = i % 2 === 0 ? 2.5 : 1.8;
+                            ctx.strokeStyle = i % 2 === 0
+                ? 'rgba(212, 184, 134, 0.38)'
+                : 'rgba(138, 178, 240, 0.28)';
+              ctx.lineWidth = i % 2 === 0 ? 1.5 : 1.1;
               ctx.shadowColor = i % 2 === 0
-                ? 'rgba(212, 184, 134, 0.55)'
-                : 'rgba(100, 148, 230, 0.4)';
-              ctx.shadowBlur = 12;
+                ? 'rgba(212, 184, 134, 0.22)'
+                : 'rgba(100, 148, 230, 0.16)';
+              ctx.shadowBlur = 8;
+              
               ctx.stroke();
               ctx.restore();
 
@@ -889,8 +890,10 @@
               ctx.lineTo(0, h);
               ctx.closePath();
               const g = ctx.createLinearGradient(0, baseY - h * 0.12, 0, baseY + h * 0.22);
-              g.addColorStop(0, i % 2 === 0 ? 'rgba(212, 184, 134, 0.42)' : 'rgba(48, 92, 168, 0.46)');
-              g.addColorStop(0.55, i % 2 === 0 ? 'rgba(212, 184, 134, 0.12)' : 'rgba(24, 48, 92, 0.18)');
+                            g.addColorStop(0, i % 2 === 0 ? 'rgba(212, 184, 134, 0.18)' : 'rgba(48, 92, 168, 0.20)');
+              g.addColorStop(0.55, i % 2 === 0 ? 'rgba(212, 184, 134, 0.05)' : 'rgba(24, 48, 92, 0.08)');
+              
+              
               g.addColorStop(1, 'rgba(10, 17, 32, 0)');
               ctx.fillStyle = g;
               ctx.fill();
