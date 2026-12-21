@@ -73,12 +73,10 @@
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 
     /* Preloader */
-    #preloader {
-      position: fixed; inset: 0; z-index: 9999;
-      background: var(--midnight);
-      display: flex; align-items: center; justify-content: center;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
+        #preloader {
+      display: none !important;
+        }
+    
     #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .preloader-mark {
       font-family: var(--serif); font-size: 2rem; letter-spacing: 0.25em;
