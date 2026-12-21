@@ -204,7 +204,8 @@
     #silkCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(180deg, rgba(10,17,32,0.4) 0%, rgba(10,17,32,0.68) 65%, rgba(10,17,32,0.96) 100%);
+      background: linear-gradient(180deg, rgba(10,17,32,0.18) 0%, rgba(10,17,32,0.42) 65%, rgba(10,17,32,0.92) 100%);
+      
     }
     .hero-inner { position: relative; z-index: 2; width: 100%; }
     .hero-top-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-bottom: 1.5rem; }
@@ -305,7 +306,8 @@
       padding: 4.5rem 0 2.5rem; color: rgba(245, 241, 232, 0.72);
     }
     .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid var(--hairline-dark); }
-    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.75rem; font-size: 0.78rem; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.75rem; padding-right: 4.5rem; font-size: 0.78rem; }
+    
 
     /* Floating Controls & Modals */
     .wa-fab {
@@ -560,7 +562,7 @@
           </div>
           <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline-dark); display:flex; justify-content:space-between; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--champagne);">
             <span>21.1538° N, 79.0762° E</span>
-            <a href="tel:+919876543210">+91 98765 43210</a>
+            <a href="tel:+919021261430">+91 90212 61430</a>
           </div>
         </div>
       </div>
@@ -654,8 +656,10 @@
       // Fail-safe preloader (700ms)
       const preloader = document.getElementById('preloader');
       const hidePreloader = () => { if (preloader) preloader.classList.add('hidden'); };
-      window.addEventListener('load', () => setTimeout(hidePreloader, 350));
-      setTimeout(hidePreloader, 700);
+      window.addEventListener('load', () => setTimeout(hidePreloader, 1100));
+      setTimeout(hidePreloader, 1400);
+      
+      
 
       // Live IST Open/Closed Status (08:00 - 23:30 IST)
       function updateISTStatus() {
@@ -855,7 +859,8 @@
 
         function drawSilk() {
           if (running && visible) {
-            t += 0.0045;
+          t += 0.008;
+            
             ctx.fillStyle = '#0A1120';
             ctx.fillRect(0, 0, w, h);
 
@@ -866,7 +871,8 @@
                 w * 0.04,
                 w * 0.5, h * 0.5, w * 0.7
               );
-              grad.addColorStop(0, i % 2 === 0 ? 'rgba(212, 184, 134, 0.14)' : 'rgba(24, 42, 74, 0.35)');
+              grad.addColorStop(0, i % 2 === 0 ? 'rgba(212, 184, 134, 0.34)' : 'rgba(34, 62, 110, 0.55)');
+              
               grad.addColorStop(1, 'rgba(10, 17, 32, 0)');
               ctx.fillStyle = grad;
               ctx.fillRect(0, 0, w, h);
