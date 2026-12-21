@@ -858,14 +858,13 @@
         }
         document.addEventListener('visibilitychange', () => { running = !document.hidden; });
 
-        function drawSilk() {
+                function drawSilk() {
           if (running && visible) {
-          t += 0.008;
-            
+            t += 0.015;
             ctx.fillStyle = '#0A1120';
             ctx.fillRect(0, 0, w, h);
 
-                        for (let i = 0; i < 5; i++) {
+            for (let i = 0; i < 5; i++) {
               ctx.beginPath();
               const baseY = h * (0.24 + i * 0.14);
               for (let x = 0; x <= w; x += Math.max(8, Math.floor(w / 80))) {
@@ -876,7 +875,6 @@
                 else ctx.lineTo(x, baseY + wave);
               }
 
-              // Crisp glowing silk crest
               ctx.save();
               ctx.strokeStyle = i % 2 === 0
                 ? 'rgba(212, 184, 134, 0.92)'
@@ -889,7 +887,6 @@
               ctx.stroke();
               ctx.restore();
 
-              // Luminous silk fold fill
               ctx.lineTo(w, h);
               ctx.lineTo(0, h);
               ctx.closePath();
@@ -899,5 +896,11 @@
               g.addColorStop(1, 'rgba(10, 17, 32, 0)');
               ctx.fillStyle = g;
               ctx.fill();
-                        }
-            
+            }
+          }
+          requestAnimationFrame(drawSilk);
+        }
+        requestAnimationFrame(drawSilk);
+      }
+    })();
+      
