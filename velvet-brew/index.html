@@ -482,6 +482,76 @@
       .hero-seal-center { font-size: 1.5rem; }
       .hero-coords { display: none; }
         }
+        /* 1. 2D Infinite Scrolling Proof Marquee with Golden Dots */
+    .proof-strip {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid var(--hairline-dark);
+      border-bottom: 1px solid var(--hairline-dark);
+      background: rgba(10, 17, 32, 0.92);
+      padding: 1.05rem 0;
+    }
+    .proof-marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.8rem;
+      animation: proofMarquee 26s linear infinite;
+      will-change: transform;
+    }
+    .proof-strip:hover .proof-marquee-track {
+      animation-play-state: paused;
+    }
+    .proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245, 241, 232, 0.86);
+    }
+    .gold-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F0D298;
+      box-shadow: 0 0 10px rgba(240, 210, 152, 0.85);
+      flex-shrink: 0;
+    }
+    @keyframes proofMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+        /* Interactive 3D Braided Royal Pull Rope */
+    .royal-rope-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 68px;
+      height: 100vh;
+      z-index: 860;
+      pointer-events: none;
+      user-select: none;
+      touch-action: none;
+    }
+    .royal-rope-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.55));
+    }
+    .royal-rope-handle {
+      cursor: grab;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .royal-rope-handle:active {
+      cursor: grabbing;
+    }
+    @media (max-width: 768px) {
+      .royal-rope-wrap { width: 52px; }
+    }
     
     
   </style>
@@ -588,7 +658,54 @@
         <span>Open Daily · 8:00 AM – 11:30 PM IST</span>
       </div>
     </div>
+        <!-- Interactive 3D Braided Royal Rope -->
+    <div class="royal-rope-wrap" id="royalRopeWrap" aria-hidden="true">
+      <svg class="royal-rope-svg" id="royalRopeSvg" viewBox="0 0 68 800" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="ropeGold3D" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6E4E1B" />
+            <stop offset="30%" stop-color="#F7DFA8" />
+            <stop offset="55%" stop-color="#D4B886" />
+            <stop offset="85%" stop-color="#8C682B" />
+            <stop offset="100%" stop-color="#4B3411" />
+          </linearGradient>
+          <linearGradient id="tasselCap3D" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7A5720" />
+            <stop offset="40%" stop-color="#FCE8BC" />
+            <stop offset="70%" stop-color="#C89D54" />
+            <stop offset="100%" stop-color="#5C4014" />
+          </linearGradient>
+          <linearGradient id="tasselSkirt3D" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F0D298" />
+            <stop offset="45%" stop-color="#B88E46" />
+            <stop offset="100%" stop-color="#634517" />
+          </linearGradient>
+        </defs>
 
+        <!-- Base braided rope shadow + 3D core -->
+        <path id="ropePathShadow" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="5" stroke-linecap="round" />
+        <path id="ropePathCore" fill="none" stroke="url(#ropeGold3D)" stroke-width="4.2" stroke-linecap="round" />
+        <path id="ropePathTwist" fill="none" stroke="#FCE8BC" stroke-width="1.3" stroke-dasharray="4 6" opacity="0.7" />
+
+        <!-- Draggable 3D Tassel Group -->
+        <g id="ropeTassel" class="royal-rope-handle">
+          <!-- Knot Ring -->
+          <ellipse cx="0" cy="0" rx="5.5" ry="4" fill="url(#tasselCap3D)" stroke="#4B3411" stroke-width="0.6" />
+          <!-- Sculpted Gold Bell Cap -->
+          <path d="M -6,4 C -6,12 -9,18 -10,22 L 10,22 C 9,18 6,12 6,4 Z" fill="url(#tasselCap3D)" stroke="#5C4014" stroke-width="0.6" />
+          <line x1="-8" y1="19" x2="8" y2="19" stroke="#FCE8BC" stroke-width="1" opacity="0.8" />
+          <!-- Flowing Silk Fringe Skirt -->
+          <path d="M -9,22 L -13,56 C -6,60 6,60 13,56 L 9,22 Z" fill="url(#tasselSkirt3D)" />
+          <!-- Individual Silk Strand Highlights -->
+          <line x1="-5" y1="22" x2="-7" y2="57" stroke="#FCE8BC" stroke-width="0.8" opacity="0.55" />
+          <line x1="0" y1="22" x2="0" y2="58" stroke="#FCE8BC" stroke-width="0.9" opacity="0.7" />
+          <line x1="5" y1="22" x2="7" y2="57" stroke="#FCE8BC" stroke-width="0.8" opacity="0.55" />
+          <line x1="-2.5" y1="22" x2="-3.5" y2="57.5" stroke="#4B3411" stroke-width="0.6" opacity="0.5" />
+          <line x1="2.5" y1="22" x2="3.5" y2="57.5" stroke="#4B3411" stroke-width="0.6" opacity="0.5" />
+        </g>
+      </svg>
+    </div>
+    
     <section id="story" class="section-dark">
       <div class="container">
         <div class="story-grid">
@@ -1111,6 +1228,106 @@
         requestAnimationFrame(drawSilk);
       }
     })();
+          // Interactive 3D Rope Physics & Pull-to-Scroll
+    (function() {
+      const svg = document.getElementById('royalRopeSvg');
+      const pathShadow = document.getElementById('ropePathShadow');
+      const pathCore = document.getElementById('ropePathCore');
+      const pathTwist = document.getElementById('ropePathTwist');
+      const tassel = document.getElementById('ropeTassel');
+      if (!svg || !pathCore || !tassel) return;
+
+      const anchorX = 24;
+      let targetY = 120, currentY = 120, velY = 0;
+      let targetX = anchorX, currentX = anchorX, velX = 0;
+      let isDragging = false;
+      let lastScrollY = window.scrollY;
+      let scrollVel = 0;
+
+      function syncToScroll() {
+        if (isDragging) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = window.scrollY / maxScroll;
+        const minLen = 110;
+        const maxLen = window.innerHeight - 105;
+        targetY = minLen + pct * (maxLen - minLen);
+      }
+
+      function updateRope() {
+        const vh = window.innerHeight;
+        svg.setAttribute('viewBox', `0 0 68 ${vh}`);
+
+        // Subtle pendulum sway from scrolling velocity
+        const nowScroll = window.scrollY;
+        scrollVel = (nowScroll - lastScrollY) * 0.45;
+        lastScrollY = nowScroll;
+
+        if (!isDragging) {
+          syncToScroll();
+          targetX = anchorX + Math.max(-14, Math.min(14, scrollVel));
+        }
+
+        // Spring physics
+        const k = isDragging ? 0.35 : 0.085;
+        const damp = isDragging ? 0.72 : 0.82;
+
+        velX += (targetX - currentX) * k;
+        velY += (targetY - currentY) * k;
+        velX *= damp;
+        velY *= damp;
+        currentX += velX;
+        currentY += velY;
+
+        // Flexible curved Bezier rope body
+        const midX = (anchorX + currentX) * 0.5 + (currentX - anchorX) * 0.35;
+        const midY = currentY * 0.52;
+        const d = `M ${anchorX},-6 Q ${midX},${midY} ${currentX},${currentY}`;
+
+        pathShadow.setAttribute('d', d);
+        pathCore.setAttribute('d', d);
+        pathTwist.setAttribute('d', d);
+
+        // Tilt the 3D tassel naturally along the rope angle
+        const angle = Math.max(-28, Math.min(28, -(currentX - anchorX) * 1.1));
+        tassel.setAttribute('transform', `translate(${currentX}, ${currentY}) rotate(${angle})`);
+
+        requestAnimationFrame(updateRope);
+      }
+
+      function onPointerDown(e) {
+        isDragging = true;
+        tassel.setPointerCapture?.(e.pointerId);
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+        targetX = Math.max(10, Math.min(58, clientX));
+        const minLen = 85;
+        const maxLen = window.innerHeight - 95;
+        targetY = Math.max(minLen, Math.min(maxLen, clientY));
+
+        // Pull down / push up to smoothly scroll the entire website
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(1, (targetY - minLen) / (maxLen - minLen)));
+        window.scrollTo({ top: pct * maxScroll, behavior: 'auto' });
+      }
+
+      function onPointerUp() {
+        isDragging = false;
+        targetX = anchorX;
+      }
+
+      tassel.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+
+      requestAnimationFrame(updateRope);
+    })();
+      
       </script>
 </body>
 </html>
