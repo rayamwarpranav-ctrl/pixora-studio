@@ -72,16 +72,60 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 
-    /* Preloader */
-        #preloader {
-      display: none !important;
-        }
-    
-    #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .preloader-mark {
-      font-family: var(--serif); font-size: 2rem; letter-spacing: 0.25em;
-      color: var(--champagne); text-transform: uppercase;
+        /* Architectural Stroke Preloader (Pure CSS Failsafe) */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #050911;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+      animation: preloaderFade 0.85s cubic-bezier(0.77, 0, 0.175, 1) 1.5s forwards;
+      pointer-events: auto;
     }
+    .preloader-svg {
+      width: min(460px, 84vw);
+      height: auto;
+      overflow: visible;
+    }
+    .preloader-text {
+      font-family: var(--serif);
+      font-size: 56px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      fill: rgba(240, 210, 152, 0);
+      stroke: #F0D298;
+      stroke-width: 1.2;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation:
+        drawStroke 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards,
+        fillGlow 0.6s ease 0.85s forwards;
+    }
+    .preloader-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245, 241, 232, 0.65);
+      opacity: 0;
+      animation: fadeSub 0.55s ease 0.55s forwards;
+    }
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fillGlow {
+      to {
+        fill: #F0D298;
+        filter: drop-shadow(0 0 18px rgba(240, 210, 152, 0.55));
+      }
+    }
+    @keyframes fadeSub {
+      to { opacity: 1; }
+    }
+    @keyframes preloaderFade {
+      0% { opacity: 1; transform: scale(1); }
+      99% { opacity: 0; transform: scale(1.03); }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    
 
     /* Custom Desktop Cursor */
     .cursor-ring {
@@ -373,7 +417,19 @@
 </head>
 <body>
 
-  <div id="preloader" aria-hidden="true"><div class="preloader-mark">Velvet Brew</div></div>
+    <div id="preloader" aria-hidden="true">
+    <svg class="preloader-svg" viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
+      <text class="preloader-text" x="50%" y="62%" text-anchor="middle">Velvet Brew</text>
+    </svg>
+    <div class="preloader-sub">Civil Lines · Nagpur</div>
+    </div>
+    <div id="preloader" aria-hidden="true">
+    <svg class="preloader-svg" viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
+      <text class="preloader-text" x="50%" y="62%" text-anchor="middle">Velvet Brew</text>
+    </svg>
+    <div class="preloader-sub">Civil Lines · Nagpur</div>
+    </div>
+  
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
   <header class="site-header">
