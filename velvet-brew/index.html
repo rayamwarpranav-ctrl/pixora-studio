@@ -552,15 +552,104 @@
     @media (max-width: 768px) {
       .royal-rope-wrap { width: 54px; }
     }
-    
-    
-    
-    
+     /* Final 3D Moving Royal Blue Silk Background */
+    .royal-silk-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 75% 20%, #0f1f45 0%, #050b1c 55%, #02050e 100%);
+    }
+    .royal-silk-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: contrast(1.08) saturate(1.15);
+    }
+    /* Soft silk grain & vignette overlay so text stays razor sharp */
+    .royal-silk-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(2, 5, 14, 0.72) 100%);
+      pointer-events: none;
+    }
+    /* Hide the old canvas wireframe waves if still present */
+    #silkCanvas, .silk-canvas {
+      display: none !important;
+    }
     
   </style>
 </head>
 <body>
+  <!-- Final 3D Royal Blue Silk Fabric Background -->
+  <div class="royal-silk-bg" aria-hidden="true">
+    <svg class="royal-silk-svg" id="royalSilkSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Real Silk Micro-Weave Texture & Specular Lighting -->
+        <filter id="silkWeave" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="3" seed="7" result="noise" />
+          <feDiffuseLighting in="noise" lighting-color="#4d79d6" surfaceScale="3.2" result="light">
+            <feDistantLight azimuth="45" elevation="52" />
+          </feDiffuseLighting>
+          <feBlend mode="multiply" in="SourceGraphic" in2="light" />
+        </filter>
 
+        <!-- Deep Royal Blue Volumetric Fold Gradients -->
+        <linearGradient id="silkFold1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#040a1a" />
+          <stop offset="35%" stop-color="#0d224f" />
+          <stop offset="52%" stop-color="#274b94" />
+          <stop offset="68%" stop-color="#0a1838" />
+          <stop offset="100%" stop-color="#030712" />
+        </linearGradient>
+
+        <linearGradient id="silkFold2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#050d21" />
+          <stop offset="38%" stop-color="#142d66" />
+          <stop offset="50%" stop-color="#3c66bf" stop-opacity="0.92" />
+          <stop offset="64%" stop-color="#0b1a3d" />
+          <stop offset="100%" stop-color="#030712" />
+        </linearGradient>
+
+        <linearGradient id="silkFold3" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#020612" />
+          <stop offset="42%" stop-color="#102554" />
+          <stop offset="53%" stop-color="#2d55ab" stop-opacity="0.88" />
+          <stop offset="68%" stop-color="#07122b" />
+          <stop offset="100%" stop-color="#02050e" />
+        </linearGradient>
+
+        <linearGradient id="silkSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(212, 184, 134, 0)" />
+          <stop offset="48%" stop-color="rgba(212, 184, 134, 0.14)" />
+          <stop offset="52%" stop-color="rgba(166, 201, 255, 0.22)" />
+          <stop offset="100%" stop-color="rgba(212, 184, 134, 0)" />
+        </linearGradient>
+
+        <filter id="softBlur">
+          <feGaussianBlur stdDeviation="18" />
+        </filter>
+      </defs>
+
+      <!-- Volumetric 3D Flowing Silk Layers -->
+      <g filter="url(#silkWeave)">
+        <path id="silkLayer1" fill="url(#silkFold1)" />
+        <path id="silkLayer2" fill="url(#silkFold2)" opacity="0.85" />
+        <path id="silkLayer3" fill="url(#silkFold3)" opacity="0.78" />
+      </g>
+
+      <!-- Soft Specular Satin Crest Highlights -->
+      <g filter="url(#softBlur)" style="mix-blend-mode: screen;">
+        <path id="silkHighlight1" fill="url(#silkSheen)" opacity="0.75" />
+        <path id="silkHighlight2" fill="url(#silkSheen)" opacity="0.55" />
+      </g>
+    </svg>
+    <div class="royal-silk-vignette"></div>
+  </div>
+  
     
     <div id="preloader" aria-hidden="true">
     <svg class="preloader-svg" viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
@@ -1232,74 +1321,65 @@
         })();
       }
 
-      // Optimized Liquid-Silk Hero Canvas (Auto-pause offscreen & tab hidden)
-      const canvas = document.getElementById('silkCanvas');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (canvas && !prefersReduced) {
-        const ctx = canvas.getContext('2d');
-        let w = 0, h = 0, t = 0, running = true, visible = true, resizeTimer;
+        // Final 3D Flowing Royal Blue Silk Animation
+    (function() {
+      const l1 = document.getElementById('silkLayer1');
+      const l2 = document.getElementById('silkLayer2');
+      const l3 = document.getElementById('silkLayer3');
+      const h1 = document.getElementById('silkHighlight1');
+      const h2 = document.getElementById('silkHighlight2');
+      if (!l1 || !l2 || !l3) return;
 
-        function sizeCanvas() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          w = canvas.width = Math.max(1, Math.floor(rect.width * Math.min(window.devicePixelRatio || 1, 1.5)));
-          h = canvas.height = Math.max(1, Math.floor(rect.height * Math.min(window.devicePixelRatio || 1, 1.5)));
-        }
-        sizeCanvas();
-        window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(sizeCanvas, 150); }, { passive: true });
+      let t = 0;
+      let mouseX = 0, mouseY = 0;
+      let curX = 0, curY = 0;
 
-        if ('IntersectionObserver' in window) {
-          new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(canvas.parentElement);
-        }
-        document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+      window.addEventListener('pointermove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 45;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 35;
+      });
 
-                function drawSilk() {
-          if (running && visible) {
-            t += 0.015;
-            ctx.fillStyle = '#0A1120';
-            ctx.fillRect(0, 0, w, h);
-
-            for (let i = 0; i < 5; i++) {
-              ctx.beginPath();
-              const baseY = h * (0.24 + i * 0.14);
-              for (let x = 0; x <= w; x += Math.max(8, Math.floor(w / 80))) {
-                const wave =
-                  Math.sin(x * 0.0038 + t * (1.6 + i * 0.28) + i * 1.1) * (h * 0.095) +
-                  Math.cos(x * 0.0018 - t * 1.1 + i) * (h * 0.05);
-                if (x === 0) ctx.moveTo(x, baseY + wave);
-                else ctx.lineTo(x, baseY + wave);
-              }
-
-              ctx.save();
-                            ctx.strokeStyle = i % 2 === 0
-                ? 'rgba(212, 184, 134, 0.38)'
-                : 'rgba(138, 178, 240, 0.28)';
-              ctx.lineWidth = i % 2 === 0 ? 1.5 : 1.1;
-              ctx.shadowColor = i % 2 === 0
-                ? 'rgba(212, 184, 134, 0.22)'
-                : 'rgba(100, 148, 230, 0.16)';
-              ctx.shadowBlur = 8;
-              
-              ctx.stroke();
-              ctx.restore();
-
-              ctx.lineTo(w, h);
-              ctx.lineTo(0, h);
-              ctx.closePath();
-              const g = ctx.createLinearGradient(0, baseY - h * 0.12, 0, baseY + h * 0.22);
-                            g.addColorStop(0, i % 2 === 0 ? 'rgba(212, 184, 134, 0.18)' : 'rgba(48, 92, 168, 0.20)');
-              g.addColorStop(0.55, i % 2 === 0 ? 'rgba(212, 184, 134, 0.05)' : 'rgba(24, 48, 92, 0.08)');
-              
-              
-              g.addColorStop(1, 'rgba(10, 17, 32, 0)');
-              ctx.fillStyle = g;
-              ctx.fill();
-            }
+      function buildFold(baseY, amp1, amp2, freq, phase, shiftX, shiftY) {
+        const w = 1440;
+        const h = 900;
+        let d = `M -60,${h + 40} L -60,${(baseY + shiftY).toFixed(1)}`;
+        const steps = 12;
+        for (let i = 0; i <= steps; i++) {
+          const x = (i / steps) * (w + 120) - 60 + shiftX;
+          const wave = Math.sin(i * freq + phase) * amp1 + Math.cos(i * freq * 1.6 - phase * 0.7) * amp2;
+          const y = baseY + wave + shiftY;
+          if (i === 0) {
+            d += ` L ${x.toFixed(1)},${y.toFixed(1)}`;
+          } else {
+            const prevX = ((i - 0.5) / steps) * (w + 120) - 60 + shiftX;
+            const prevWave = Math.sin((i - 0.5) * freq + phase) * amp1 + Math.cos((i - 0.5) * freq * 1.6 - phase * 0.7) * amp2;
+            const prevY = baseY + prevWave + shiftY;
+            d += ` Q ${prevX.toFixed(1)},${prevY.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
           }
-          requestAnimationFrame(drawSilk);
         }
-        requestAnimationFrame(drawSilk);
+        d += ` L ${w + 80},${h + 40} Z`;
+        return d;
       }
+
+      function animateSilk() {
+        t += 0.008;
+        curX += (mouseX - curX) * 0.04;
+        curY += (mouseY - curY) * 0.04;
+
+        l1.setAttribute('d', buildFold(210, 110, 48, 0.55, t, curX * 0.4, curY * 0.3));
+        l2.setAttribute('d', buildFold(390, 130, 56, 0.48, -t * 0.85 + 1.4, -curX * 0.6, curY * 0.5));
+        l3.setAttribute('d', buildFold(580, 95, 42, 0.62, t * 1.15 + 2.8, curX * 0.8, -curY * 0.4));
+
+        if (h1) h1.setAttribute('d', buildFold(280, 90, 40, 0.52, t * 0.9 + 0.6, curX * 0.5, curY * 0.4));
+        if (h2) h2.setAttribute('d', buildFold(500, 105, 45, 0.45, -t * 0.75 + 2.1, -curX * 0.7, curY * 0.3));
+
+        requestAnimationFrame(animateSilk);
+      }
+
+      requestAnimationFrame(animateSilk);
     })();
+      
+      
 
         // Final Bumpy Twisted Cotton Rope Physics & Pull-to-Scroll
     (function() {
