@@ -597,6 +597,50 @@
     .hero {
       background: transparent !important;
     }
+        /* === Editorial Luxury Hero Typography & Subtle Scrim === */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 60% 75% at 22% 52%,
+        rgba(2, 5, 14, 0.68) 0%,
+        rgba(2, 5, 14, 0.32) 55%,
+        transparent 100%
+      );
+    }
+
+    .hero h1,
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.022em;
+      line-height: 1.04;
+      color: #F4F1EA;
+      text-shadow: 0 2px 24px rgba(2, 5, 14, 0.7);
+    }
+
+    .hero h1 em,
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: #DFC498;
+    }
+
+    .hero p,
+    .hero-subtitle,
+    .hero-desc {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+      line-height: 1.78;
+      letter-spacing: 0.015em;
+      max-width: 460px;
+      color: rgba(244, 241, 234, 0.80);
+      text-shadow: 0 1px 16px rgba(2, 5, 14, 0.85);
+    }
     
     
   </style>
