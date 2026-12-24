@@ -708,16 +708,16 @@
       transform: translateY(0px) scale(0.985);
       transition-duration: 0.15s;
     }
-        /* === Step 3: Clean, Understated Section Transitions === */
+        /* === Clean Final Fix (Replaces Steps 3, 4 & 5) === */
 
-    /* Soft bottom blend from hero silk into the next section */
+    /* 1. Keep hero layers working without breaking the rotating VB seal */
     .hero::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 160px;
+      height: 150px;
       pointer-events: none;
       z-index: 0;
       background: linear-gradient(
@@ -728,74 +728,33 @@
       );
     }
 
-    /* Keep hero content cleanly above the bottom fade */
-    .hero > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Solid dark base & subtle divider for sections below the hero */
+    /* 2. Make sure Menu & Philosophy titles, prices, and buttons are crisp & readable */
+    #menu,
+    .menu,
+    .menu-section,
     section:not(.hero) {
-      background-color: #02050e;
-      border-top: 1px solid rgba(244, 241, 234, 0.06);
-    }
-        /* === Step 4: Global Refined Typography & Spacing === */
-
-    /* Balanced vertical rhythm across all sections below the hero */
-    section:not(.hero) {
-      padding-top: clamp(4.5rem, 8vw, 7rem);
-      padding-bottom: clamp(4.5rem, 8vw, 7rem);
-    }
-
-    /* Editorial serif headings across the whole page */
-    section:not(.hero) h2,
-    section:not(.hero) h3 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-weight: 400;
-      letter-spacing: -0.015em;
-      line-height: 1.15;
       color: #F4F1EA;
-      margin-bottom: 1.1rem;
+    }
+    section:not(.hero) h2,
+    section:not(.hero) h3,
+    section:not(.hero) h4,
+    .menu-item-title,
+    .menu-price,
+    .menu-item strong {
+      color: #F4F1EA !important;
+    }
+    section:not(.hero) p,
+    .menu-item-desc {
+      color: rgba(244, 241, 234, 0.78) !important;
+    }
+    .menu-filter button,
+    .filter-btn,
+    .table-qr-btn,
+    button {
+      color: #F4F1EA;
     }
 
-    /* Calm, readable body copy with proper line length */
-    section:not(.hero) p {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 300;
-      font-size: clamp(0.95rem, 1.05vw, 1.02rem);
-      line-height: 1.75;
-      letter-spacing: 0.01em;
-      color: rgba(244, 241, 234, 0.76);
-      max-width: 60ch;
-    }
-
-    /* Subtle uppercase eyebrow / section label spacing */
-    .eyebrow,
-    .section-label,
-    .section-tag {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.72rem;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(223, 196, 152, 0.78);
-      margin-bottom: 0.85rem;
-      display: inline-block;
-    }
-
-    /* Clean mobile/tablet breathing room */
-    @media (max-width: 768px) {
-      section:not(.hero) {
-        padding-top: 3.5rem;
-        padding-bottom: 3.5rem;
-      }
-      section:not(.hero) p {
-        line-height: 1.7;
-      }
-    }
-        /* === Step 5: Clean Production Details === */
-
-    /* Smooth anchor scrolling & prevent sideways jitter on mobile/tablet */
+    /* 3. Clean scroll & consistent images */
     html {
       scroll-behavior: smooth;
       overflow-x: hidden;
@@ -803,21 +762,10 @@
     body {
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
-
-    /* Crisp, consistent photo framing across menu & gallery */
     img {
       max-width: 100%;
     }
-    .gallery img,
-    .menu img,
-    .signatures img,
-    .card img {
-      object-fit: cover;
-    }
-
-    /* Subtle selection highlight matching the champagne palette */
     ::selection {
       background-color: rgba(223, 196, 152, 0.25);
       color: #F4F1EA;
