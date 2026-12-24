@@ -708,7 +708,7 @@
       transform: translateY(0px) scale(0.985);
       transition-duration: 0.15s;
     }
-        /* === Clean Final Fix (Replaces Steps 3, 4 & 5) === */
+    /* === Clean Final Fix === */
 
     /* 1. Keep hero layers working without breaking the rotating VB seal */
     .hero::after {
@@ -728,33 +728,7 @@
       );
     }
 
-    /* 2. Make sure Menu & Philosophy titles, prices, and buttons are crisp & readable */
-    #menu,
-    .menu,
-    .menu-section,
-    section:not(.hero) {
-      color: #F4F1EA;
-    }
-    section:not(.hero) h2,
-    section:not(.hero) h3,
-    section:not(.hero) h4,
-    .menu-item-title,
-    .menu-price,
-    .menu-item strong {
-      color: #F4F1EA !important;
-    }
-    section:not(.hero) p,
-    .menu-item-desc {
-      color: rgba(244, 241, 234, 0.78) !important;
-    }
-    .menu-filter button,
-    .filter-btn,
-    .table-qr-btn,
-    button {
-      color: #F4F1EA;
-    }
-
-    /* 3. Clean scroll & consistent images */
+    /* 2. Clean scroll & consistent images (leaves original section colours untouched) */
     html {
       scroll-behavior: smooth;
       overflow-x: hidden;
@@ -770,6 +744,7 @@
       background-color: rgba(223, 196, 152, 0.25);
       color: #F4F1EA;
     }
+    
     
   </style>
 </head>
