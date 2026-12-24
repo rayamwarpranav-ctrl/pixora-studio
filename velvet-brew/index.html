@@ -907,23 +907,23 @@
     .vb-live-rail.is-visible * {
       pointer-events: auto;
     }
-        /* === Continuous Live 2D Proof Strip Marquee === */
+    /* === Continuous Live 2D Proof Strip Marquee (Polished) === */
     .proof-strip {
       overflow: hidden;
       white-space: nowrap;
-      border-top: 1px solid rgba(223, 196, 152, 0.16);
-      border-bottom: 1px solid rgba(223, 196, 152, 0.16);
-      padding: 16px 0;
-      background: rgba(2, 5, 14, 0.85);
-      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      border-top: 1px solid rgba(223, 196, 152, 0.28);
+      border-bottom: 1px solid rgba(223, 196, 152, 0.22);
+      padding: 18px 0;
+      background: linear-gradient(180deg, rgba(2, 5, 14, 0.96), rgba(4, 9, 24, 0.96));
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     }
 
     .proof-track {
       display: inline-flex;
       align-items: center;
-      gap: 48px;
-      animation: vbProofMarquee 26s linear infinite;
+      gap: 56px;
+      animation: vbProofMarquee 30s linear infinite;
       will-change: transform;
     }
 
@@ -934,32 +934,40 @@
     .proof-item {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-family: "Inter", -apple-system, sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.88);
+      color: rgba(244, 241, 234, 0.92);
+    }
+
+    .proof-item strong {
+      color: #DFC498;
+      font-weight: 500;
     }
 
     .proof-dot {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #DFC498;
-      box-shadow: 0 0 8px rgba(223, 196, 152, 0.75);
+      box-shadow: 0 0 10px rgba(223, 196, 152, 0.9);
       animation: vbPulse 2.4s ease-in-out infinite;
     }
 
     .proof-sep {
-      color: rgba(223, 196, 152, 0.4);
-      font-size: 0.65rem;
+      color: #DFC498;
+      opacity: 0.65;
+      font-size: 0.72rem;
     }
 
     @keyframes vbProofMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+    
     
   </style>
 </head>
@@ -970,10 +978,6 @@
     <div class="royal-silk-vignette"></div>
     </div>
   
-  
-  
-  
-    
     <div id="preloader" aria-hidden="true">
     <svg class="preloader-svg" viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
       <text class="preloader-text" x="50%" y="62%" text-anchor="middle">Velvet Brew</text>
@@ -1066,24 +1070,25 @@
       
     </section>
 
-      <div class="proof-strip" aria-label="Cafe highlights">
+  <div class="proof-strip" aria-label="Cafe highlights">
     <div class="proof-track">
-      <span class="proof-item"><span class="proof-dot" aria-hidden="true"></span>4.9★ on Google · 1,240+ Reviews</span>
+      <span class="proof-item"><span class="proof-dot" aria-hidden="true"></span><strong>4.9★</strong> on Google · 1,240+ Reviews</span>
       <span class="proof-sep" aria-hidden="true">✦</span>
-      <span class="proof-item">Single-Origin Chikmagalur &amp; Coorg Lots</span>
+      <span class="proof-item"><strong>Single-Origin</strong> Chikmagalur &amp; Coorg Lots</span>
       <span class="proof-sep" aria-hidden="true">✦</span>
-      <span class="proof-item"><span class="proof-dot" aria-hidden="true"></span>Open Daily · 8:00 AM – 11:30 PM IST</span>
+      <span class="proof-item"><span class="proof-dot" aria-hidden="true"></span><strong>Open Daily</strong> · 8:00 AM – 11:30 PM IST</span>
       <span class="proof-sep" aria-hidden="true">✦</span>
 
       <!-- Duplicate set for seamless continuous loop -->
-      <span class="proof-item" aria-hidden="true"><span class="proof-dot"></span>4.9★ on Google · 1,240+ Reviews</span>
+      <span class="proof-item" aria-hidden="true"><span class="proof-dot"></span><strong>4.9★</strong> on Google · 1,240+ Reviews</span>
       <span class="proof-sep" aria-hidden="true">✦</span>
-      <span class="proof-item" aria-hidden="true">Single-Origin Chikmagalur &amp; Coorg Lots</span>
+      <span class="proof-item" aria-hidden="true"><strong>Single-Origin</strong> Chikmagalur &amp; Coorg Lots</span>
       <span class="proof-sep" aria-hidden="true">✦</span>
-      <span class="proof-item" aria-hidden="true"><span class="proof-dot"></span>Open Daily · 8:00 AM – 11:30 PM IST</span>
+      <span class="proof-item" aria-hidden="true"><span class="proof-dot"></span><strong>Open Daily</strong> · 8:00 AM – 11:30 PM IST</span>
       <span class="proof-sep" aria-hidden="true">✦</span>
     </div>
-      </div>
+  </div>
+    
     
     
     <section id="story" class="section-dark">
