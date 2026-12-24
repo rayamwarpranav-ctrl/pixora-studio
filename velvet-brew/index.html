@@ -739,6 +739,60 @@
       background-color: #02050e;
       border-top: 1px solid rgba(244, 241, 234, 0.06);
     }
+        /* === Step 4: Global Refined Typography & Spacing === */
+
+    /* Balanced vertical rhythm across all sections below the hero */
+    section:not(.hero) {
+      padding-top: clamp(4.5rem, 8vw, 7rem);
+      padding-bottom: clamp(4.5rem, 8vw, 7rem);
+    }
+
+    /* Editorial serif headings across the whole page */
+    section:not(.hero) h2,
+    section:not(.hero) h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: #F4F1EA;
+      margin-bottom: 1.1rem;
+    }
+
+    /* Calm, readable body copy with proper line length */
+    section:not(.hero) p {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+      color: rgba(244, 241, 234, 0.76);
+      max-width: 60ch;
+    }
+
+    /* Subtle uppercase eyebrow / section label spacing */
+    .eyebrow,
+    .section-label,
+    .section-tag {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(223, 196, 152, 0.78);
+      margin-bottom: 0.85rem;
+      display: inline-block;
+    }
+
+    /* Clean mobile/tablet breathing room */
+    @media (max-width: 768px) {
+      section:not(.hero) {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+      }
+      section:not(.hero) p {
+        line-height: 1.7;
+      }
+    }
     
   </style>
 </head>
