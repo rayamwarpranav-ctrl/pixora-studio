@@ -793,6 +793,35 @@
         line-height: 1.7;
       }
     }
+        /* === Step 5: Clean Production Details === */
+
+    /* Smooth anchor scrolling & prevent sideways jitter on mobile/tablet */
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Crisp, consistent photo framing across menu & gallery */
+    img {
+      max-width: 100%;
+    }
+    .gallery img,
+    .menu img,
+    .signatures img,
+    .card img {
+      object-fit: cover;
+    }
+
+    /* Subtle selection highlight matching the champagne palette */
+    ::selection {
+      background-color: rgba(223, 196, 152, 0.25);
+      color: #F4F1EA;
+    }
     
   </style>
 </head>
