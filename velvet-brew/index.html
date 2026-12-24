@@ -888,6 +888,25 @@
         display: none;
       }
     }
+       /* === Clean Up Overlap on Hero === */
+    /* 1. Hide duplicate pills on the rail so nothing fights the VB seal or hero buttons */
+    .vb-status-pill,
+    .vb-book-trigger {
+      display: none !important;
+    }
+
+    /* 2. Fade the rail in ONLY after scrolling past the hero */
+    .vb-live-rail {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vb-live-rail.is-visible {
+      opacity: 1;
+    }
+    .vb-live-rail.is-visible * {
+      pointer-events: auto;
+    }
     
   </style>
 </head>
@@ -1783,6 +1802,11 @@
         navLinks.forEach((link) => {
           link.classList.toggle("active", link.getAttribute("data-vb-nav") === currentId);
         });
+
+        const rail = document.querySelector(".vb-live-rail");
+        if (rail) {
+          rail.classList.toggle("is-visible", scrollTop > window.innerHeight * 0.65);
+        }
       }
 
       window.addEventListener("scroll", updateRail, { passive: true });
@@ -1790,6 +1814,7 @@
       updateRail();
     })();
   </script>
+      
   
 </body>
 </html>
