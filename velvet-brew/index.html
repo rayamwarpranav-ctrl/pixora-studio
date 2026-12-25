@@ -1014,13 +1014,41 @@ body.vb-intro-lock {
 }
 
 .vb-svg-seal {
-  width: 176px;
-  height: 176px;
-  filter: drop-shadow(0 16px 38px rgba(0, 0, 0, 0.85))
-          drop-shadow(0 0 24px rgba(223, 196, 152, 0.18));
-  overflow: visible;
+  width: 164px;
+  height: 164px;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.88))
+          drop-shadow(0 0 28px rgba(223, 196, 152, 0.22));
+  opacity: 0;
+  transform: scale(0.92);
+  animation: vbSealReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
 }
 
+.vb-ring-draw {
+  stroke-dasharray: 566;
+  stroke-dashoffset: 566;
+  animation: vbDraw 1s cubic-bezier(0.35, 0, 0.2, 1) 0.05s forwards;
+}
+
+.vb-gold-sheen {
+  opacity: 0;
+  animation: vbFadeIn 0.7s ease 0.25s forwards;
+}
+
+@keyframes vbSealReveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes vbDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes vbFadeIn {
+  to { opacity: 1; }
+}
+    
 /* Stroke draw animations */
 .vb-draw-outer {
   stroke-dasharray: 560;
@@ -1097,71 +1125,56 @@ body.vb-intro-lock {
   </style>
 </head>
 <body>
-<!-- Cinematic Handwritten SVG Velvet Brew Intro -->
+<!-- Polished Luxury Velvet Brew Monogram Intro -->
 <div id="vb-intro-overlay" aria-hidden="true">
   <svg class="vb-svg-seal" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="vbGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#F7E7C4" />
-        <stop offset="45%" stop-color="#DFC498" />
-        <stop offset="80%" stop-color="#B8935A" />
+      <linearGradient id="vbFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FAF0DC" />
+        <stop offset="35%" stop-color="#E6CBA0" />
+        <stop offset="70%" stop-color="#B99259" />
         <stop offset="100%" stop-color="#F2DCB3" />
       </linearGradient>
-      <radialGradient id="vbInnerBg" cx="50%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="#13224A" stop-opacity="0.92" />
-        <stop offset="100%" stop-color="#02050E" stop-opacity="0.98" />
+      <linearGradient id="vbFoilSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#C8A56C" stop-opacity="0.45" />
+        <stop offset="50%" stop-color="#F5E4C3" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#B58E55" stop-opacity="0.45" />
+      </linearGradient>
+      <radialGradient id="vbDeepNavy" cx="50%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#14254E" />
+        <stop offset="70%" stop-color="#060D21" />
+        <stop offset="100%" stop-color="#02050E" />
       </radialGradient>
     </defs>
 
-    <!-- Deep Navy Medallion Base -->
-    <circle cx="100" cy="100" r="82" fill="url(#vbInnerBg)" />
+    <!-- Solid Medallion Disc -->
+    <circle cx="100" cy="100" r="88" fill="url(#vbDeepNavy)" />
 
-    <!-- Outer Bold Gold Ring (Draws Live) -->
-    <circle class="vb-draw-outer" cx="100" cy="100" r="86" stroke="url(#vbGoldGrad)" stroke-width="2.6" stroke-linecap="round" />
+    <!-- Outer Engraved Gold Border -->
+    <circle class="vb-ring-draw" cx="100" cy="100" r="88" stroke="url(#vbFoil)" stroke-width="2.5" />
 
-    <!-- Inner Precision Ring -->
-    <circle class="vb-draw-inner" cx="100" cy="100" r="73" stroke="url(#vbGoldGrad)" stroke-width="1" stroke-opacity="0.68" />
+    <!-- Subtle Recessed Inner Hairline -->
+    <circle cx="100" cy="100" r="78" stroke="url(#vbFoilSoft)" stroke-width="1" />
 
-    <!-- Delicate Engraved Dotted Bezel -->
-    <circle class="vb-fade-detail" cx="100" cy="100" r="79.5" stroke="#DFC498" stroke-width="0.9" stroke-dasharray="1.5 7.5" stroke-opacity="0.55" />
-
-    <!-- 4 Cardinal Diamond Ticks (N, E, S, W) -->
-    <g class="vb-fade-detail" fill="url(#vbGoldGrad)">
-      <polygon points="100,10 103,14 100,18 97,14" />
-      <polygon points="100,182 103,186 100,190 97,186" />
-      <polygon points="10,100 14,97 18,100 14,103" />
-      <polygon points="182,100 186,97 190,100 186,103" />
+    <!-- Architectural Top & Bottom Accent Bars -->
+    <g class="vb-gold-sheen">
+      <line x1="84" y1="42" x2="116" y2="42" stroke="url(#vbFoil)" stroke-width="1" stroke-opacity="0.7" />
+      <polygon points="100,37 103,42 100,47 97,42" fill="url(#vbFoil)" />
+      <line x1="84" y1="158" x2="116" y2="158" stroke="url(#vbFoil)" stroke-width="1" stroke-opacity="0.7" />
     </g>
 
-    <!-- Subtle Coffee Crest / Aroma Arc at Top -->
-    <path class="vb-draw-mono" d="M90 61 C94 55, 98 55, 100 50 C102 55, 106 55, 110 61" stroke="url(#vbGoldGrad)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-
-    <!-- Custom Handwritten Interlocking VB Monogram -->
-    <!-- V -->
-    <path class="vb-draw-mono"
-      d="M54 78 L77 128 L100 78"
-      stroke="url(#vbGoldGrad)"
-      stroke-width="3.6"
-      stroke-linecap="round"
-      stroke-linejoin="round" />
-    <!-- Serif Feet on V -->
-    <path class="vb-fade-detail" d="M47 78 H61 M93 78 H107" stroke="url(#vbGoldGrad)" stroke-width="1.8" stroke-linecap="round" />
-
-    <!-- Interlocking Bespoke B -->
-    <path class="vb-draw-mono"
-      d="M107 78 V128
-         M107 78 H126 C138 78, 142 86, 142 91 C142 98, 136 102, 126 102 H107
-         M107 102 H129 C142 102, 147 109, 147 115 C147 123, 140 128, 128 128 H107"
-      stroke="url(#vbGoldGrad)"
-      stroke-width="3.4"
-      stroke-linecap="round"
-      stroke-linejoin="round" />
-    <!-- Serif Foot on B -->
-    <path class="vb-fade-detail" d="M100 78 H114 M100 128 H114" stroke="url(#vbGoldGrad)" stroke-width="1.8" stroke-linecap="round" />
-
-    <!-- Minimal Bottom Flourish Line -->
-    <path class="vb-fade-detail" d="M80 144 H120" stroke="url(#vbGoldGrad)" stroke-width="1" stroke-opacity="0.7" />
-    <circle class="vb-fade-detail" cx="100" cy="144" r="2" fill="#F3DFB8" />
+    <!-- Solid, Optical-Centered Interlocking Luxury VB Monogram -->
+    <text
+      class="vb-gold-sheen"
+      x="100"
+      y="122"
+      text-anchor="middle"
+      fill="url(#vbFoil)"
+      font-family="Cormorant Garamond, Playfair Display, Georgia, serif"
+      font-size="76"
+      font-weight="600"
+      letter-spacing="-6"
+    >VB</text>
   </svg>
 
   <div class="vb-intro-wordmark">Velvet Brew</div>
