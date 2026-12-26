@@ -1915,6 +1915,41 @@ body.vb-evening-mode .hero .royal-silk-img {
     letter-spacing: 0.12em;
   }
 }
+/* === REMOVE UGLY MOBILE BLUE TAP BOX & ACCIDENTAL BUTTON TEXT SELECTION === */
+a,
+button,
+[role="button"],
+.btn,
+.btn-champagne,
+.vb-amb-btn,
+.nav-link {
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Remove default browser blue outline on mouse/touch click, keep clean gold ring for keyboard Tab users */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 1.5px solid rgba(223, 196, 152, 0.75) !important;
+  outline-offset: 3px;
+}
+
+/* Subtle luxury press feedback instead of the blue square */
+button:active,
+.btn-champagne:active,
+.vb-amb-btn:active {
+  transform: scale(0.97);
+}
     
   </style>
 </head>
