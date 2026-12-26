@@ -1347,8 +1347,117 @@ a[href="#menu"].btn:active,
     0 3px 10px rgba(0, 0, 0, 0.55),
     0 1px 0 rgba(2, 5, 14, 0.9) !important;
 }
+ /* === 1. Force ALL Buttons (Including Reserve a Table) into 3D Curved Pills === */
+header a,
+header button,
+.site-header a,
+.site-header button,
+.nav-cta,
+.btn,
+.btn-primary,
+.btn-gold,
+.btn-solid,
+.btn-outline,
+.hero-actions a,
+.hero-actions button,
+[class*="btn"],
+[class*="cta"],
+button {
+  border-radius: 999px !important;
+}
+
+/* Keep the circular VB logo and WhatsApp floating icon clean */
+.site-header .brand,
+.site-header .logo,
+header .brand,
+header .logo,
+.nav-links a {
+  border-radius: 999px;
+}
+
+/* Match Hero & Nav "RESERVE A TABLE" with 3D Satin-Gold Finish */
+.btn-primary,
+.btn-gold,
+.btn-solid,
+.hero-actions a:last-of-type,
+.hero-actions button:last-of-type,
+.site-header .btn,
+.site-header .nav-cta,
+.site-header button:last-of-type,
+header .nav-cta,
+header > a:last-of-type {
+  background: linear-gradient(180deg, #F6E5C3 0%, #DFC498 56%, #C39F66 100%) !important;
+  color: #050B1C !important;
+  border: 1px solid rgba(255, 246, 226, 0.72) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 4px rgba(112, 78, 30, 0.35),
+    0 8px 22px rgba(0, 0, 0, 0.48),
+    0 3px 0 #95743D !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease !important;
+}
+
+.btn-primary:hover,
+.btn-gold:hover,
+.hero-actions a:last-of-type:hover,
+.site-header .nav-cta:hover,
+header > a:last-of-type:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    0 14px 28px rgba(0, 0, 0, 0.58),
+    0 4px 0 #95743D,
+    0 0 20px rgba(223, 196, 152, 0.28) !important;
+}
+
+/* === 2. Floating Frosted-Glass Capsule Navbar === */
+.site-header {
+  position: fixed !important;
+  top: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(94%, 1180px) !important;
+  border-radius: 999px !important;
+  padding: 10px 14px 10px 22px !important;
+  background: rgba(5, 11, 28, 0.62) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border: 1px solid rgba(223, 196, 152, 0.28) !important;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  z-index: 999 !important;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Subtle hover glow on the floating bar */
+.site-header:hover {
+  border-color: rgba(223, 196, 152, 0.45) !important;
+  background: rgba(5, 11, 28, 0.75) !important;
+}
+
+/* Keep nav links clean inside the pill */
+.site-header nav a {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  color: rgba(244, 241, 234, 0.85) !important;
+}
+
+.site-header nav a:hover {
+  color: #DFC498 !important;
+}
+
+/* Mobile tweak so the floating pill breathes cleanly on smaller screens */
+@media (max-width: 768px) {
+  .site-header {
+    top: 10px !important;
+    width: 94% !important;
+    padding: 8px 14px !important;
+  }
+}
     
-      
   </style>
 </head>
 <body>
