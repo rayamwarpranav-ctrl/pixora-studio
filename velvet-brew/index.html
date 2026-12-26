@@ -1348,115 +1348,166 @@ a[href="#menu"].btn:active,
     0 1px 0 rgba(2, 5, 14, 0.9) !important;
 }
  /* === 1. Force ALL Buttons (Including Reserve a Table) into 3D Curved Pills === */
-header a,
-header button,
-.site-header a,
-.site-header button,
-.nav-cta,
-.btn,
-.btn-primary,
-.btn-gold,
-.btn-solid,
-.btn-outline,
-.hero-actions a,
-.hero-actions button,
-[class*="btn"],
-[class*="cta"],
-button {
-  border-radius: 999px !important;
-}
 
-/* Keep the circular VB logo and WhatsApp floating icon clean */
-.site-header .brand,
-.site-header .logo,
-header .brand,
-header .logo,
-.nav-links a {
-  border-radius: 999px;
-}
+  /* === FINAL CLEAN FLOATING NAVBAR, LOGO & BUTTON HIERARCHY === */
 
-/* Match Hero & Nav "RESERVE A TABLE" with 3D Satin-Gold Finish */
-.btn-primary,
-.btn-gold,
-.btn-solid,
-.hero-actions a:last-of-type,
-.hero-actions button:last-of-type,
-.site-header .btn,
-.site-header .nav-cta,
-.site-header button:last-of-type,
-header .nav-cta,
-header > a:last-of-type {
-  background: linear-gradient(180deg, #F6E5C3 0%, #DFC498 56%, #C39F66 100%) !important;
-  color: #050B1C !important;
-  border: 1px solid rgba(255, 246, 226, 0.72) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.72),
-    inset 0 -2px 4px rgba(112, 78, 30, 0.35),
-    0 8px 22px rgba(0, 0, 0, 0.48),
-    0 3px 0 #95743D !important;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease !important;
-}
-
-.btn-primary:hover,
-.btn-gold:hover,
-.hero-actions a:last-of-type:hover,
-.site-header .nav-cta:hover,
-header > a:last-of-type:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.85),
-    0 14px 28px rgba(0, 0, 0, 0.58),
-    0 4px 0 #95743D,
-    0 0 20px rgba(223, 196, 152, 0.28) !important;
-}
-
-/* === 2. Floating Frosted-Glass Capsule Navbar === */
+/* 1. Reset ALL Header Elements (Fixes Gold Pill on Logo & Removes Nav Button) */
 .site-header {
   position: fixed !important;
   top: 16px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  width: min(94%, 1180px) !important;
+  width: min(92%, 920px) !important;
   border-radius: 999px !important;
-  padding: 10px 14px 10px 22px !important;
-  background: rgba(5, 11, 28, 0.62) !important;
+  padding: 12px 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: rgba(5, 11, 28, 0.65) !important;
   backdrop-filter: blur(18px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
-  border: 1px solid rgba(223, 196, 152, 0.28) !important;
+  border: 1px solid rgba(223, 196, 152, 0.25) !important;
   box-shadow:
     0 14px 36px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   z-index: 999 !important;
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
 }
 
-/* Subtle hover glow on the floating bar */
-.site-header:hover {
-  border-color: rgba(223, 196, 152, 0.45) !important;
-  background: rgba(5, 11, 28, 0.75) !important;
-}
-
-/* Keep nav links clean inside the pill */
-.site-header nav a {
+/* Keep the top-left Velvet Brew logo completely clean & transparent */
+.site-header .brand,
+.site-header .logo,
+.site-header > a:first-child,
+header .brand,
+header .logo,
+header > a:first-child {
   background: transparent !important;
-  box-shadow: none !important;
   border: none !important;
-  color: rgba(244, 241, 234, 0.85) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #F4F1EA !important;
+  transform: none !important;
 }
 
-.site-header nav a:hover {
+/* Hide the duplicate RESERVE A TABLE button inside the top navbar */
+.site-header .nav-cta,
+.site-header .btn,
+.site-header .btn-primary,
+.site-header a[href="#reserve"],
+header .nav-cta {
+  display: none !important;
+}
+
+/* Clean Nav Links + Smooth Active Scroll Underline */
+.site-header nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 26px !important;
+}
+
+.site-header nav a {
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 0 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.16em !important;
+  color: rgba(244, 241, 234, 0.72) !important;
+  text-decoration: none !important;
+  transition: color 0.25s ease !important;
+}
+
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background: #DFC498;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header nav a:hover,
+.site-header nav a.vb-active {
   color: #DFC498 !important;
 }
 
-/* Mobile tweak so the floating pill breathes cleanly on smaller screens */
+.site-header nav a.vb-active::after {
+  width: 100%;
+}
+
+/* 2. Hero Buttons: 1 Simple Dark Glass + 1 Impactful Gold 3D */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Simple Dark Glass Button: EXPLORE MENU */
+.hero-actions a:first-child,
+.hero-actions .btn-outline,
+a[href="#menu"].btn {
+  border-radius: 999px !important;
+  background: rgba(5, 11, 28, 0.55) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: #F4F1EA !important;
+  border: 1px solid rgba(223, 196, 152, 0.42) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease !important;
+}
+
+.hero-actions a:first-child:hover,
+.hero-actions .btn-outline:hover,
+a[href="#menu"].btn:hover {
+  transform: translateY(-2px);
+  border-color: #DFC498 !important;
+  background: rgba(16, 30, 66, 0.72) !important;
+}
+
+/* Impactful Champagne-Gold 3D Button: RESERVE A TABLE */
+.hero-actions a:last-child,
+.hero-actions .btn-primary,
+.hero-actions a[href="#reserve"],
+button[type="submit"] {
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #F6E5C3 0%, #DFC498 56%, #C39F66 100%) !important;
+  color: #050B1C !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(255, 246, 226, 0.75) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 4px rgba(112, 78, 30, 0.35),
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    0 3px 0 #95743D !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease !important;
+}
+
+.hero-actions a:last-child:hover,
+.hero-actions .btn-primary:hover,
+.hero-actions a[href="#reserve"]:hover,
+button[type="submit"]:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    0 16px 32px rgba(0, 0, 0, 0.65),
+    0 4px 0 #95743D,
+    0 0 22px rgba(223, 196, 152, 0.32) !important;
+}
+
 @media (max-width: 768px) {
   .site-header {
     top: 10px !important;
     width: 94% !important;
-    padding: 8px 14px !important;
+    padding: 10px 18px !important;
+  }
+  .site-header nav {
+    gap: 14px !important;
   }
 }
+    
     
   </style>
 </head>
@@ -2128,6 +2179,41 @@ header > a:last-of-type:hover {
     
   })();
 </script>
+ <script>
+  (function () {
+    const navLinks = document.querySelectorAll('.site-header nav a[href^="#"]');
+    if (!navLinks.length) return;
+
+    function updateActiveNav() {
+      const scrollY = window.scrollY;
+      // At the very top hero section, keep all links clean
+      if (scrollY < 260) {
+        navLinks.forEach((l) => l.classList.remove('vb-active'));
+        return;
+      }
+
+      let currentId = '';
+      navLinks.forEach((link) => {
+        const id = link.getAttribute('href').slice(1);
+        const section = document.getElementById(id);
+        if (section) {
+          const top = section.offsetTop - 220;
+          if (scrollY >= top) {
+            currentId = id;
+          }
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const id = link.getAttribute('href').slice(1);
+        link.classList.toggle('vb-active', id === currentId);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+  })();
+ </script>
   
   
 </body>
