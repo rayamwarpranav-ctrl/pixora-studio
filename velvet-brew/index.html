@@ -2316,6 +2316,64 @@ button,
     align-items: flex-start;
   }
 }
+/* === MENU POLISH: SUBTLE HOVER LIFT, GOLD PRICES & CHEF'S PICK FEEL === */
+.menu-item {
+  padding: 20px 18px !important;
+  border-radius: 10px;
+  transition: background 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+}
+
+.menu-item:hover {
+  background: rgba(181, 142, 85, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Make prices pop slightly with refined serif gold */
+.menu-price,
+.menu-item-price {
+  color: #8A6A38 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+}
+
+/* Soft highlight pill for tags like CHEF'S PICK / VEGAN / HOUSE CLASSIC */
+.menu-tags,
+.menu-item-meta,
+.menu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(181, 142, 85, 0.1);
+  border: 1px solid rgba(181, 142, 85, 0.24);
+  font-size: 0.6rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  color: #7A5C2E !important;
+}
+/* === REMOVE EMPTY GAP IN GALLERY GRID === */
+.gallery-grid {
+  align-items: stretch !important;
+  gap: 18px !important;
+}
+
+.gallery-grid .g-card {
+  height: 100% !important;
+  margin: 0 !important;
+  overflow: hidden;
+}
+
+.gallery-grid .editorial-img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 290px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover !important;
+  display: block;
+}
+    
     
   </style>
 </head>
@@ -3228,7 +3286,14 @@ button,
 
     btnDay.addEventListener('click', () => setMode(false));
     btnEve.addEventListener('click', () => setMode(true));
+
+    // Auto-detect live IST time (Open: 8:00 AM – 11:30 PM IST)
+    const istNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+    const mins = istNow.getHours() * 60 + istNow.getMinutes();
+    const isCurrentlyOpen = mins >= (8 * 60) && mins < (23 * 60 + 30);
+    setMode(!isCurrentlyOpen);
   })();
+    
   </script>
   
   
