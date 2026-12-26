@@ -1507,6 +1507,282 @@ button[type="submit"]:hover {
     gap: 14px !important;
   }
 }
+ /* === FINAL EDITORIAL GUEST NOTES (REVIEWS) SECTION === */
+.vb-reviews-section {
+  position: relative;
+  padding: 104px 0 96px;
+  background: #F4F1EA;
+  color: #0B1328;
+  overflow: hidden;
+}
+
+.vb-reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 52px;
+}
+
+.vb-reviews-eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8A6A38;
+  margin-bottom: 10px;
+}
+
+.vb-reviews-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: #050B1C;
+}
+
+.vb-reviews-title span {
+  font-style: italic;
+  color: #B58E55;
+}
+
+.vb-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(181, 142, 85, 0.35);
+  box-shadow: 0 10px 28px rgba(5, 11, 28, 0.06);
+}
+
+.vb-rating-score {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #050B1C;
+}
+
+.vb-rating-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(5, 11, 28, 0.12);
+}
+
+.vb-rating-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vb-svg-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.vb-rating-caption {
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(5, 11, 28, 0.58);
+}
+
+.vb-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.vb-review-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  height: 100%;
+  padding: 32px 28px 26px;
+  border-radius: 22px;
+  background: #FCFBF8;
+  border: 1px solid rgba(181, 142, 85, 0.24);
+  box-shadow: 0 12px 32px rgba(5, 11, 28, 0.045);
+  overflow: hidden;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    border-color 0.32s ease;
+}
+
+.vb-review-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(181, 142, 85, 0.62);
+  box-shadow: 0 22px 44px rgba(5, 11, 28, 0.09);
+}
+
+.vb-review-card.vb-featured {
+  background: linear-gradient(165deg, #0C1A3B 0%, #050B1C 100%);
+  color: #F4F1EA;
+  border: 1px solid rgba(223, 196, 152, 0.4);
+  box-shadow: 0 20px 48px rgba(5, 11, 28, 0.24);
+}
+
+.vb-review-card.vb-featured:hover {
+  border-color: rgba(223, 196, 152, 0.72);
+  box-shadow: 0 28px 56px rgba(5, 11, 28, 0.32);
+}
+
+.vb-quote-mark {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.vb-review-card.vb-featured .vb-quote-mark {
+  opacity: 0.2;
+}
+
+.vb-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.vb-review-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(195, 159, 102, 0.14);
+  color: #8A6A38;
+  white-space: nowrap;
+}
+
+.vb-review-card.vb-featured .vb-review-tag {
+  background: rgba(223, 196, 152, 0.16);
+  color: #DFC498;
+}
+
+.vb-review-quote {
+  position: relative;
+  z-index: 1;
+  margin: 18px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 500;
+  line-height: 1.52;
+  color: #141C30;
+}
+
+.vb-review-card.vb-featured .vb-review-quote {
+  color: #F4F1EA;
+}
+
+.vb-review-footer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(5, 11, 28, 0.08);
+  position: relative;
+  z-index: 1;
+}
+
+.vb-review-card.vb-featured .vb-review-footer {
+  border-top-color: rgba(223, 196, 152, 0.18);
+}
+
+.vb-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: #08132B;
+  color: #DFC498;
+  flex-shrink: 0;
+}
+
+.vb-review-card.vb-featured .vb-avatar {
+  background: linear-gradient(135deg, #F5E4C3 0%, #B99259 100%);
+  color: #050B1C;
+}
+
+.vb-reviewer-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vb-reviewer-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #0B1328;
+}
+
+.vb-review-card.vb-featured .vb-reviewer-name {
+  color: #F4F1EA;
+}
+
+.vb-verified-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.vb-reviewer-meta {
+  margin-top: 2px;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(5, 11, 28, 0.54);
+}
+
+.vb-review-card.vb-featured .vb-reviewer-meta {
+  color: rgba(223, 196, 152, 0.72);
+}
+
+.vb-demo-note {
+  margin-top: 30px;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(5, 11, 28, 0.44);
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .vb-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .vb-reviews-section {
+    padding: 76px 0 72px;
+  }
+  .vb-demo-note {
+    text-align: left;
+  }
+}
     
     
   </style>
@@ -1776,27 +2052,145 @@ button[type="submit"]:hover {
       </div>
     </section>
 
-    <section class="section-cream">
-      <div class="container">
-        <span class="eyebrow eyebrow-dark">04 — Guest Notes</span>
-        <h2 class="display-lg" style="margin-top: 0.75rem;">Words from the <span class="serif-italic">table.</span></h2>
-        <div class="reviews-grid">
-          <div class="review-col">
-            <p class="review-quote">“Finally a place in Nagpur that gets pour-over clarity and calm lighting right.”</p>
-            <span class="eyebrow eyebrow-dark">Rohan D. · Google Review</span>
+<!-- Final Editorial Guest Notes / Reviews Section with Precision SVG Icons -->
+<section class="vb-reviews-section" id="reviews">
+  <!-- Reusable Crisp SVG Symbols -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <symbol id="vb-star" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2.2l2.92 6.08 6.68.93-4.86 4.68 1.18 6.64L12 17.34l-5.92 3.19 1.18-6.64L2.4 9.21l6.68-.93L12 2.2z"/>
+      </symbol>
+      <symbol id="vb-quote" viewBox="0 0 48 48">
+        <path fill="currentColor" d="M14.5 14C9.8 17.1 7 21.8 7 27.6c0 4.8 3.2 8.4 7.7 8.4 4.1 0 7.1-3 7.1-6.9 0-3.7-2.6-6.5-6.2-6.7.7-2.6 2.7-4.8 5.4-6.2L14.5 14zm20 0c-4.7 3.1-7.5 7.8-7.5 13.6 0 4.8 3.2 8.4 7.7 8.4 4.1 0 7.1-3 7.1-6.9 0-3.7-2.6-6.5-6.2-6.7.7-2.6 2.7-4.8 5.4-6.2L34.5 14z"/>
+      </symbol>
+      <symbol id="vb-verified" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#C39F66"/>
+        <path d="M8 12.4l2.7 2.7L16.2 9.4" fill="none" stroke="#050B1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="container">
+    <div class="vb-reviews-header">
+      <div>
+        <span class="vb-reviews-eyebrow">04 — Guest Notes</span>
+        <h2 class="vb-reviews-title">
+          Words from the <span>table.</span>
+        </h2>
+      </div>
+
+      <div class="vb-rating-pill" aria-label="4.9 out of 5 stars based on sample guest reviews">
+        <span class="vb-rating-score">4.9</span>
+        <span class="vb-rating-divider" aria-hidden="true"></span>
+        <div class="vb-rating-info">
+          <div class="vb-svg-stars" style="color:#C39F66;" aria-hidden="true">
+            <svg width="14" height="14"><use href="#vb-star"/></svg>
+            <svg width="14" height="14"><use href="#vb-star"/></svg>
+            <svg width="14" height="14"><use href="#vb-star"/></svg>
+            <svg width="14" height="14"><use href="#vb-star"/></svg>
+            <svg width="14" height="14"><use href="#vb-star"/></svg>
           </div>
-          <div class="review-col">
-            <p class="review-quote">“Their 18-hour orange zest cold brew and warm butter croissant are unmatched.”</p>
-            <span class="eyebrow eyebrow-dark">Ananya K. · Google Review</span>
-          </div>
-          <div class="review-col">
-            <p class="review-quote">“Quiet enough to read for two hours, sharp enough to host client meetings.”</p>
-            <span class="eyebrow eyebrow-dark">Siddharth M. · Google Review</span>
-          </div>
+          <span class="vb-rating-caption">Google Reviews · Civil Lines</span>
         </div>
       </div>
-    </section>
+    </div>
 
+    <div class="vb-reviews-grid">
+      <!-- Featured Midnight Navy Card -->
+      <article class="vb-review-card vb-featured">
+        <svg class="vb-quote-mark" style="color:#DFC498;" aria-hidden="true"><use href="#vb-quote"/></svg>
+        <div>
+          <div class="vb-review-top">
+            <div class="vb-svg-stars" style="color:#DFC498;" aria-label="5 out of 5 stars">
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+            </div>
+            <span class="vb-review-tag">Pour-Over &amp; Mornings</span>
+          </div>
+          <p class="vb-review-quote">
+            “Dropped in on a rainy Sunday after my walk near Civil Lines and stayed almost two hours. The Chikmagalur pour-over tastes bright with zero bitterness, and the music stays low enough that you can actually hear yourself think.”
+          </p>
+        </div>
+        <div class="vb-review-footer">
+          <div class="vb-avatar" aria-hidden="true">RD</div>
+          <div>
+            <div class="vb-reviewer-name-row">
+              <span class="vb-reviewer-name">Rohan Deshmukh</span>
+              <svg class="vb-verified-icon" aria-hidden="true"><use href="#vb-verified"/></svg>
+            </div>
+            <div class="vb-reviewer-meta">Google Review · 2 weeks ago</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="vb-review-card">
+        <svg class="vb-quote-mark" style="color:#B58E55;" aria-hidden="true"><use href="#vb-quote"/></svg>
+        <div>
+          <div class="vb-review-top">
+            <div class="vb-svg-stars" style="color:#C39F66;" aria-label="5 out of 5 stars">
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+            </div>
+            <span class="vb-review-tag">Cold Brew &amp; Bakery</span>
+          </div>
+          <p class="vb-review-quote">
+            “Most cafes in Nagpur either rush you out or drown the espresso in syrup. Their 18-hour orange zest cold brew is crisp and balanced, and the butter croissant actually comes out warm and flaky every single time.”
+          </p>
+        </div>
+        <div class="vb-review-footer">
+          <div class="vb-avatar" aria-hidden="true">AK</div>
+          <div>
+            <div class="vb-reviewer-name-row">
+              <span class="vb-reviewer-name">Ananya Kulkarni</span>
+              <svg class="vb-verified-icon" aria-hidden="true"><use href="#vb-verified"/></svg>
+            </div>
+            <div class="vb-reviewer-meta">Google Review · 1 month ago</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="vb-review-card">
+        <svg class="vb-quote-mark" style="color:#B58E55;" aria-hidden="true"><use href="#vb-quote"/></svg>
+        <div>
+          <div class="vb-review-top">
+            <div class="vb-svg-stars" style="color:#C39F66;" aria-label="5 out of 5 stars">
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+              <svg width="13" height="13"><use href="#vb-star"/></svg>
+            </div>
+            <span class="vb-review-tag">Work &amp; Meetings</span>
+          </div>
+          <p class="vb-review-quote">
+            “Took two client calls from the corner table by the window—steady Wi-Fi, proper charging points, and staff who refill your water without hovering. Easily my go-to spot in Civil Lines now.”
+          </p>
+        </div>
+        <div class="vb-review-footer">
+          <div class="vb-avatar" aria-hidden="true">SM</div>
+          <div>
+            <div class="vb-reviewer-name-row">
+              <span class="vb-reviewer-name">Siddharth Mehta</span>
+              <svg class="vb-verified-icon" aria-hidden="true"><use href="#vb-verified"/></svg>
+            </div>
+            <div class="vb-reviewer-meta">Google Review · 3 weeks ago</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="vb-demo-note">Sample guest notes displayed for demo showcase</div>
+  </div>
+</section>
+    
     <section id="visit" class="section-dark">
       <div class="container visit-grid">
         <div>
