@@ -2374,6 +2374,91 @@ button,
   display: block;
 }
     
+ /* === CINEMATIC SECTION HEADINGS & EDITORIAL SEPARATION (01–05) === */
+.display-lg {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif !important;
+  font-size: clamp(2.85rem, 5.4vw, 4.4rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.03 !important;
+  letter-spacing: -0.02em !important;
+  margin-top: 0.5rem !important;
+}
+
+.display-lg .serif-italic {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: #DFC498 !important;
+}
+
+/* Deeper antique gold on light cream sections (Menu & Guest Notes) for crisp readability */
+.section-cream .display-lg {
+  color: #0D1528 !important;
+}
+
+.section-cream .display-lg .serif-italic {
+  color: #9A7640 !important;
+}
+
+/* Crisp dark-section white + champagne gold (Philosophy, Gallery, Visit) */
+.section-dark .display-lg,
+.section-deep .display-lg {
+  color: #FFFFFF !important;
+}
+
+/* Subtle luxury eyebrow label with thin SVG-style lead line */
+.eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+/* Visual separation under section headers so the title never blends into the content */
+#story .story-grid > div:first-child .display-lg,
+#gallery .display-lg,
+#menu .display-lg {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+#story .story-grid > div:first-child .display-lg::after,
+#gallery .display-lg::after,
+#menu .display-lg::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #DFC498 0%, rgba(223, 196, 152, 0) 100%);
+}
+
+#menu .display-lg::after {
+  background: linear-gradient(90deg, #9A7640 0%, rgba(154, 118, 64, 0) 100%);
+}
+
+/* Tight breathing room so mobile titles stay balanced */
+@media (max-width: 768px) {
+  .display-lg {
+    font-size: clamp(2.35rem, 9.2vw, 3.1rem) !important;
+    line-height: 1.06 !important;
+  }
+}
     
   </style>
 </head>
@@ -3296,6 +3381,16 @@ button,
     
   </script>
   
+  <script>
+  (function () {
+    const svgIcon = `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:0.85;"><path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" stroke="currentColor" stroke-width="1.1"/><circle cx="6" cy="6" r="1.4" fill="currentColor"/></svg>`;
+    document.querySelectorAll('#story .eyebrow, #menu .eyebrow, #gallery .eyebrow, #visit .eyebrow').forEach(el => {
+      if (el.dataset.vbAccented) return;
+      el.dataset.vbAccented = '1';
+      el.insertAdjacentHTML('beforeend', svgIcon);
+    });
+  })();
+  </script>
   
 </body>
 </html>
