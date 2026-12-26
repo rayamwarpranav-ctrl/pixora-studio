@@ -1120,56 +1120,283 @@ body.vb-intro-lock {
   0% { transform: translateX(-38%) rotate(8deg); }
   100% { transform: translateX(38%) rotate(8deg); }
 }
+ /* === VELVET BREW FINAL: 1) SVG Intro  2) Live Wavy Silk  3) 3D Pill Buttons === */
+
+/* 1. Intro Lock & Fullscreen Overlay */
+html.vb-intro-lock,
+body.vb-intro-lock {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
+#vb-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #02050E;
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(16, 30, 66, 0.88) 0%, #02050E 70%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+#vb-intro-overlay.vb-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#vb-intro-overlay::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(223, 196, 152, 0.1) 50%,
+    transparent 62%
+  );
+  animation: vbIntroSilkSweep 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.vb-svg-seal {
+  width: 172px;
+  height: 172px;
+  filter: drop-shadow(0 22px 48px rgba(0, 0, 0, 0.9))
+          drop-shadow(0 0 28px rgba(223, 196, 152, 0.22));
+  opacity: 0;
+  transform: scale(0.92);
+  animation: vbSealPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.vb-ring-draw {
+  stroke-dasharray: 566;
+  stroke-dashoffset: 566;
+  animation: vbDrawRing 0.95s cubic-bezier(0.35, 0, 0.2, 1) 0.12s forwards;
+}
+
+.vb-foil-fade {
+  opacity: 0;
+  animation: vbFadeIn 0.65s ease 0.28s forwards;
+}
+
+.vb-intro-wordmark {
+  margin-top: 22px;
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.48em;
+  padding-left: 0.48em;
+  text-transform: uppercase;
+  color: #F4F1EA;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: vbWordmarkIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+.vb-intro-sub {
+  margin-top: 8px;
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  text-transform: uppercase;
+  color: rgba(223, 196, 152, 0.75);
+  opacity: 0;
+  animation: vbFadeIn 0.6s ease 0.65s forwards;
+}
+
+@keyframes vbSealPop {
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes vbDrawRing {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vbFadeIn {
+  to { opacity: 1; }
+}
+@keyframes vbWordmarkIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.38em;
+    padding-left: 0.38em;
+  }
+}
+@keyframes vbIntroSilkSweep {
+  0% { transform: translateX(-38%) rotate(8deg); }
+  100% { transform: translateX(38%) rotate(8deg); }
+}
+
+/* 2. Live Wavy 3D Silk Background (Noticeable Immediately) */
+#royalSilkImg,
+.royal-silk-img {
+  animation: vbSilkLiveWave 6.8s ease-in-out infinite alternate !important;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes vbSilkLiveWave {
+  0% {
+    transform: scale(1.07) translate3d(-2.2%, -1.4%, 0) rotate(-0.75deg);
+  }
+  50% {
+    transform: scale(1.13) translate3d(1.8%, 1.6%, 0) rotate(0.85deg);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.4%, 2.0%, 0) rotate(-0.45deg);
+  }
+}
+
+/* 3. Curved 3D Satin-Luxury Pill Buttons */
+.btn,
+.btn-primary,
+.btn-outline,
+.nav-cta,
+a[href="#reserve"],
+a[href="#menu"],
+button[type="submit"] {
+  border-radius: 999px !important;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    filter 0.25s ease !important;
+}
+
+/* Primary Champagne-Gold 3D Button (Reserve a Table) */
+.btn-primary,
+a[href="#reserve"].btn,
+.hero-actions a:last-child {
+  background: linear-gradient(180deg, #F6E5C3 0%, #DFC498 56%, #C39F66 100%) !important;
+  color: #050B1C !important;
+  border: 1px solid rgba(255, 246, 226, 0.72) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 4px rgba(112, 78, 30, 0.38),
+    0 10px 26px rgba(0, 0, 0, 0.52),
+    0 3px 0 #95743D !important;
+}
+
+.btn-primary:hover,
+a[href="#reserve"].btn:hover,
+.hero-actions a:last-child:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(112, 78, 30, 0.38),
+    0 16px 32px rgba(0, 0, 0, 0.65),
+    0 4px 0 #95743D,
+    0 0 22px rgba(223, 196, 152, 0.3) !important;
+}
+
+.btn-primary:active,
+a[href="#reserve"].btn:active,
+.hero-actions a:last-child:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px rgba(84, 58, 20, 0.38),
+    0 3px 10px rgba(0, 0, 0, 0.55),
+    0 1px 0 #95743D !important;
+}
+
+/* Dark Glass Outline 3D Button (Explore Menu / Top Nav Reserve) */
+.btn-outline,
+.nav-cta,
+a[href="#menu"].btn,
+.hero-actions a:first-child {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(10, 20, 47, 0.58) 100%) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #F4F1EA !important;
+  border: 1px solid rgba(223, 196, 152, 0.48) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 20px rgba(0, 0, 0, 0.48),
+    0 2px 0 rgba(2, 5, 14, 0.9) !important;
+}
+
+.btn-outline:hover,
+.nav-cta:hover,
+a[href="#menu"].btn:hover,
+.hero-actions a:first-child:hover {
+  transform: translateY(-2px);
+  border-color: rgba(223, 196, 152, 0.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 26px rgba(0, 0, 0, 0.58),
+    0 3px 0 rgba(2, 5, 14, 0.9),
+    0 0 18px rgba(223, 196, 152, 0.22) !important;
+}
+
+.btn-outline:active,
+.nav-cta:active,
+a[href="#menu"].btn:active,
+.hero-actions a:first-child:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(2, 5, 14, 0.9) !important;
+}
     
       
   </style>
 </head>
 <body>
-<!-- Polished Luxury Velvet Brew Monogram Intro -->
+<!-- Final Luxury Foil Velvet Brew SVG Intro -->
 <div id="vb-intro-overlay" aria-hidden="true">
   <svg class="vb-svg-seal" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="vbFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id="vbGoldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#FAF0DC" />
-        <stop offset="35%" stop-color="#E6CBA0" />
-        <stop offset="70%" stop-color="#B99259" />
-        <stop offset="100%" stop-color="#F2DCB3" />
+        <stop offset="32%" stop-color="#E7CCA1" />
+        <stop offset="68%" stop-color="#B99259" />
+        <stop offset="100%" stop-color="#F5E2BD" />
       </linearGradient>
-      <linearGradient id="vbFoilSoft" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#C8A56C" stop-opacity="0.45" />
-        <stop offset="50%" stop-color="#F5E4C3" stop-opacity="0.9" />
-        <stop offset="100%" stop-color="#B58E55" stop-opacity="0.45" />
+      <linearGradient id="vbGoldSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#C8A56C" stop-opacity="0.4" />
+        <stop offset="50%" stop-color="#F5E4C3" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#B58E55" stop-opacity="0.4" />
       </linearGradient>
-      <radialGradient id="vbDeepNavy" cx="50%" cy="32%" r="68%">
+      <radialGradient id="vbMedallionBg" cx="50%" cy="32%" r="68%">
         <stop offset="0%" stop-color="#14254E" />
-        <stop offset="70%" stop-color="#060D21" />
+        <stop offset="68%" stop-color="#060D21" />
         <stop offset="100%" stop-color="#02050E" />
       </radialGradient>
     </defs>
 
-    <!-- Solid Medallion Disc -->
-    <circle cx="100" cy="100" r="88" fill="url(#vbDeepNavy)" />
+    <!-- Deep Navy Solid Disc -->
+    <circle cx="100" cy="100" r="88" fill="url(#vbMedallionBg)" />
 
-    <!-- Outer Engraved Gold Border -->
-    <circle class="vb-ring-draw" cx="100" cy="100" r="88" stroke="url(#vbFoil)" stroke-width="2.5" />
+    <!-- Outer Engraved Gold Ring (Draws Live) -->
+    <circle class="vb-ring-draw" cx="100" cy="100" r="88" stroke="url(#vbGoldFoil)" stroke-width="2.6" />
 
-    <!-- Subtle Recessed Inner Hairline -->
-    <circle cx="100" cy="100" r="78" stroke="url(#vbFoilSoft)" stroke-width="1" />
+    <!-- Inner Precision Bezel -->
+    <circle cx="100" cy="100" r="78" stroke="url(#vbGoldSoft)" stroke-width="1" />
 
-    <!-- Architectural Top & Bottom Accent Bars -->
-    <g class="vb-gold-sheen">
-      <line x1="84" y1="42" x2="116" y2="42" stroke="url(#vbFoil)" stroke-width="1" stroke-opacity="0.7" />
-      <polygon points="100,37 103,42 100,47 97,42" fill="url(#vbFoil)" />
-      <line x1="84" y1="158" x2="116" y2="158" stroke="url(#vbFoil)" stroke-width="1" stroke-opacity="0.7" />
+    <!-- Minimal Cardinal Accent Bars -->
+    <g class="vb-foil-fade">
+      <line x1="84" y1="42" x2="116" y2="42" stroke="url(#vbGoldFoil)" stroke-width="1" stroke-opacity="0.72" />
+      <polygon points="100,37 103.2,42 100,47 96.8,42" fill="url(#vbGoldFoil)" />
+      <line x1="84" y1="158" x2="116" y2="158" stroke="url(#vbGoldFoil)" stroke-width="1" stroke-opacity="0.72" />
     </g>
 
-    <!-- Solid, Optical-Centered Interlocking Luxury VB Monogram -->
+    <!-- Solid Gold-Foil Interlocking VB Monogram -->
     <text
-      class="vb-gold-sheen"
+      class="vb-foil-fade"
       x="100"
       y="122"
       text-anchor="middle"
-      fill="url(#vbFoil)"
+      fill="url(#vbGoldFoil)"
       font-family="Cormorant Garamond, Playfair Display, Georgia, serif"
       font-size="76"
       font-weight="600"
@@ -1180,6 +1407,7 @@ body.vb-intro-lock {
   <div class="vb-intro-wordmark">Velvet Brew</div>
   <div class="vb-intro-sub">Civil Lines · Nagpur</div>
 </div>
+  
   
   
   <!-- Final 3D Royal Blue Silk Fabric Background -->
@@ -1787,7 +2015,8 @@ body.vb-intro-lock {
       document.documentElement.classList.remove('vb-intro-lock');
       document.body.classList.remove('vb-intro-lock');
       setTimeout(() => intro.remove(), 620);
-    }, 1450);
+        }, 1650);
+    
   })();
 </script>
   
