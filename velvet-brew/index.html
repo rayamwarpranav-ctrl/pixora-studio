@@ -1950,6 +1950,67 @@ button:active,
 .vb-amb-btn:active {
   transform: scale(0.97);
 }
+/* === MOBILE SMOOTHNESS, ZERO-LAG & RESPONSIVE POLISH === */
+html,
+body {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent mobile address bar jump cutting off hero buttons */
+.hero {
+  min-height: 100svh;
+}
+
+/* Instant tap response & comfortable mobile touch targets */
+a,
+button,
+[role="button"],
+.btn-champagne,
+.vb-amb-btn {
+  touch-action: manipulation;
+}
+
+/* Lighter blur on phones so scrolling stays fluid at 60fps */
+@media (max-width: 768px) {
+  .site-header {
+    width: calc(100% - 24px) !important;
+    padding: 10px 16px !important;
+    backdrop-filter: blur(8px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(120%) !important;
+  }
+
+  .btn,
+  .btn-champagne,
+  .vb-amb-btn {
+    min-height: 44px;
+  }
+
+  /* Keep hero headline & buttons balanced on small screens (360px–430px) */
+  .hero .display-xl {
+    font-size: clamp(2.3rem, 10vw, 3.2rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  /* Safe-area spacing for the floating WhatsApp button */
+  .whatsapp-float,
+  a[href*="wa.me"] {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    right: 16px;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
     
   </style>
 </head>
