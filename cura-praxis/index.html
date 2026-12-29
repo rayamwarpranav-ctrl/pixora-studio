@@ -399,6 +399,67 @@
         gap: 2rem;
       }
     }
+        /* Step 3: Accessibility Focus & Mobile Bottom Action Bar */
+    :focus-visible {
+      outline: 2px solid var(--ice-accent);
+      outline-offset: 3px;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 760px) {
+      /* Give extra breathing room at bottom so bar never covers footer text */
+      body {
+        padding-bottom: 62px;
+      }
+
+      /* Hide floating corner WhatsApp button on phones so it doesn't overlap forms */
+      .wa-float {
+        display: none;
+      }
+
+      /* Clean 3-action sticky bar for mobile patients */
+      .mobile-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 950;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr 1fr;
+        background: var(--slate-deep);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .mobile-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 54px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .mobile-bar a:last-child {
+        border-right: none;
+      }
+
+      .mobile-bar a.mb-primary {
+        background: var(--ice-accent);
+      }
+
+      /* Keep hero headline airy and balanced on narrow phone screens */
+      .hero h1 {
+        font-size: clamp(2.3rem, 9.5vw, 3.2rem);
+      }
+    }
     
   </style>
 </head>
@@ -687,7 +748,13 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
     <span>WhatsApp</span>
   </a>
-
+    <!-- Mobile Sticky Action Bar (phones only) -->
+  <nav class="mobile-bar" aria-label="Quick clinic actions">
+    <a href="tel:+919999999999">Call</a>
+    <a href="#book" class="mb-primary">Book Visit</a>
+    <a href="https://wa.me/919999999999?text=Hello%20Cura%20Praxis,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+  
   <script>
     const navbar = document.getElementById('navbar');
     const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
