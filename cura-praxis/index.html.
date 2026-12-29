@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CURA PRAXIS — Dental &amp; Skin Studio | Dharampeth, Nagpur</title>
+  <meta name="description" content="Architectural dental care and clinical dermatology in Dharampeth, Nagpur. Transparent consultation fees, specialist care, and direct WhatsApp booking." />
+
+  <!-- Typography: Cinematic Serif + Clean Grotesque -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-soft: #F6F9FB;
+      --bg-mist: #EEF4F7;
+      --slate-deep: #1B2E38;
+      --slate-mid: #415661;
+      --slate-muted: #667983;
+      --ice-accent: #5C8A9E;
+      --border: #DCE5EA;
+      --border-strong: #C3D2DA;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--slate-deep);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ice-accent);
+      display: inline-block;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-pad { padding: 6rem 0; }
+    .section-head { max-width: 680px; margin-bottom: 3.5rem; }
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      color: var(--slate-deep);
+      margin-bottom: 0.9rem;
+    }
+    .section-head p { font-size: 0.98rem; color: var(--slate-muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.85rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.28s var(--ease);
+      border: 1px solid var(--slate-deep);
+    }
+    .btn-primary { background: var(--slate-deep); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--ice-accent); border-color: var(--ice-accent); }
+    .btn-outline { background: transparent; color: var(--slate-deep); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--slate-deep); background: var(--bg-soft); }
+    .btn-light { background: #FFFFFF; color: var(--slate-deep); border-color: #FFFFFF; }
+    .btn-light:hover { background: transparent; color: #FFFFFF; }
+    .btn-light-outline { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.55); }
+    .btn-light-outline:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.12); }
+        header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 1000;
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+      border-bottom: 1px solid transparent;
+      color: #FFFFFF;
+    }
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom-color: var(--border);
+      color: var(--slate-deep);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-family: var(--font-serif); font-size: 1.35rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .brand svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.25; }
+    nav { display: flex; align-items: center; gap: 2.2rem; }
+    nav a {
+      font-size: 0.75rem; font-weight: 400; letter-spacing: 0.14em;
+      text-transform: uppercase; opacity: 0.88; transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 1; }
+    .nav-cta {
+      padding: 0.62rem 1.35rem; font-size: 0.72rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid currentColor; transition: all 0.25s var(--ease);
+    }
+    .nav-cta:hover { background: var(--slate-deep); color: #FFFFFF; border-color: var(--slate-deep); }
+    .menu-toggle { display: none; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    .hero {
+      position: relative; height: 100svh; min-height: 640px;
+      display: flex; align-items: flex-end; overflow: hidden;
+      background: var(--slate-deep);
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 1; }
+    .hero-bg img { transform: scale(1.01); filter: brightness(0.84) contrast(1.04); }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(180deg, rgba(18, 32, 40, 0.42) 0%, rgba(18, 32, 40, 0.20) 42%, rgba(18, 32, 40, 0.76) 100%);
+    }
+    .hero-content { position: relative; z-index: 3; width: 100%; padding: 0 0 5.5rem; color: #FFFFFF; }
+    .hero-eyebrow { font-size: 0.74rem; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.9; margin-bottom: 1.1rem; display: block; }
+    .hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 1.03; letter-spacing: -0.015em; max-width: 820px; margin-bottom: 1.4rem; }
+    .hero-sub { max-width: 540px; font-size: 1rem; font-weight: 300; opacity: 0.9; margin-bottom: 2.2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .trust-strip { border-bottom: 1px solid var(--border); background: var(--bg-soft); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item { padding: 1.65rem 1.4rem; border-right: 1px solid var(--border); }
+    .trust-item:last-child { border-right: none; }
+    .trust-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ice-accent); margin-bottom: 0.25rem; }
+    .trust-val { font-family: var(--font-serif); font-size: 1.25rem; color: var(--slate-deep); }
+
+    .split-dept { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4.5rem; align-items: center; }
+    .split-dept.reverse { grid-template-columns: 1.05fr 1fr; }
+    .split-dept.reverse .dept-media { order: -1; }
+    .dept-media { aspect-ratio: 4 / 3; background: var(--bg-mist); overflow: hidden; border: 1px solid var(--border); }
+    .service-list { margin-top: 2rem; border-top: 1px solid var(--border); }
+    .service-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--border); }
+    .service-name { font-family: var(--font-serif); font-size: 1.38rem; color: var(--slate-deep); }
+    .service-desc { font-size: 0.85rem; color: var(--slate-muted); margin-top: 0.15rem; }
+    .service-fee { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; color: var(--ice-accent); white-space: nowrap; }
+
+    .doctors-wrap { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .doctor-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 3.5rem; }
+    .doctor-photo { aspect-ratio: 16 / 10; border: 1px solid var(--border); overflow: hidden; background: var(--bg-mist); }
+    .doctor-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .doc-card { background: var(--bg); border: 1px solid var(--border); padding: 2.2rem; }
+    .doc-card .doc-role { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ice-accent); margin-bottom: 0.5rem; }
+    .doc-card h3 { font-size: 1.85rem; color: var(--slate-deep); margin-bottom: 0.65rem; }
+    .doc-card p { font-size: 0.9rem; color: var(--slate-muted); margin-bottom: 1.2rem; }
+    .doc-meta { font-size: 0.78rem; color: var(--slate-mid); padding-top: 1rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 1.2rem; }
+        .gallery-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.2rem; }
+    .g-pill { padding: 0.52rem 1.25rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--border-strong); color: var(--slate-mid); transition: all 0.25s var(--ease); }
+    .g-pill.active, .g-pill:hover { background: var(--slate-deep); border-color: var(--slate-deep); color: #FFFFFF; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .gallery-item { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-mist); cursor: pointer; }
+    .gallery-item img { transition: transform 0.6s var(--ease); }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-caption { position: absolute; inset: auto 0 0 0; padding: 1rem 1.2rem; background: linear-gradient(transparent, rgba(18, 32, 40, 0.76)); color: #FFFFFF; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(15, 25, 31, 0.94); display: none; align-items: center; justify-content: center; padding: 2rem; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 85vh; width: auto; height: auto; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 1.5rem; right: 2rem; color: #FFFFFF; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.4); padding: 0.5rem 1rem; }
+
+    .booking-section { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .booking-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4.5rem; align-items: start; }
+    .booking-form { background: var(--bg); border: 1px solid var(--border); padding: 2.6rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .field { margin-bottom: 1.35rem; }
+    .field label { display: block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate-mid); margin-bottom: 0.45rem; }
+    .field input, .field select { width: 100%; padding: 0.82rem 0.9rem; font-family: var(--font-sans); font-size: 0.92rem; color: var(--slate-deep); background: var(--bg-soft); border: 1px solid var(--border); outline: none; transition: border-color 0.2s; }
+    .field input:focus, .field select:focus { border-color: var(--ice-accent); background: #FFFFFF; }
+    .form-note { font-size: 0.78rem; color: var(--slate-muted); margin-top: 1rem; line-height: 1.5; }
+    .form-confirm { display: none; margin-top: 1.2rem; padding: 1rem 1.2rem; background: var(--bg-mist); border-left: 2px solid var(--ice-accent); font-size: 0.88rem; color: var(--slate-deep); }
+
+    .reviews-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; padding: 2.6rem; background: var(--bg-soft); border: 1px solid var(--border); }
+    .reviews-bar h3 { font-size: 1.9rem; margin-bottom: 0.35rem; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: stretch; }
+    .contact-details { border-top: 1px solid var(--border); }
+    .c-row { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
+    .c-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ice-accent); margin-bottom: 0.3rem; }
+    .c-val { font-size: 0.96rem; color: var(--slate-deep); }
+    .map-frame { min-height: 360px; border: 1px solid var(--border); background: var(--bg-mist); }
+    .map-frame iframe { width: 100%; height: 100%; min-height: 360px; border: 0; filter: grayscale(0.25) contrast(0.98); }
+
+    .faq-list { border-top: 1px solid var(--border); max-width: 880px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; text-align: left; font-family: var(--font-serif); font-size: 1.45rem; color: var(--slate-deep); }
+    .faq-icon { font-family: var(--font-sans); font-size: 1.1rem; color: var(--ice-accent); transition: transform 0.25s var(--ease); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--ease); }
+    .faq-a p { padding-bottom: 1.4rem; font-size: 0.93rem; color: var(--slate-muted); max-width: 740px; }
+
+    footer { background: var(--slate-deep); color: #E6EDF0; padding: 5rem 0 2.2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .footer-brand { font-family: var(--font-serif); font-size: 1.8rem; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 0.9rem; color: #FFFFFF; }
+    footer h4 { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #9BB8C5; margin-bottom: 1.1rem; }
+    footer p, footer a, footer button.legal-link { display: block; font-size: 0.88rem; color: rgba(230, 237, 240, 0.78); margin-bottom: 0.55rem; text-align: left; }
+    footer a:hover, footer button.legal-link:hover { color: #FFFFFF; }
+    .footer-bottom { padding-top: 1.8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; color: rgba(230, 237, 240, 0.55); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 2500; background: rgba(15, 25, 31, 0.72); display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #FFFFFF; color: var(--slate-deep); max-width: 620px; width: 100%; padding: 2.5rem; border: 1px solid var(--border); position: relative; max-height: 85vh; overflow-y: auto; }
+    .modal-box h3 { font-size: 1.9rem; margin-bottom: 1rem; }
+    .modal-box p { font-size: 0.9rem; color: var(--slate-muted); margin-bottom: 0.9rem; }
+    .modal-close { position: absolute; top: 1.2rem; right: 1.4rem; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate-mid); }
+
+    .wa-float { position: fixed; right: 1.6rem; bottom: 1.6rem; z-index: 900; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.78rem 1.25rem; background: var(--slate-deep); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.18); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: background 0.25s var(--ease); }
+    .wa-float:hover { background: var(--ice-accent); }
+    .wa-float svg { width: 16px; height: 16px; fill: currentColor; }
+
+    @media (max-width: 980px) {
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(2) { border-right: none; }
+      .split-dept, .split-dept.reverse, .doctor-feature, .booking-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .split-dept.reverse .dept-media { order: 0; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      nav { position: fixed; top: 76px; left: 0; right: 0; background: #FFFFFF; color: var(--slate-deep); flex-direction: column; padding: 2rem; gap: 1.4rem; border-bottom: 1px solid var(--border); display: none; }
+      nav.open { display: flex; }
+      .menu-toggle { display: block; }
+      .doctor-cards, .form-row, .gallery-grid, .footer-grid, .trust-grid { grid-template-columns: 1fr; }
+      .trust-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .section-pad { padding: 4.2rem 0; }
+      .hero-content { padding-bottom: 3.5rem; }
+      .booking-form { padding: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 01. STICKY NAVBAR -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Cura Praxis Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v12M8 10h8"></path>
+        </svg>
+        <span>Cura Praxis</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">Menu</button>
+      <nav id="mainNav">
+        <a href="#dental">Dental</a>
+        <a href="#skincare">Skincare</a>
+        <a href="#doctors">Specialists</a>
+        <a href="#gallery">Studio</a>
+        <a href="#contact">Location</a>
+        <a href="#book" class="nav-cta">Book Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 02. FULL-BLEED CINEMATIC HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <img src="hero-atrium.png" alt="Cura Praxis architectural clinic atrium in Dharampeth, Nagpur" />
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="container">
+        <span class="hero-eyebrow">Dharampeth, Nagpur · Dental &amp; Dermatology Studio</span>
+        <h1>Precision dentistry and clinical skincare in quiet calm.</h1>
+        <p class="hero-sub">Thoughtful diagnostics, transparent consultation fees, and specialist-led restorative dental and dermatology care—without hurried hospital queues.</p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-light">Book Appointment</a>
+          <a href="#dental" class="btn btn-light-outline">Explore Treatments</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item"><div class="trust-label">Location</div><div class="trust-val">West High Court Rd, Dharampeth</div></div>
+        <div class="trust-item"><div class="trust-label">Consultation Fee</div><div class="trust-val">₹400 Dental · ₹500 Skin</div></div>
+        <div class="trust-item"><div class="trust-label">Clinic Hours</div><div class="trust-val">Mon – Sat, 10 AM – 8 PM</div></div>
+        <div class="trust-item"><div class="trust-label">Sterilization</div><div class="trust-val">Class-B Autoclave Protocol</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03. DENTAL SERVICES -->
+  <section class="section-pad" id="dental">
+    <div class="container">
+      <div class="split-dept">
+        <div>
+          <span class="eyebrow">01 · Department of Dentistry</span>
+          <h2 class="serif" style="font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.1; margin-bottom: 0.9rem;">Restorative &amp; cosmetic dental care.</h2>
+          <p style="color: var(--slate-muted); font-size: 0.95rem;">Guided by low-radiation digital imaging and calm, single-sitting techniques focused on preserving natural tooth structure.</p>
+          <div class="service-list">
+            <div class="service-row"><div><div class="service-name">Teeth Cleaning &amp; Polishing</div><div class="service-desc">Gentle ultrasonic scaling, plaque removal, and gum health screening.</div></div><div class="service-fee">From ₹1,200</div></div>
+            <div class="service-row"><div><div class="service-name">Root Canal Treatment (RCT)</div><div class="service-desc">Rotary endodontics with digital X-ray precision for comfortable relief.</div></div><div class="service-fee">Consult ₹400</div></div>
+            <div class="service-row"><div><div class="service-name">Braces &amp; Clear Aligners</div><div class="service-desc">3D-scanned discreet aligner planning for teens and adults.</div></div><div class="service-fee">Scan ₹500</div></div>
+            <div class="service-row"><div><div class="service-name">Dental Implants &amp; Smile Design</div><div class="service-desc">Biocompatible zirconia crowns, veneers, and fixed replacements.</div></div><div class="service-fee">Consult ₹500</div></div>
+            <div class="service-row"><div><div class="service-name">Teeth Whitening &amp; Pediatric Care</div><div class="service-desc">Enamel-safe brightening and calm preventive checkups for children.</div></div><div class="service-fee">Consult ₹400</div></div>
+          </div>
+        </div>
+        <div class="dept-media"><img src="dental-suite.png" alt="Minimalist sunlit dental treatment suite at Cura Praxis" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. SKINCARE & DERMATOLOGY SERVICES -->
+  <section class="section-pad" id="skincare" style="padding-top: 2rem;">
+    <div class="container">
+      <div class="split-dept reverse">
+        <div>
+          <span class="eyebrow">02 · Department of Dermatology</span>
+          <h2 class="serif" style="font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.1; margin-bottom: 0.9rem;">Clinical skincare &amp; laser therapy.</h2>
+          <p style="color: var(--slate-muted); font-size: 0.95rem;">Evidence-based protocols tailored for Indian skin tones—focused on long-term barrier health, not temporary trends.</p>
+          <div class="service-list">
+            <div class="service-row"><div><div class="service-name">Acne &amp; Scar Assessment</div><div class="service-desc">Root-cause diagnosis, medical peels, and targeted scar revision plans.</div></div><div class="service-fee">Consult ₹500</div></div>
+            <div class="service-row"><div><div class="service-name">Pigmentation &amp; Allergy Care</div><div class="service-desc">Melasma management, sensitivity evaluation, and sun-damage care.</div></div><div class="service-fee">Consult ₹500</div></div>
+            <div class="service-row"><div><div class="service-name">Skin Rejuvenation &amp; Laser</div><div class="service-desc">US-FDA cleared toning and hair reduction with mandatory patch test.</div></div><div class="service-fee">By Assessment</div></div>
+            <div class="service-row"><div><div class="service-name">Hair &amp; Scalp Consultation</div><div class="service-desc">Hair-fall diagnostics, nutritional guidance, and scalp therapy options.</div></div><div class="service-fee">Consult ₹500</div></div>
+          </div>
+        </div>
+        <div class="dept-media"><img src="skin-suite.png" alt="Clinical dermatology and laser treatment room at Cura Praxis" /></div>
+      </div>
+    </div>
+  </section>
+    <!-- 05. SPECIALIST PROFILES & CONSULTATION -->
+  <section class="section-pad doctors-wrap" id="doctors">
+    <div class="container">
+      <div class="doctor-feature">
+        <div>
+          <span class="eyebrow">03 · Specialists &amp; Trust</span>
+          <h2 class="serif" style="font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.1; margin-bottom: 1rem;">Unrushed consultations with registered doctors.</h2>
+          <p style="color: var(--slate-muted); font-size: 0.96rem; margin-bottom: 1.8rem;">Every first visit includes a clear written explanation of diagnosis, realistic alternatives, and exact treatment costs before any procedure begins.</p>
+          <a href="#book" class="btn btn-primary">Schedule a Consultation</a>
+        </div>
+        <div class="doctor-photo"><img src="consultation.png" alt="Specialist consulting with a patient using a digital tablet" /></div>
+      </div>
+
+      <div class="doctor-cards">
+        <div class="doc-card">
+          <div class="doc-role">MDS · Prosthodontics &amp; Implantology</div>
+          <h3>Dr. Ananya Deshmukh</h3>
+          <p>Specializes in painless root canal care, full-mouth rehabilitation, zirconia crowns, and minimally invasive smile design.</p>
+          <div class="doc-meta"><span>Reg. No.: MSDC Sample Placeholder</span><span>Experience: 12 Years (Demo)</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-role">MD · Clinical Dermatology</div>
+          <h3>Dr. Rohan Kulkarni</h3>
+          <p>Focuses on adult and teen acne management, pigmentation disorders, safe laser protocols for Indian skin, and hair restoration.</p>
+          <div class="doc-meta"><span>Reg. No.: MMC Sample Placeholder</span><span>Experience: 10 Years (Demo)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. STUDIO GALLERY -->
+  <section class="section-pad" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">04 · Architectural Studio</span>
+        <h2>Inside Cura Praxis.</h2>
+        <p>Quiet, sunlit spaces designed around clinical hygiene and calm patient flow.</p>
+      </div>
+      <div class="gallery-filters">
+        <button class="g-pill active" data-filter="all">All Spaces</button>
+        <button class="g-pill" data-filter="reception">Reception &amp; Lounge</button>
+        <button class="g-pill" data-filter="clinical">Treatment Suites</button>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" data-cat="reception" data-src="hero-atrium.png"><img src="hero-atrium.png" alt="Double-height clinic atrium" loading="lazy" /><div class="gallery-caption">Main Atrium &amp; Arrival</div></div>
+        <div class="gallery-item" data-cat="clinical" data-src="dental-suite.png"><img src="dental-suite.png" alt="Dental treatment suite" loading="lazy" /><div class="gallery-caption">Dental Operatory Suite</div></div>
+        <div class="gallery-item" data-cat="clinical" data-src="skin-suite.png"><img src="skin-suite.png" alt="Dermatology laser room" loading="lazy" /><div class="gallery-caption">Dermatology &amp; Laser Suite</div></div>
+        <div class="gallery-item" data-cat="reception" data-src="reception.png"><img src="reception.png" alt="Curved travertine reception desk" loading="lazy" /><div class="gallery-caption">Reception Desk</div></div>
+        <div class="gallery-item" data-cat="reception" data-src="lounge.png"><img src="lounge.png" alt="Patient waiting lounge" loading="lazy" /><div class="gallery-caption">Patient Waiting Lounge</div></div>
+        <div class="gallery-item" data-cat="clinical" data-src="consultation.png"><img src="consultation.png" alt="Private doctor consultation" loading="lazy" /><div class="gallery-caption">Private Consultation Room</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. ONLINE APPOINTMENT BOOKING -->
+  <section class="section-pad booking-section" id="book">
+    <div class="container">
+      <div class="booking-grid">
+        <div>
+          <span class="eyebrow">05 · Appointments</span>
+          <h2 class="serif" style="font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.1; margin-bottom: 1rem;">Request a preferred visit slot.</h2>
+          <p style="color: var(--slate-muted); font-size: 0.96rem; margin-bottom: 2rem;">Submit your contact details and preferred time below. Our reception desk confirms every slot directly via phone or WhatsApp.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="https://wa.me/919999999999?text=Hello%20Cura%20Praxis,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn-primary">Book via WhatsApp</a>
+            <a href="tel:+919999999999" class="btn btn-outline">Call Reception</a>
+          </div>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div class="form-row">
+            <div class="field"><label for="pName">Patient Name</label><input type="text" id="pName" required placeholder="Full name" /></div>
+            <div class="field"><label for="pPhone">Phone / WhatsApp</label><input type="tel" id="pPhone" required placeholder="+91 98XXX XXXXX" /></div>
+          </div>
+          <div class="field">
+            <label for="pDept">Department</label>
+            <select id="pDept" required>
+              <option value="Dental Consultation">Dental Consultation (₹400)</option>
+              <option value="Dermatology & Skin Consultation">Dermatology &amp; Skin Consultation (₹500)</option>
+              <option value="Aligners & Smile Design">Aligners &amp; Smile Design</option>
+              <option value="Routine Scaling & Cleaning">Routine Scaling &amp; Cleaning</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="pDate">Preferred Date</label><input type="date" id="pDate" required /></div>
+            <div class="field">
+              <label for="pTime">Preferred Slot</label>
+              <select id="pTime" required>
+                <option value="10:30 AM – 12:30 PM">Morning (10:30 AM – 12:30 PM)</option>
+                <option value="1:00 PM – 4:00 PM">Afternoon (1:00 PM – 4:00 PM)</option>
+                <option value="5:00 PM – 7:30 PM">Evening (5:00 PM – 7:30 PM)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Appointment Request</button>
+          <p class="form-note">For your privacy, please do not share medical history, test reports, or sensitive health details in this web form. Discuss them privately during your consultation.</p>
+          <div class="form-confirm" id="formConfirm"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. VERIFIED REVIEWS HUB & LOCATION -->
+  <section class="section-pad" id="contact">
+    <div class="container">
+      <div class="reviews-bar" style="margin-bottom: 4.5rem;">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.4rem;">06 · Patient Feedback</span>
+          <h3>Verified Google Reviews</h3>
+          <p style="color: var(--slate-muted); font-size: 0.92rem;">We link directly to verified patient reviews on our Google Business Profile rather than displaying unverified website quotes.</p>
+        </div>
+        <a href="https://maps.google.com/?q=Dharampeth+Nagpur" target="_blank" rel="noopener" class="btn btn-outline">View on Google Business Profile →</a>
+      </div>
+      <div class="section-head"><span class="eyebrow">07 · Location &amp; Access</span><h2>Visit Dharampeth, Nagpur.</h2></div>
+      <div class="contact-grid">
+        <div class="contact-details">
+          <div class="c-row"><div class="c-label">Clinic Address</div><div class="c-val">Plot 14, West High Court Road,<br />Dharampeth, Nagpur, Maharashtra — 440010</div></div>
+          <div class="c-row"><div class="c-label">Opening Hours</div><div class="c-val">Monday – Saturday: 10:00 AM – 8:00 PM<br /><span style="color: var(--slate-muted); font-size: 0.88rem;">Sunday: Closed (Prior Emergency Call Only)</span></div></div>
+          <div class="c-row"><div class="c-label">Phone &amp; WhatsApp</div><div class="c-val"><a href="tel:+919999999999">+91 99999 99999</a></div></div>
+          <div class="c-row"><div class="c-label">Parking &amp; Accessibility</div><div class="c-val">Step-free ground-floor entry with dedicated patient parking and wheelchair-accessible washroom.</div></div>
+        </div>
+        <div class="map-frame">
+          <iframe title="Cura Praxis Dharampeth Nagpur Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=West+High+Court+Road+Dharampeth+Nagpur+440010&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- 05. SPECIALIST PROFILES & CONSULTATION -->
+  <section class="section-pad doctors-wrap" id="doctors">
+    <div class="container">
+      <div class="doctor-feature">
+        <div>
+          <span class="eyebrow">03 · Specialists &amp; Trust</span>
+          <h2 class="serif" style="font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.1; margin-bottom: 1rem;">Unrushed consultations with registered doctors.</h2>
+          <p style="color: var(--slate-muted); font-size: 0.96rem; margin-bottom: 1.8rem;">Every first visit includes a clear written explanation of diagnosis, realistic alternatives, and exact treatment costs before any procedure begins.</p>
+          <a href="#book" class="btn btn-primary">Schedule a Consultation</a>
+        </div>
+        <div class="doctor-photo"><img src="consultation.png" alt="Specialist consulting with a patient using a digital tablet" /></div>
+      </div>
+
+      <div class="doctor-cards">
+        <div class="doc-card">
+          <div class="doc-role">MDS · Prosthodontics &amp; Implantology</div>
+          <h3>Dr. Ananya Deshmukh</h3>
+          <p>Specializes in painless root canal care, full-mouth rehabilitation, zirconia crowns, and minimally invasive smile design.</p>
+          <div class="doc-meta"><span>Reg. No.: MSDC Sample Placeholder</span><span>Experience: 12 Years (Demo)</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-role">MD · Clinical Dermatology</div>
+          <h3>Dr. Rohan Kulkarni</h3>
+          <p>Focuses on adult and teen acne management, pigmentation disorders, safe laser protocols for Indian skin, and hair restoration.</p>
+          <div class="doc-meta"><span>Reg. No.: MMC Sample Placeholder</span><span>Experience: 10 Years (Demo)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. STUDIO GALLERY -->
+  <section class="section-pad" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">04 · Architectural Studio</span>
+        <h2>Inside Cura Praxis.</h2>
+        <p>Quiet, sunlit spaces designed around clinical hygiene and calm patient flow.</p>
+      </div>
+      <div class="gallery-filters">
+        <button class="g-pill active" data-filter="all">All Spaces</button>
+        <button class="g-pill" data-filter="reception">Reception &amp; Lounge</button>
+        <button class="g-pill" data-filter="clinical">Treatment Suites</button>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" data-cat="reception" data-src="hero-atrium.png"><img src="hero-atrium.png" alt="Double-height clinic atrium" loading="lazy" /><div class="gallery-caption">Main Atrium &amp; Arrival</div></div>
+        <div class="gallery-item" data-cat="clinical" data-src="dental-suite.png"><img src="dental-suite.png" alt="Dental treatment suite" loading="lazy" /><div class="gallery-caption">Dental Operatory Suite</div></div>
+        <div class="gallery-item" data-cat="clinical" data-src="skin-suite.png"><img src="skin-suite.png" alt="Dermatology laser room" loading="lazy" /><div class="gallery-caption">Dermatology &amp; Laser Suite</div></div>
+        <div class="gallery-item" data-cat="reception" data-src="reception.png"><img src="reception.png" alt="Curved travertine reception desk" loading="lazy" /><div class="gallery-caption">Reception Desk</div></div>
+        <div class="gallery-item" data-cat="reception" data-src="lounge.png"><img src="lounge.png" alt="Patient waiting lounge" loading="lazy" /><div class="gallery-caption">Patient Waiting Lounge</div></div>
+        <div class="gallery-item" data-cat="clinical" data-src="consultation.png"><img src="consultation.png" alt="Private doctor consultation" loading="lazy" /><div class="gallery-caption">Private Consultation Room</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. ONLINE APPOINTMENT BOOKING -->
+  <section class="section-pad booking-section" id="book">
+    <div class="container">
+      <div class="booking-grid">
+        <div>
+          <span class="eyebrow">05 · Appointments</span>
+          <h2 class="serif" style="font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.1; margin-bottom: 1rem;">Request a preferred visit slot.</h2>
+          <p style="color: var(--slate-muted); font-size: 0.96rem; margin-bottom: 2rem;">Submit your contact details and preferred time below. Our reception desk confirms every slot directly via phone or WhatsApp.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="https://wa.me/919999999999?text=Hello%20Cura%20Praxis,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn-primary">Book via WhatsApp</a>
+            <a href="tel:+919999999999" class="btn btn-outline">Call Reception</a>
+          </div>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div class="form-row">
+            <div class="field"><label for="pName">Patient Name</label><input type="text" id="pName" required placeholder="Full name" /></div>
+            <div class="field"><label for="pPhone">Phone / WhatsApp</label><input type="tel" id="pPhone" required placeholder="+91 98XXX XXXXX" /></div>
+          </div>
+          <div class="field">
+            <label for="pDept">Department</label>
+            <select id="pDept" required>
+              <option value="Dental Consultation">Dental Consultation (₹400)</option>
+              <option value="Dermatology & Skin Consultation">Dermatology &amp; Skin Consultation (₹500)</option>
+              <option value="Aligners & Smile Design">Aligners &amp; Smile Design</option>
+              <option value="Routine Scaling & Cleaning">Routine Scaling &amp; Cleaning</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="pDate">Preferred Date</label><input type="date" id="pDate" required /></div>
+            <div class="field">
+              <label for="pTime">Preferred Slot</label>
+              <select id="pTime" required>
+                <option value="10:30 AM – 12:30 PM">Morning (10:30 AM – 12:30 PM)</option>
+                <option value="1:00 PM – 4:00 PM">Afternoon (1:00 PM – 4:00 PM)</option>
+                <option value="5:00 PM – 7:30 PM">Evening (5:00 PM – 7:30 PM)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Appointment Request</button>
+          <p class="form-note">For your privacy, please do not share medical history, test reports, or sensitive health details in this web form. Discuss them privately during your consultation.</p>
+          <div class="form-confirm" id="formConfirm"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+    <!-- 08. VERIFIED REVIEWS HUB & LOCATION -->
+  <section class="section-pad" id="contact">
+    <div class="container">
+      <div class="reviews-bar" style="margin-bottom: 4.5rem;">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.4rem;">06 · Patient Feedback</span>
+          <h3>Verified Google Reviews</h3>
+          <p style="color: var(--slate-muted); font-size: 0.92rem;">We link directly to verified patient reviews on our Google Business Profile rather than displaying unverified website quotes.</p>
+        </div>
+        <a href="https://maps.google.com/?q=Dharampeth+Nagpur" target="_blank" rel="noopener" class="btn btn-outline">View on Google Business Profile →</a>
+      </div>
+      <div class="section-head"><span class="eyebrow">07 · Location &amp; Access</span><h2>Visit Dharampeth, Nagpur.</h2></div>
+      <div class="contact-grid">
+        <div class="contact-details">
+          <div class="c-row"><div class="c-label">Clinic Address</div><div class="c-val">Plot 14, West High Court Road,<br />Dharampeth, Nagpur, Maharashtra — 440010</div></div>
+          <div class="c-row"><div class="c-label">Opening Hours</div><div class="c-val">Monday – Saturday: 10:00 AM – 8:00 PM<br /><span style="color: var(--slate-muted); font-size: 0.88rem;">Sunday: Closed (Prior Emergency Call Only)</span></div></div>
+          <div class="c-row"><div class="c-label">Phone &amp; WhatsApp</div><div class="c-val"><a href="tel:+919999999999">+91 99999 99999</a></div></div>
+          <div class="c-row"><div class="c-label">Parking &amp; Accessibility</div><div class="c-val">Step-free ground-floor entry with dedicated patient parking and wheelchair-accessible washroom.</div></div>
+        </div>
+        <div class="map-frame">
+          <iframe title="Cura Praxis Dharampeth Nagpur Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=West+High+Court+Road+Dharampeth+Nagpur+440010&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- 09. FAQs & FIRST VISIT -->
+  <section class="section-pad" id="faq" style="padding-top: 1rem;">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">08 · Patient Information</span><h2>Frequently asked questions.</h2></div>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-q"><span>What happens during my first consultation?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Your doctor reviews your concerns, conducts a clinical examination (and digital X-ray if needed), explains options clearly, and shares a transparent written estimate before any treatment starts.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>How long does a typical appointment take?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Standard dental and dermatology consultations last between 20 and 30 minutes. Procedures like scaling or single-sitting RCT are scheduled with dedicated unhurried time.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>What payment methods do you accept?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>We accept UPI (GPay, PhonePe, Paytm), major debit/credit cards, and cash. GST-compliant receipts are provided for every visit.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Do I need a prior appointment?</span><span class="faq-icon">+</span></button><div class="faq-a"><p>Prior appointments are strongly recommended so you experience zero waiting time. Urgent dental pain cases are accommodated on the same day wherever possible.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER & LEGAL -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-brand">Cura Praxis</div><p>Dental &amp; Dermatology Studio<br />Dharampeth, Nagpur — 440010</p></div>
+        <div><h4>Departments</h4><a href="#dental">Dental Care</a><a href="#skincare">Skincare &amp; Dermatology</a><a href="#doctors">Lead Specialists</a><a href="#gallery">Studio Gallery</a></div>
+        <div><h4>Patient Info</h4><a href="#book">Book Appointment</a><a href="#faq">First Visit &amp; FAQs</a><a href="#contact">Google Maps &amp; Access</a></div>
+        <div><h4>Legal &amp; Safety</h4><button class="legal-link" data-modal="privacy">Privacy Policy</button><button class="legal-link" data-modal="terms">Terms &amp; Cancellation</button><button class="legal-link" data-modal="disclaimer">Medical Disclaimer</button></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Cura Praxis (Demo Showcase by Pixora Studio, Nagpur)</span>
+        <span>All information shown is illustrative for demonstration.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose">Close ×</button><img id="lightboxImg" src="" alt="Clinic preview" /></div>
+
+  <div class="modal-backdrop" id="legalModal" aria-hidden="true">
+    <div class="modal-box"><button class="modal-close" id="modalClose">Close ×</button><h3 id="modalTitle">Policy</h3><div id="modalBody"></div></div>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/919999999999?text=Hello%20Cura%20Praxis,%20I%20would%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+      menuToggle.textContent = mainNav.classList.contains('open') ? 'Close' : 'Menu';
+    });
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.textContent = 'Menu';
+    }));
+
+    const pills = document.querySelectorAll('.g-pill');
+    const gItems = document.querySelectorAll('.gallery-item');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+        gItems.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.cat === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    gItems.forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.src;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+    const bookingForm = document.getElementById('bookingForm');
+    const formConfirm = document.getElementById('formConfirm');
+    bookingForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('pName').value.trim();
+      const dept = document.getElementById('pDept').value;
+      const date = document.getElementById('pDate').value;
+      const time = document.getElementById('pTime').value;
+      const msg = encodeURIComponent(`Hello Cura Praxis, I am ${name}. I'd like to request a ${dept} on ${date} (${time}).`);
+      formConfirm.style.display = 'block';
+      formConfirm.innerHTML = `Thank you, <strong>${name}</strong>. Your request for <strong>${dept}</strong> on <strong>${date}</strong> (${time}) is ready. <a href="https://wa.me/919999999999?text=${msg}" target="_blank" style="text-decoration:underline; color:var(--ice-accent); font-weight:500;">Confirm instantly on WhatsApp →</a>`;
+      bookingForm.reset();
+    });
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-a');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-a').style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    const legalContent = {
+      privacy: {
+        title: 'Privacy Policy & Consent',
+        body: '<p>We collect only basic contact details (name, phone number, and preferred slot) solely to coordinate your appointment. Please do not submit medical histories or sensitive reports via this web form.</p><p>Any clinical or before/after photography is taken and used strictly with signed patient consent.</p>'
+      },
+      terms: {
+        title: 'Terms & Cancellation Policy',
+        body: '<p>Appointments may be rescheduled or cancelled with at least 4 hours advance notice via WhatsApp or phone. Consultation fees displayed are indicative and confirmed at reception.</p>'
+      },
+      disclaimer: {
+        title: 'Medical Disclaimer',
+        body: '<p>Information on this website is provided for general patient awareness only and does not replace an in-person clinical examination, diagnosis, or treatment plan by a registered practitioner.</p>'
+      }
+    };
+    const legalModal = document.getElementById('legalModal');
+    document.querySelectorAll('.legal-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const data = legalContent[btn.dataset.modal];
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalBody').innerHTML = data.body;
+        legalModal.classList.add('open');
+      });
+    });
+    document.getElementById('modalClose').addEventListener('click', () => legalModal.classList.remove('open'));
+    legalModal.addEventListener('click', e => { if (e.target === legalModal) legalModal.classList.remove('open'); });
+  </script>
+</body>
+</html>
