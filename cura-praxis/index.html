@@ -1073,6 +1073,20 @@
     );
   })();
     </script>
+      // Polished architectural scrim: protects headline contrast while keeping the right atrium open
+    const vignette = document.createElement('div');
+    vignette.style.cssText =
+      'position:absolute;inset:0;z-index:1;pointer-events:none;' +
+      'background:' +
+        'linear-gradient(96deg, rgba(19, 32, 39, 0.88) 0%, rgba(19, 32, 39, 0.72) 34%, rgba(19, 32, 39, 0.28) 58%, rgba(19, 32, 39, 0) 82%),' +
+        'linear-gradient(180deg, rgba(19, 32, 39, 0.52) 0%, rgba(19, 32, 39, 0) 26%, rgba(19, 32, 39, 0) 78%, rgba(19, 32, 39, 0.34) 100%);';
+    hero.appendChild(vignette);
+
+    // Subtle optical lift on hero typography so text stays crisp over moving wall highlights
+    const heroText = hero.querySelectorAll('h1, p, .eyebrow, .hero-eyebrow');
+    heroText.forEach(function (el) {
+      el.style.textShadow = '0 2px 18px rgba(12, 22, 28, 0.38)';
+    });
   
 
 </body>
