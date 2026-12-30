@@ -1032,22 +1032,50 @@
 
     if (!mediaEl) return;
 
-    // 3. Smooth cinematic "walking into reception" gimbal motion
-    mediaEl.style.transformOrigin = '54% 56%';
+        // 3. Finalized Cinematic Curved Camera Arc (Wide Atrium -> Curve to Wall Logo -> Return)
+    mediaEl.style.transformOrigin = '38% 66%'; // Anchored directly on the "CURA PRAXIS" wall logo
     mediaEl.style.willChange = 'transform, filter';
 
-            mediaEl.animate(
+    mediaEl.animate(
       [
-        { transform: 'scale(1.0) translate3d(0%, 0%, 0)', filter: 'brightness(0.98) contrast(1.02)' },
-        { transform: 'scale(1.16) translate3d(-2.5%, -1.6%, 0)', filter: 'brightness(1.03) contrast(1.04)' }
+        // Beat 1: Wide atrium establishing shot (start moving immediately)
+        {
+          offset: 0,
+          transform: 'scale(1.03) translate3d(1.8%, -1.2%, 0) rotate(0deg)',
+          filter: 'brightness(0.97) contrast(1.02)'
+        },
+        // Beat 2: Curved sweep across the desk toward the logo
+        {
+          offset: 0.28,
+          transform: 'scale(1.13) translate3d(0.4%, 1.1%, 0) rotate(-0.35deg)',
+          filter: 'brightness(1.01) contrast(1.04)'
+        },
+        // Beat 3: Soft focus lock on the "CURA PRAXIS" wall logo
+        {
+          offset: 0.52,
+          transform: 'scale(1.26) translate3d(-1.4%, 2.0%, 0) rotate(0deg)',
+          filter: 'brightness(1.05) contrast(1.06)'
+        },
+        // Beat 4: Curved pull-back arcing gently upward
+        {
+          offset: 0.78,
+          transform: 'scale(1.12) translate3d(1.0%, 0.6%, 0) rotate(0.3deg)',
+          filter: 'brightness(1.0) contrast(1.03)'
+        },
+        // Beat 5: Seamless return to wide atrium shot
+        {
+          offset: 1,
+          transform: 'scale(1.03) translate3d(1.8%, -1.2%, 0) rotate(0deg)',
+          filter: 'brightness(0.97) contrast(1.02)'
+        }
       ],
       {
-        duration: 8500,
-        direction: 'alternate',
+        duration: 11000,
         iterations: Infinity,
         easing: 'linear'
       }
     );
+    
     
 
     // 4. Gentle scroll parallax (zero lag, GPU-composited)
