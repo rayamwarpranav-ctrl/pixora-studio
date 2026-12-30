@@ -539,6 +539,38 @@
       opacity: 0.88;
       transform: translateY(-1px);
     }
+    /* Live 2D Cinematic Hero Motion (Walking-into-Reception Feel) */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Smooth continuous forward push-in & gentle drift on the reception photo */
+.hero img,
+.hero-bg,
+.hero-media {
+  transform-origin: 48% 58%;
+  animation: receptionWalkIn 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes receptionWalkIn {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(-1.2%, -1.5%, 0);
+  }
+}
+
+/* Respect user accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero img,
+  .hero-bg,
+  .hero-media {
+    animation: none;
+  }
+}
     
   </script>
   
