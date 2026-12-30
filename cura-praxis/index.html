@@ -984,5 +984,107 @@
     }
     
   </script>
+  <!-- Live 3D Architectural Hero Overlay -->
+<style>
+  .hero {
+    perspective: 1200px;
+    overflow: hidden;
+  }
+  .hero-3d-stage {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 340px;
+    height: 340px;
+    pointer-events: none;
+    z-index: 2;
+    perspective: 1000px;
+    opacity: 0.72;
+  }
+  .hero-3d-rig {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: heroSpin3D 22s linear infinite;
+  }
+  .ring-3d {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
+    transform-style: preserve-3d;
+  }
+  .ring-3d:nth-child(1) { transform: rotateY(0deg) rotateX(68deg); }
+  .ring-3d:nth-child(2) { transform: rotateY(60deg) rotateX(68deg); border-color: rgba(255, 255, 255, 0.35); }
+  .ring-3d:nth-child(3) { transform: rotateY(120deg) rotateX(68deg); border-color: rgba(255, 255, 255, 0.25); }
+  .ring-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 0 18px 6px rgba(255, 255, 255, 0.65);
+    animation: corePulse 3.2s ease-in-out infinite;
+  }
+  @keyframes heroSpin3D {
+    0%   { transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(18deg) rotateY(360deg) rotateZ(360deg); }
+  }
+  @keyframes corePulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50%      { transform: scale(1.45); opacity: 0.45; }
+  }
+  @media (max-width: 900px) {
+    .hero-3d-stage {
+      width: 180px;
+      height: 180px;
+      right: -20px;
+      top: 18%;
+      opacity: 0.42;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+
+    // 1. Inject the 3D orbital stage directly into the hero
+    const stage = document.createElement('div');
+    stage.className = 'hero-3d-stage';
+    stage.innerHTML =
+      '<div class="hero-3d-rig">' +
+        '<div class="ring-3d"></div>' +
+        '<div class="ring-3d"></div>' +
+        '<div class="ring-3d"></div>' +
+        '<div class="ring-core"></div>' +
+      '</div>';
+    hero.appendChild(stage);
+
+    // 2. Smooth 3D background parallax on pointer move (desktop/tablet)
+    hero.addEventListener('mousemove', function (e) {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      hero.style.backgroundPosition = (50 + x * 4) + '% ' + (50 + y * 4) + '%';
+    });
+
+    // 3. Subtle scroll depth motion on mobile & desktop
+    window.addEventListener('scroll', function () {
+      const offset = window.scrollY;
+      if (offset < window.innerHeight) {
+        stage.style.transform = 'translateY(calc(-50% + ' + (offset * 0.18) + 'px))';
+      }
+    }, { passive: true });
+  })();
+</script>
+  
 </body>
 </html>
