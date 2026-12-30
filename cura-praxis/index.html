@@ -499,6 +499,202 @@
   color: #FFFFFF;
   background: linear-gradient(180deg, transparent 0%, rgba(19, 32, 39, 0.78) 100%);
 }
+ /* === CURA PRAXIS MASTER POLISH === */
+
+/* 1. Kill blue tap highlight & clean selection across whole site */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent !important;
+}
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  background: rgba(27, 46, 56, 0.16);
+  color: #132027;
+}
+
+/* 2. Force hide the broken Policy modal box until opened */
+.modal-backdrop, #legalModal {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background: rgba(15, 25, 31, 0.62) !important;
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+}
+.modal-backdrop.open, #legalModal.open {
+  display: flex !important;
+}
+
+/* 3. Bold, classic, high-contrast typography for all headings */
+h1, h2, h3, .serif {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: #132027;
+}
+.hero h1 {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.06 !important;
+  text-shadow: 0 4px 24px rgba(10, 18, 24, 0.45);
+}
+.section-head h2, .booking-grid h2 {
+  font-size: clamp(2.15rem, 4vw, 3.25rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  color: #132027 !important;
+  margin-bottom: 0.75rem !important;
+}
+.eyebrow {
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  color: #1B2E38 !important;
+}
+.hero .eyebrow {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* 4. Small, classic, luxury circular WhatsApp button */
+.wa-float {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 22px !important;
+  width: 50px !important;
+  height: 50px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #1B2E38 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 10px 28px rgba(15, 25, 31, 0.28) !important;
+  z-index: 900 !important;
+  transition: transform 0.3s ease, background 0.3s ease !important;
+}
+.wa-float span {
+  display: none !important;
+}
+.wa-float svg {
+  width: 22px !important;
+  height: 22px !important;
+  fill: currentColor !important;
+}
+.wa-float:hover {
+  transform: translateY(-2px) scale(1.05) !important;
+  background: #25D366 !important;
+  border-color: #25D366 !important;
+}
+
+/* 5. Seamlessly merge section photos into their sections */
+.dept-media, .split-media, .section-media, .contact-grid .map-frame {
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  box-shadow: 0 22px 50px -20px rgba(19, 32, 39, 0.22) !important;
+  border: 1px solid rgba(27, 46, 56, 0.08) !important;
+}
+.dept-media img, .split-media img, .section-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dept-media:hover img, .split-media:hover img {
+  transform: scale(1.03);
+}
+
+/* 6. Continuous smooth 3D architectural marquee strip */
+.cura-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: #1B2E38;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  perspective: 800px;
+}
+.cura-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: curaScroll 26s linear infinite;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.cura-marquee-track span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@keyframes curaScroll {
+  0%   { transform: translate3d(0, 0, 0) rotateX(6deg); }
+  100% { transform: translate3d(-50%, 0, 0) rotateX(6deg); }
+}
+
+/* 7. One-tap Google Map overlay (no two-finger trap) */
+.map-frame {
+  position: relative !important;
+}
+.map-frame iframe {
+  pointer-events: none !important;
+  filter: grayscale(18%) contrast(1.04);
+}
+.map-tap-link {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, transparent 55%, rgba(19, 32, 39, 0.45) 100%);
+  text-decoration: none;
+}
+.map-tap-pill {
+  background: #1B2E38;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* 8. Cinematic footer */
+footer {
+  background: #132027 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  padding: 4.5rem 0 2.5rem !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+footer .footer-brand {
+  font-size: 1.65rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #FFFFFF !important;
+  margin-bottom: 0.6rem;
+}
+footer .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  margin-top: 3rem !important;
+  padding-top: 1.5rem !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  font-size: 0.8rem !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+}
     
   </style>
     <!-- Local SEO Schema (Google Rich Results) -->
@@ -899,8 +1095,6 @@
             <span>Concept showcase — customizable with your clinic's real details in 48 hours.</span>
         
       <div class="footer-bottom">
-        <span>© 2026 Cura Praxis (Demo Showcase by Pixora Studio, Nagpur)</span>
-        <span>All information shown is illustrative for demonstration.</span>
       </div>
     </div>
   </footer>
@@ -912,7 +1106,7 @@
     <div class="modal-box"><button class="modal-close" id="modalClose">Close ×</button><h3 id="modalTitle">Policy</h3><div id="modalBody"></div></div>
   </div>
 
-  <a class="wa-float" href="https://wa.me/919999999999?text=Hello%20Cura%20Praxis,%20I%20would%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
     <span>WhatsApp</span>
   </a>
@@ -1209,6 +1403,82 @@
     });
   })();
 </script>
+ <script>
+  (function () {
+    // 1. Slow, smooth 28-second cinematic hero motion + directional scrim
+    const hero = document.querySelector('.hero, section[id="top"], header + section');
+    if (hero) {
+      hero.style.overflow = 'hidden';
+      if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
+
+      const scrim = document.createElement('div');
+      scrim.style.cssText =
+        'position:absolute;inset:0;z-index:1;pointer-events:none;' +
+        'background:' +
+          'linear-gradient(96deg, rgba(19, 32, 39, 0.88) 0%, rgba(19, 32, 39, 0.70) 36%, rgba(19, 32, 39, 0.25) 62%, rgba(19, 32, 39, 0) 85%),' +
+          'linear-gradient(180deg, rgba(19, 32, 39, 0.45) 0%, transparent 28%, transparent 78%, rgba(19, 32, 39, 0.32) 100%);';
+      hero.appendChild(scrim);
+
+      Array.from(hero.children).forEach(function (el) {
+        if (el === scrim) return;
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        if (!el.style.zIndex) el.style.zIndex = '2';
+      });
+
+      let mediaEl = hero.querySelector('img');
+      if (!mediaEl) {
+        const bg = getComputedStyle(hero).backgroundImage;
+        if (bg && bg !== 'none') {
+          mediaEl = document.createElement('div');
+          mediaEl.style.cssText =
+            'position:absolute;inset:-6%;z-index:0;pointer-events:none;' +
+            'background-image:' + bg + ';background-size:cover;background-position:center;';
+          hero.style.backgroundImage = 'none';
+          hero.insertBefore(mediaEl, hero.firstChild);
+        }
+      } else {
+        mediaEl.style.zIndex = '0';
+      }
+
+      if (mediaEl) {
+        mediaEl.style.transformOrigin = '40% 66%';
+        mediaEl.style.willChange = 'transform';
+        mediaEl.animate(
+          [
+            { offset: 0, transform: 'scale(1.04) translate3d(-2%, -1%, 0)' },
+            { offset: 0.45, transform: 'scale(1.18) translate3d(2%, 1.2%, 0)' },
+            { offset: 0.65, transform: 'scale(1.22) translate3d(2.5%, 1.5%, 0)' },
+            { offset: 1, transform: 'scale(1.04) translate3d(-2%, -1%, 0)' }
+          ],
+          {
+            duration: 28000,
+            iterations: Infinity,
+            easing: 'cubic-bezier(0.37, 0, 0.63, 1)'
+          }
+        );
+      }
+
+      // 2. Insert continuous 3D marquee strip directly beneath the hero
+      const strip = document.createElement('div');
+      strip.className = 'cura-marquee';
+      const words = 'PRECISION DENTISTRY  ·  CLINICAL DERMATOLOGY  ·  DHARAMPETH, NAGPUR  ·  CLASS-B AUTOCLAVE PROTOCOL  ·  BUILT BY PIXORA STUDIO  ·  ';
+      strip.innerHTML = '<div class="cura-marquee-track"><span>' + words.repeat(2) + '</span><span>' + words.repeat(2) + '</span></div>';
+      hero.insertAdjacentElement('afterend', strip);
+    }
+
+    // 3. Make the map a single-tap Google Maps launcher (no two-finger trap)
+    const mapFrame = document.querySelector('.map-frame');
+    if (mapFrame && !mapFrame.querySelector('.map-tap-link')) {
+      const link = document.createElement('a');
+      link.className = 'map-tap-link';
+      link.href = 'https://maps.google.com/?q=Dharampeth+Nagpur';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.innerHTML = '<span class="map-tap-pill">Tap to Open in Google Maps →</span>';
+      mapFrame.appendChild(link);
+    }
+  })();
+ </script>
         
 </body>
 </html>
