@@ -1097,6 +1097,66 @@
       el.style.textShadow = '0 2px 18px rgba(12, 22, 28, 0.38)';
     });
   
+<!-- Step 3: Calm Editorial Scroll-Reveal Animations -->
+<style>
+  .reveal-item {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
 
+  .reveal-item.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-item {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const targets = document.querySelectorAll(
+      '.section-head, .card, .standard-card, .gallery-item, .booking-grid, .contact-grid, .reviews-bar, .faq-item'
+    );
+
+    if (!targets.length || !('IntersectionObserver' in window)) return;
+
+    targets.forEach(function (el) {
+      el.classList.add('reveal-item');
+    });
+
+    const observer = new IntersectionObserver(
+      function (entries, obs) {
+        let stagger = 0;
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.style.transitionDelay = (stagger * 75) + 'ms';
+          stagger = Math.min(stagger + 1, 4);
+          el.classList.add('is-visible');
+          obs.unobserve(el);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -36px 0px'
+      }
+    );
+
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
+  })();
+</script>
+        
 </body>
 </html>
