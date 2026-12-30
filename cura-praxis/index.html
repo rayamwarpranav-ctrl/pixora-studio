@@ -984,7 +984,8 @@
     }
     
   </script>
-  <script>
+
+    <script>
   (function () {
     const hero = document.querySelector('.hero, section[id="top"], header + section');
     if (!hero) return;
@@ -994,35 +995,28 @@
       hero.style.position = 'relative';
     }
 
-    // 1. Add a subtle cinematic edge vignette so text stays crisp over motion
+    // Subtle film vignette so the white headline stays crisp
     const vignette = document.createElement('div');
     vignette.style.cssText =
       'position:absolute;inset:0;z-index:1;pointer-events:none;' +
-      'background:radial-gradient(circle at 60% 45%, transparent 32%, rgba(15, 25, 31, 0.42) 100%);';
+      'background:radial-gradient(circle at 40% 62%, transparent 25%, rgba(15, 25, 31, 0.45) 100%);';
     hero.appendChild(vignette);
 
-    // Ensure headline, copy, and buttons stay cleanly above the image & vignette
     Array.from(hero.children).forEach(function (el) {
       if (el === vignette) return;
-      if (getComputedStyle(el).position === 'static') {
-        el.style.position = 'relative';
-      }
-      if (!el.style.zIndex) {
-        el.style.zIndex = '2';
-      }
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      if (!el.style.zIndex) el.style.zIndex = '2';
     });
 
-    // 2. Find the actual reception image (works for both <img> and CSS background-image)
+    // Grab the actual reception image (works for <img> or CSS background-image)
     let mediaEl = hero.querySelector('img');
-
     if (!mediaEl) {
       const bg = getComputedStyle(hero).backgroundImage;
       if (bg && bg !== 'none') {
         mediaEl = document.createElement('div');
         mediaEl.style.cssText =
-          'position:absolute;inset:-5%;z-index:0;pointer-events:none;' +
-          'background-image:' + bg + ';' +
-          'background-size:cover;background-position:center;';
+          'position:absolute;inset:-8%;z-index:0;pointer-events:none;' +
+          'background-image:' + bg + ';background-size:cover;background-position:center;';
         hero.style.backgroundImage = 'none';
         hero.insertBefore(mediaEl, hero.firstChild);
       }
@@ -1032,67 +1026,51 @@
 
     if (!mediaEl) return;
 
-        // 3. Finalized Cinematic Curved Camera Arc (Wide Atrium -> Curve to Wall Logo -> Return)
-    mediaEl.style.transformOrigin = '38% 66%'; // Anchored directly on the "CURA PRAXIS" wall logo
+    // Anchor directly on the "CURA PRAXIS" wall logo behind the desk
+    mediaEl.style.transformOrigin = '40% 66%';
     mediaEl.style.willChange = 'transform, filter';
 
     mediaEl.animate(
       [
-        // Beat 1: Wide atrium establishing shot (start moving immediately)
+        // 1. Establishing shot: wide atrium, shifted slightly toward the tree
         {
           offset: 0,
-          transform: 'scale(1.03) translate3d(1.8%, -1.2%, 0) rotate(0deg)',
-          filter: 'brightness(0.97) contrast(1.02)'
+          transform: 'scale(1.06) translate3d(-4%, -2%, 0)',
+          filter: 'brightness(0.95) contrast(1.02)'
         },
-        // Beat 2: Curved sweep across the desk toward the logo
+        // 2. Smooth cinematic glide across the reception desk toward the logo
         {
-          offset: 0.28,
-          transform: 'scale(1.13) translate3d(0.4%, 1.1%, 0) rotate(-0.35deg)',
-          filter: 'brightness(1.01) contrast(1.04)'
+          offset: 0.35,
+          transform: 'scale(1.28) translate3d(2%, 1%, 0)',
+          filter: 'brightness(1.01) contrast(1.05)'
         },
-        // Beat 3: Soft focus lock on the "CURA PRAXIS" wall logo
+        // 3. Sharp focus lock directly on the "CURA PRAXIS" wall logo
         {
-          offset: 0.52,
-          transform: 'scale(1.26) translate3d(-1.4%, 2.0%, 0) rotate(0deg)',
-          filter: 'brightness(1.05) contrast(1.06)'
+          offset: 0.50,
+          transform: 'scale(1.42) translate3d(4%, 2.5%, 0)',
+          filter: 'brightness(1.06) contrast(1.08)'
         },
-        // Beat 4: Curved pull-back arcing gently upward
+        // 4. Brief cinematic hold on the logo so the eye registers it
         {
-          offset: 0.78,
-          transform: 'scale(1.12) translate3d(1.0%, 0.6%, 0) rotate(0.3deg)',
-          filter: 'brightness(1.0) contrast(1.03)'
+          offset: 0.66,
+          transform: 'scale(1.42) translate3d(4%, 2.5%, 0)',
+          filter: 'brightness(1.06) contrast(1.08)'
         },
-        // Beat 5: Seamless return to wide atrium shot
+        // 5. Smooth pull-back to the wide atrium
         {
           offset: 1,
-          transform: 'scale(1.03) translate3d(1.8%, -1.2%, 0) rotate(0deg)',
-          filter: 'brightness(0.97) contrast(1.02)'
+          transform: 'scale(1.06) translate3d(-4%, -2%, 0)',
+          filter: 'brightness(0.95) contrast(1.02)'
         }
       ],
       {
-        duration: 11000,
+        duration: 9000,
         iterations: Infinity,
-        easing: 'linear'
+        easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)'
       }
     );
-    
-    
-
-    // 4. Gentle scroll parallax (zero lag, GPU-composited)
-    let ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        const y = window.scrollY;
-        if (y < window.innerHeight) {
-          mediaEl.style.translate = '0px ' + (y * 0.14).toFixed(1) + 'px';
-        }
-        ticking = false;
-      });
-    }, { passive: true });
   })();
-  </script>
+    </script>
   
 
 </body>
