@@ -491,6 +491,55 @@
       }
     ]
   }
+        /* Step 5: Editorial Typography, Navbar Glass & Form Micro-Polish */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle frosted backdrop once user scrolls past hero */
+    #navbar.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Crisp optical spacing on editorial headlines */
+    h1, h2, .serif {
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    /* Calm, minimal form input styling with clean bottom-focus feel */
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-strong);
+      border-radius: 0;
+      padding: 0.75rem 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .booking-form input:focus,
+    .booking-form select:focus,
+    .booking-form textarea:focus {
+      outline: none;
+      border-bottom-color: var(--slate-deep);
+    }
+
+    /* Understated editorial button hover */
+    .btn, .nav-cta {
+      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+    .btn:hover, .nav-cta:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+    
   </script>
   
 </head>
