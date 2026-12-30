@@ -1038,17 +1038,19 @@
 
     mediaEl.animate(
       [
-        { transform: 'scale(1.02) translate3d(0%, 0%, 0)', filter: 'brightness(0.98) contrast(1.02)' },
-        { transform: 'scale(1.12) translate3d(-1.6%, -1.0%, 0)', filter: 'brightness(1.03) contrast(1.04)' },
-        { transform: 'scale(1.18) translate3d(-2.8%, -1.8%, 0)', filter: 'brightness(0.99) contrast(1.03)' }
+            mediaEl.animate(
+      [
+        { transform: 'scale(1.0) translate3d(0%, 0%, 0)', filter: 'brightness(0.98) contrast(1.02)' },
+        { transform: 'scale(1.16) translate3d(-2.5%, -1.6%, 0)', filter: 'brightness(1.03) contrast(1.04)' }
       ],
       {
-        duration: 22000,
+        duration: 8500,
         direction: 'alternate',
         iterations: Infinity,
-        easing: 'cubic-bezier(0.42, 0, 0.58, 1)'
+        easing: 'linear'
       }
     );
+    
 
     // 4. Gentle scroll parallax (zero lag, GPU-composited)
     let ticking = false;
