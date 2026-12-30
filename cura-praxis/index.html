@@ -461,6 +461,44 @@
         font-size: clamp(2.3rem, 9.5vw, 3.2rem);
       }
     }
+    /* Step 4: Balanced Gallery Grid & Editorial Hover */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  cursor: pointer;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  background: #1B2E38;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.045);
+}
+
+.gallery-item figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.1rem 1rem 0.85rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: linear-gradient(180deg, transparent 0%, rgba(19, 32, 39, 0.78) 100%);
+}
     
   </style>
     <!-- Local SEO Schema (Google Rich Results) -->
@@ -733,16 +771,29 @@
         <button class="g-pill" data-filter="reception">Reception &amp; Lounge</button>
         <button class="g-pill" data-filter="clinical">Treatment Suites</button>
       </div>
-            <div class="gallery-grid">
-        <div class="gallery-item" data-cat="reception" data-src="/cura-praxis/reception.webp">
-          <img src="/cura-praxis/reception.webp" alt="Curved travertine reception desk" loading="lazy" decoding="async" />
-          <div class="gallery-caption">Reception Desk</div>
-        </div>
-        <div class="gallery-item" data-cat="reception" data-src="/cura-praxis/lounge.webp">
-          <img src="/cura-praxis/lounge.webp" alt="Patient waiting lounge" loading="lazy" decoding="async" />
-          <div class="gallery-caption">Patient Waiting Lounge</div>
-        </div>
-            </div>
+                      <div class="gallery-grid">
+            <figure class="gallery-item" data-cat="reception" data-src="/cura-praxis/reception.webp">
+              <img src="/cura-praxis/reception.webp" alt="Curved travertine reception desk" loading="lazy" decoding="async" />
+              <figcaption>Reception Desk</figcaption>
+            </figure>
+            <figure class="gallery-item" data-cat="reception" data-src="/cura-praxis/lounge.webp">
+              <img src="/cura-praxis/lounge.webp" alt="Patient waiting lounge" loading="lazy" decoding="async" />
+              <figcaption>Patient Waiting Lounge</figcaption>
+            </figure>
+            <figure class="gallery-item" data-cat="clinical" data-src="/cura-praxis/dental-suite.webp">
+              <img src="/cura-praxis/dental-suite.webp" alt="Modern restorative dental suite" loading="lazy" decoding="async" />
+              <figcaption>Restorative Dental Suite</figcaption>
+            </figure>
+            <figure class="gallery-item" data-cat="clinical" data-src="/cura-praxis/skin-suite.webp">
+              <img src="/cura-praxis/skin-suite.webp" alt="Private clinical dermatology suite" loading="lazy" decoding="async" />
+              <figcaption>Dermatology &amp; Skin Suite</figcaption>
+            </figure>
+            <figure class="gallery-item" data-cat="reception" data-src="/cura-praxis/consultation.webp">
+              <img src="/cura-praxis/consultation.webp" alt="Private specialist consultation room" loading="lazy" decoding="async" />
+              <figcaption>Consultation Room</figcaption>
+            </figure>
+                      </div>
+      
       
     </div>
   </section>
@@ -1121,6 +1172,7 @@
     }
   }
 </style>
+        
 
 <script>
   (function () {
